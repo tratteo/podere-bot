@@ -14,7 +14,7 @@ la mappa dei pin è allineata a `appsettings.json` del bot.
 | F1 | Formalizzazione (documenti) | fatto, da rivedere |
 | F2 | Schema elettrico KiCad | fatto, ERC pulito |
 | F3 | BOM e acquisti | da fare |
-| F4 | Layout, DRC, Gerber | posizionamento fatto, DRC pulito, piste da fare |
+| F4 | Layout, DRC, Gerber | fatto: piste tracciate, DRC pulito, Gerber in `fab/gerber/` |
 | F5 | Case parametrico | da fare |
 | F6 | Montaggio e collaudo | da fare |
 
@@ -60,7 +60,18 @@ hardware/
 ## Come si usa
 
 Aprire il progetto con KiCad 10 (`hardware/kicad/`), che è l'unico modo per modificare schema e
-layout. Gli export si rigenerano da riga di comando:
+layout. Layout e piste però sono generati da due script deterministici, con la Python che KiCad
+porta con sé: `kicad/layout.py` posiziona i componenti e stende il piano di massa, `kicad/route.py`
+cancella le piste esistenti e le ritraccia tutte. Se serve spostare qualcosa, si cambia `layout.py`
+e si rilancia la catena, non si edita il PCB a mano.
+
+```powershell
+$py = 'C:\Users\matteo\AppData\Local\Programs\KiCad\10.0\bin\python.exe'
+& $py hardware\kicad\layout.py
+& $py hardware\kicad\route.py
+```
+
+Gli export si rigenerano da riga di comando:
 
 ```powershell
 pwsh hardware/scripts/build.ps1 -All

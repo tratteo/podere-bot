@@ -51,18 +51,20 @@ STRUCTURAL = {
     "J6": (60.0, 40.7, 90),
     "C1": (6.5, 11.0, 0),
     "F1": (31.0, 8.5, 0),
+    # le sei resistenze di pull-down stanno nella fascia libera fra J1 e i rele, due file da tre
+    "R1": (42.3, 7.8, 0),
+    "R2": (42.3, 10.4, 0),
+    "R3": (46.0, 7.8, 0),
+    "R4": (46.0, 10.4, 0),
+    "R5": (49.7, 7.8, 0),
+    "R6": (49.7, 10.4, 0),
+    # condensatori di disaccoppiamento nella corsia fra i due rele
+    "C2": (12.5, 24.0, 0),
+    "C3": (16.0, 24.0, 0),
 }
 
 # dove vorremmo ogni passivo: il packer lo mette il piu' vicino possibile a questo punto
 TARGETS = {
-    "R1": (51.5, 13.5),
-    "R2": (51.5, 16.0),
-    "R3": (51.5, 18.5),
-    "R4": (51.5, 21.0),
-    "R5": (51.5, 23.5),
-    "R6": (51.5, 26.0),
-    "C2": (41.0, 8.8),
-    "C3": (44.0, 8.8),
     "C4": (52.0, 44.0),
     "R12": (48.0, 44.0),
     "R13": (50.5, 44.0),
@@ -297,6 +299,32 @@ def main() -> None:
             if net and not net.startswith("unconnected-"):
                 pad.SetNet(nets[net])
 
+    # 3b. I pad di massa dei footprint fitti (2x20 a passo 2,54, resistenze, DIP) non hanno
+    # spazio per due razze termiche e resterebbero isolati nel piano: si collegano in pieno.
+    dense = pcbnew.FromMM(3.0) ** 2
+    for fp in board.GetFootprints():
+        pads = list(fp.Pads())
+        for pad in pads:
+            if pad.GetNetname() != "GND" or len(pads) < 2:
+                continue
+            closest = min(
+                (pad.GetPosition() - other.GetPosition()).SquaredEuclideanNorm()
+                for other in pads
+                if other is not pad
+            )
+            if closest < dense:
+                pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+
+    # 3c. Le sei resistenze stanno in due file fitte: la sigla va spostata fuori dai pad
+    # della fila accanto, altrimenti finisce sopra il rame scoperto.
+    for ref, y in (("R1", 6.35), ("R3", 6.35), ("R5", 6.35), ("R2", 9.1), ("R4", 9.1), ("R6", 9.1)):
+        fp = board.FindFootprintByReference(ref)
+        if fp is not None:
+            fp.Reference().SetTextSize(pcbnew.VECTOR2I(pcbnew.FromMM(0.8), pcbnew.FromMM(0.8)))
+            fp.Reference().SetPosition(
+                pcbnew.VECTOR2I(fp.GetPosition().x, pcbnew.FromMM(ORIGIN_Y + y))
+            )
+
     # 4. piano di massa sul lato B: collega da solo tutti i piedini GND
     gnd = nets.get("GND")
     if gnd is not None:
@@ -304,7 +332,9 @@ def main() -> None:
         zone.SetLayer(pcbnew.B_Cu)
         zone.SetNet(gnd)
         zone.SetLocalClearance(pcbnew.FromMM(0.3))
-        zone.SetMinThickness(pcbnew.FromMM(0.25))
+        # 0,20 invece di 0,25: fra i pad del 2x20 (passo 2,54, pad 1,7) restano 0,24 mm di rame,
+        # e con 0,25 il piano si spezza in tasche isolate attorno ai piedini di massa.
+        zone.SetMinThickness(pcbnew.FromMM(0.2))
         outline = zone.Outline()
         outline.NewOutline()
         inset = 0.6

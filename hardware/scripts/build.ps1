@@ -104,9 +104,12 @@ if ($Drc) {
 
 if ($Svg) {
     Invoke-KicadCli @('sch', 'export', 'svg', '--output', (Join-Path $diagrams 'schematic'), $schematic)
-    Invoke-KicadCli @('pcb', 'export', 'svg', '--fit-page-to-board',
-        '--layers', 'F.Cu,B.Cu,F.Silkscreen,B.Silkscreen,Edge.Cuts',
-        '--output', (Join-Path $diagrams 'pcb'), $board)
+    Invoke-KicadCli @('pcb', 'export', 'svg', '--fit-page-to-board', '--black-and-white',
+        '--layers', 'F.Cu,F.Silkscreen,Edge.Cuts',
+        '--output', (Join-Path $diagrams 'board.svg'), $board)
+    Invoke-KicadCli @('pcb', 'export', 'svg', '--fit-page-to-board', '--black-and-white',
+        '--layers', 'B.Cu,B.Silkscreen,Edge.Cuts',
+        '--output', (Join-Path $diagrams 'board-bottom.svg'), $board)
 }
 
 if ($Gerbers) {
