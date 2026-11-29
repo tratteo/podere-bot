@@ -2,7 +2,7 @@
 	(version 20260306)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "1a0c15d3-7b65-4bda-a84e-2b91e9915316")
+	(uuid "31ce342b-aabe-41dc-b3e9-caedb23003d5")
 	(paper "A3")
 	(title_block
 		(title "PodereBot IO")
@@ -4142,128 +4142,128 @@
 		)
 	)
 	(no_connect
-		(at 34.29 49.53)
-		(uuid "14515b4c-2a87-4b02-911b-1d00ede36d59")
-	)
-	(no_connect
-		(at 34.29 77.47)
-		(uuid "1d4c8dcc-fd93-4834-a712-3c7c80f38fee")
-	)
-	(no_connect
-		(at 46.99 85.09)
-		(uuid "1e41ee7b-8ba6-42cd-948b-527d09ce1fd4")
-	)
-	(no_connect
-		(at 34.29 69.85)
-		(uuid "2c7c8bbc-46ec-474f-bbd7-91e2a7560cd3")
-	)
-	(no_connect
-		(at 46.99 57.15)
-		(uuid "350e7e9b-6120-47d8-bcfc-ec30763763ef")
-	)
-	(no_connect
-		(at 46.99 77.47)
-		(uuid "3dcbb1d4-cde7-4fe4-8266-05f26f591792")
-	)
-	(no_connect
-		(at 129.54 80.01)
-		(uuid "4572f9f7-4464-42f5-ab4c-d281e1417106")
-	)
-	(no_connect
-		(at 46.99 80.01)
-		(uuid "50039420-86ff-417a-a8a9-ee778dad394f")
-	)
-	(no_connect
-		(at 46.99 95.25)
-		(uuid "50bc456a-e989-4b8a-ab41-fa4ebef37a94")
-	)
-	(no_connect
-		(at 34.29 95.25)
-		(uuid "5ffc4356-31d9-4bd1-91bc-7f21c72369b8")
-	)
-	(no_connect
-		(at 34.29 80.01)
-		(uuid "67ccd5e7-264d-4431-9383-fb0957142dbb")
-	)
-	(no_connect
-		(at 46.99 87.63)
-		(uuid "6b98db61-0d08-4586-9011-f7eb96f7eb8b")
-	)
-	(no_connect
-		(at 46.99 54.61)
-		(uuid "6bd1f219-684e-4fc3-97ee-26939dbcd3ea")
-	)
-	(no_connect
-		(at 46.99 90.17)
-		(uuid "7d7d7656-11be-45a9-b9b3-daf0ea8296be")
-	)
-	(no_connect
-		(at 34.29 52.07)
-		(uuid "8d3fea6e-ea82-4d1d-b44e-d8eada0e30e7")
-	)
-	(no_connect
-		(at 250.19 219.71)
-		(uuid "8e7671a0-dfba-4b3d-baa9-7a26c9f13f61")
-	)
-	(no_connect
-		(at 46.99 74.93)
-		(uuid "98764bf0-e5d1-4c17-8d83-fdaf9853e8f7")
-	)
-	(no_connect
 		(at 46.99 82.55)
-		(uuid "9e99ee6c-a2bc-47c0-ae8f-5b11b1a33e88")
-	)
-	(no_connect
-		(at 34.29 82.55)
-		(uuid "a5df9081-558b-4ba6-b500-87e96a079ca4")
-	)
-	(no_connect
-		(at 109.22 80.01)
-		(uuid "b85d488c-c305-4c0e-9b08-0fd0a9fb2a8a")
-	)
-	(no_connect
-		(at 34.29 90.17)
-		(uuid "c496d7a2-576e-4631-a016-aa475f94ab50")
-	)
-	(no_connect
-		(at 46.99 72.39)
-		(uuid "cc184e9b-4cfe-4190-bfaa-df7127338e7b")
-	)
-	(no_connect
-		(at 34.29 72.39)
-		(uuid "d06df77b-4dce-4f93-a277-1d477f03617f")
-	)
-	(no_connect
-		(at 46.99 92.71)
-		(uuid "d71fefca-ace9-467b-9503-559f4167505b")
-	)
-	(no_connect
-		(at 250.19 222.25)
-		(uuid "e52a611d-c2c9-490a-9886-f52939e8cfcc")
-	)
-	(no_connect
-		(at 34.29 92.71)
-		(uuid "e65e57d0-5f42-426f-b8a8-ab572e12b6b6")
-	)
-	(no_connect
-		(at 34.29 85.09)
-		(uuid "e7734865-99ce-4fcf-a81c-8cb2f5b7d611")
-	)
-	(no_connect
-		(at 109.22 82.55)
-		(uuid "e80f0943-a5d2-4a47-9436-92cf3f233aa2")
-	)
-	(no_connect
-		(at 34.29 74.93)
-		(uuid "f768b9ee-a5d2-40a0-80bb-448f33a26ba3")
-	)
-	(no_connect
-		(at 34.29 87.63)
-		(uuid "f81304ca-87d3-4670-aada-5f02fefe3e0f")
+		(uuid "09091304-3dfc-4bea-8d86-33e4b0b7a3b2")
 	)
 	(no_connect
 		(at 129.54 82.55)
-		(uuid "fb6dbf0c-15fb-4f60-9865-713dbc833766")
+		(uuid "0d06fb20-42e8-4118-b4da-6e93da9b866d")
+	)
+	(no_connect
+		(at 46.99 77.47)
+		(uuid "2becddfd-7cf4-49e5-8c2d-afdd11e6b6bb")
+	)
+	(no_connect
+		(at 46.99 92.71)
+		(uuid "2c102b13-ea37-4d16-9ecf-b4fb6212b020")
+	)
+	(no_connect
+		(at 34.29 92.71)
+		(uuid "3182599c-0115-48fb-a8d4-808acd4f5439")
+	)
+	(no_connect
+		(at 129.54 80.01)
+		(uuid "44807ab9-9931-4aaa-a62d-6c24b339ad87")
+	)
+	(no_connect
+		(at 46.99 87.63)
+		(uuid "62691dd2-51df-4a6c-b1b4-58f7af73270c")
+	)
+	(no_connect
+		(at 109.22 82.55)
+		(uuid "64b8052c-a7ad-4f28-b638-423c8d3264a0")
+	)
+	(no_connect
+		(at 109.22 80.01)
+		(uuid "68e6bda9-0cea-4983-be94-f61c292a61c4")
+	)
+	(no_connect
+		(at 250.19 222.25)
+		(uuid "71e125e1-dc9c-4a11-be77-57e8a59eccca")
+	)
+	(no_connect
+		(at 34.29 87.63)
+		(uuid "72abebff-4ba3-4085-9457-d629803a613a")
+	)
+	(no_connect
+		(at 250.19 219.71)
+		(uuid "7e35bbdb-215b-4aa2-ac61-112fbc94f472")
+	)
+	(no_connect
+		(at 34.29 85.09)
+		(uuid "7e7fbf86-e184-4efe-91b6-9dc83497e50e")
+	)
+	(no_connect
+		(at 46.99 85.09)
+		(uuid "82d58ec9-75fa-440c-8d1c-59b956576456")
+	)
+	(no_connect
+		(at 46.99 90.17)
+		(uuid "830a5172-e286-45a1-96ce-605e509d11cc")
+	)
+	(no_connect
+		(at 34.29 82.55)
+		(uuid "836273a2-4a4b-4740-b84b-2961431a4a97")
+	)
+	(no_connect
+		(at 46.99 72.39)
+		(uuid "949d030a-4430-4c01-9022-e74b0351ddab")
+	)
+	(no_connect
+		(at 46.99 95.25)
+		(uuid "956fb360-95c4-45cb-ba30-ec5753e8e872")
+	)
+	(no_connect
+		(at 34.29 95.25)
+		(uuid "96062b49-6fcc-42ad-9f47-1a3bed4812e3")
+	)
+	(no_connect
+		(at 34.29 90.17)
+		(uuid "b8a0a128-781f-41ae-ac88-fba36b36c696")
+	)
+	(no_connect
+		(at 34.29 69.85)
+		(uuid "b8b82449-5323-499a-8f91-b1a084205cba")
+	)
+	(no_connect
+		(at 46.99 54.61)
+		(uuid "c24de322-a3db-4f81-a9de-747a7e9dae62")
+	)
+	(no_connect
+		(at 46.99 80.01)
+		(uuid "c3f1bdfc-e3a4-4bea-92ba-5ad7c4faca2f")
+	)
+	(no_connect
+		(at 46.99 74.93)
+		(uuid "c5492001-4ecd-45fb-943b-f81f9c856002")
+	)
+	(no_connect
+		(at 46.99 57.15)
+		(uuid "cfce7906-0fbd-45d1-9505-4cd7f43390ec")
+	)
+	(no_connect
+		(at 34.29 52.07)
+		(uuid "eb5d7074-4e8f-44ab-a90a-acedec937a02")
+	)
+	(no_connect
+		(at 34.29 72.39)
+		(uuid "f0a1b299-473d-447a-8595-0e1ebf3db596")
+	)
+	(no_connect
+		(at 34.29 74.93)
+		(uuid "f196d4c8-e40d-47f5-9f6c-22e6ab7894ad")
+	)
+	(no_connect
+		(at 34.29 49.53)
+		(uuid "f54cf59a-d0e9-4c6c-9b37-02645bcc44de")
+	)
+	(no_connect
+		(at 34.29 77.47)
+		(uuid "f955888d-21f2-45a8-806f-d1b31ab93e7a")
+	)
+	(no_connect
+		(at 34.29 80.01)
+		(uuid "f98a6f4e-f7c2-44f9-9b64-ca66f6557473")
 	)
 	(wire
 		(pts
@@ -4273,147 +4273,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7f1c8a4c-4bde-4b2e-a003-a474b00992fe")
-	)
-	(label "K3"
-		(at 129.54 69.85 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "04100d80-fc19-4bf7-bb79-8f82c3f3236b")
-	)
-	(label "+3V3"
-		(at 34.29 67.31 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "047cf499-390c-424e-aa8c-810754c8c81f")
-	)
-	(label "+3V3"
-		(at 170.18 201.93 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "08fe3607-623d-424d-9ec5-9b07ff099bba")
-	)
-	(label "GPIO24"
-		(at 109.22 77.47 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "0bac67a4-8f13-4457-8a89-dd03af687eb0")
-	)
-	(label "GND"
-		(at 85.09 43.18 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "0cd36b13-0c6e-4075-abd2-24a3e6611aed")
-	)
-	(label "PED_GATE_NO"
-		(at 219.71 132.08 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "109a7ea5-5928-4e5f-8f3f-a63453dade35")
-	)
-	(label "GND"
-		(at 170.18 204.47 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "109b17dc-1586-4273-920a-7089387bad78")
-	)
-	(label "GND"
-		(at 154.94 123.19 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "11116498-5969-44cf-870f-fd6c64e2bd77")
-	)
-	(label "GPIO18"
-		(at 46.99 59.69 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1208c624-092c-48b1-98d2-6fef2130bd2f")
-	)
-	(label "GND"
-		(at 69.85 43.18 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "136bc001-be3f-46ce-bad3-f4fcffc07126")
-	)
-	(label "OW_DATA"
-		(at 34.29 54.61 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "14473130-dc24-432f-af52-9f6cd4e58ffa")
-	)
-	(label "GPIO17"
-		(at 154.94 40.64 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "19f72d32-858f-4a1b-9060-b25940c8be0e")
-	)
-	(label "GND"
-		(at 34.29 57.15 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1baec15a-8620-4223-b587-2aa23c76e0d0")
-	)
-	(label "+5V"
-		(at 209.55 116.84 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "20cb6f1e-ea5d-4b7c-85de-35d867f64e20")
+		(uuid "5d11463e-6db0-4c8c-a73d-51209306ea59")
 	)
 	(label "GPIO24"
 		(at 46.99 67.31 0)
@@ -4423,157 +4283,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "235954ab-b446-4dd8-a10f-3b1973db2ece")
-	)
-	(label "GPIO24"
-		(at 154.94 166.37 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "237698cf-2c31-4289-bca6-84226cfb7b47")
-	)
-	(label "K2"
-		(at 129.54 67.31 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "2d61132f-1814-4727-a038-9149aff1714d")
-	)
-	(label "GATE_LIGHT_COM"
-		(at 222.25 36.83 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "2da18d83-b781-4f9a-92e2-48fdf348c56b")
-	)
-	(label "GND"
-		(at 154.94 48.26 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "33a1178e-e0e8-4aa8-a7dc-84565ba89942")
-	)
-	(label "BOILER_COM"
-		(at 250.19 167.64 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3607040f-a19a-47fd-8373-1d8d9e1a7e26")
-	)
-	(label "CTL2"
-		(at 250.19 217.17 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3723af41-bd46-4ba4-9112-0ae162a7031a")
-	)
-	(label "GPIO27"
-		(at 109.22 69.85 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3c94a38d-b672-4690-a317-41e64ffe5233")
-	)
-	(label "K3"
-		(at 209.55 132.08 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4063f9a9-47dc-4058-9016-555412cca3db")
-	)
-	(label "+5V_PI"
-		(at 100.33 35.56 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "41aeafad-0ad9-4ab8-a9f2-818cc760fac2")
-	)
-	(label "PED_GATE_COM"
-		(at 222.25 116.84 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4404eb15-ee2e-49b3-b1f5-597a2a611cf0")
-	)
-	(label "K2"
-		(at 209.55 92.71 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4a6f7ef6-2625-4943-a899-65df904e82db")
-	)
-	(label "+5V_PI"
-		(at 46.99 49.53 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4b6aa7e9-86ed-475f-a0db-ca96c4f19fb4")
-	)
-	(label "+5V"
-		(at 74.93 25.4 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4cedd73d-222a-4687-8ba1-7ba29709cfc6")
-	)
-	(label "AUTO_GATE_COM"
-		(at 250.19 87.63 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4d25d889-37ef-4058-b195-3d78529bf12b")
-	)
-	(label "GPIO17"
-		(at 109.22 64.77 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4eebe7a9-2670-435a-88d8-7011e54cc4da")
+		(uuid "01a3d3c5-00ce-4b16-bd12-dadbf6132774")
 	)
 	(label "OW_DATA"
 		(at 160.02 199.39 0)
@@ -4583,207 +4293,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "52bda09b-39c3-4434-ae9e-f27a093e7223")
-	)
-	(label "GND"
-		(at 46.99 52.07 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "567f4f6a-5523-44c5-b0d9-5556fd1f16ee")
-	)
-	(label "BOILER_NO"
-		(at 219.71 172.72 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "64c60ca1-0d08-4707-9550-16ae7971b042")
-	)
-	(label "GND"
-		(at 250.19 212.09 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "65c57124-ccf3-48fe-98ff-9b89dbbbcd77")
-	)
-	(label "PED_GATE_COM"
-		(at 250.19 127 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "688d8dc7-e676-42d9-b1e8-b4fdbc839c5a")
-	)
-	(label "AUTO_GATE_COM"
-		(at 222.25 77.47 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6bfb76c4-34f2-4334-910b-d609e9621e7e")
-	)
-	(label "GND"
-		(at 154.94 173.99 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6c0ff790-2708-49fc-a11a-96abf491193e")
-	)
-	(label "GPIO18"
-		(at 109.22 72.39 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6fbc4afa-4176-451c-b1cb-96feda87cc79")
-	)
-	(label "GPIO23"
-		(at 154.94 140.97 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "742657f1-c297-4356-8857-9f5ffd5a1245")
-	)
-	(label "GND"
-		(at 69.85 199.39 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "743f20e8-1fd5-4504-be4a-d46986121d7e")
-	)
-	(label "GPIO27"
-		(at 154.94 91.44 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7833c1de-bd2b-454f-b474-d5a268aa089c")
-	)
-	(label "+5V"
-		(at 129.54 62.23 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7867f337-1130-4c2c-bf03-363aac99ed87")
-	)
-	(label "GPIO17"
-		(at 34.29 59.69 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7ad37c3a-d321-4584-81dc-b1c3d7f9ce03")
-	)
-	(label "PED_GATE_NO"
-		(at 250.19 124.46 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7c9ed9b7-340d-4b57-b17d-3d44846dcbb0")
-	)
-	(label "GND"
-		(at 46.99 69.85 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "802a7649-795f-4cd1-9bf3-a82322427b15")
-	)
-	(label "AUTO_GATE_NO"
-		(at 250.19 85.09 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "80c45dd6-2d76-404b-ad84-e4b2c9c4734b")
-	)
-	(label "OW_DATA"
-		(at 139.7 199.39 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "81cd1da4-2b09-48fb-9ea0-64c988c5bf82")
-	)
-	(label "GND"
-		(at 96.52 72.39 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "82ce7916-8e89-4ca2-be38-c08078c53645")
-	)
-	(label "K4"
-		(at 129.54 72.39 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "847d616b-3381-4813-aa00-d101f96ca887")
-	)
-	(label "+5V"
-		(at 85.09 48.26 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "886fa69b-01a4-4d24-bcee-3b0ffd22843a")
-	)
-	(label "GPIO23"
-		(at 109.22 74.93 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "8a125f8a-3d24-44c9-b271-f4cf542360e8")
+		(uuid "0623f17f-3423-4b6b-b19a-3ba78d0e8a82")
 	)
 	(label "GND"
 		(at 154.94 99.06 0)
@@ -4793,377 +4303,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "8ce464bb-a2ae-4caf-a80b-066e0b521ef5")
-	)
-	(label "CTL1"
-		(at 250.19 214.63 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "8fcd0527-9c65-4fdc-8cc2-77a4de1afe47")
-	)
-	(label "BOILER_NO"
-		(at 250.19 165.1 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "95f79911-c1c6-471d-ac1f-adb3023c6601")
-	)
-	(label "GND"
-		(at 105.41 25.4 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a094c945-fdcf-466a-af04-2b8e9c9144d2")
-	)
-	(label "GND"
-		(at 119.38 87.63 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a3cb1d5f-7a61-45b3-bd0d-ce63791946de")
-	)
-	(label "BOILER_COM"
-		(at 222.25 157.48 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a3d0332b-ec34-4d62-b946-c5988a261dc8")
-	)
-	(label "K1"
-		(at 129.54 64.77 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a7254ddd-85d0-496a-ad7d-3fd458df75f9")
-	)
-	(label "GND"
-		(at 46.99 62.23 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a8b08cd1-1776-479e-926c-c1b290362a88")
-	)
-	(label "+5V"
-		(at 100.33 43.18 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b062fe08-a413-432c-9d4a-23085d9387ee")
-	)
-	(label "K1"
-		(at 209.55 52.07 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b1b7adba-9c19-471d-abc7-b0eeb649b16b")
-	)
-	(label "GPIO23"
-		(at 46.99 64.77 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b1e4f7a3-5c49-4d30-a242-636ad5b22c56")
-	)
-	(label "+5V"
-		(at 100.33 55.88 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b2ff5d15-57d6-444d-8f1c-e2e15c98c911")
-	)
-	(label "K4"
-		(at 209.55 172.72 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b5c8845f-763c-4584-86e9-9ff98f5d533c")
-	)
-	(label "CTL2"
-		(at 129.54 77.47 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b9823288-b0db-49cb-9daf-f2534ac7e9c1")
-	)
-	(label "+5V"
-		(at 209.55 157.48 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ba68961f-26b5-4079-aae1-0e39bd2461dd")
-	)
-	(label "GATE_LIGHT_NO"
-		(at 219.71 52.07 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "bae91eb7-c838-46a3-9e33-1fd96108bf16")
-	)
-	(label "+5V"
-		(at 69.85 35.56 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c12840f0-af43-4453-94e0-ca81ab6515ec")
-	)
-	(label "CTL1"
-		(at 129.54 74.93 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c3ec27c9-5e78-4619-b982-a926649bfe44")
-	)
-	(label "+5V"
-		(at 250.19 209.55 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c455bbdf-6208-43de-b18d-9334617744a3")
-	)
-	(label "+5V"
-		(at 85.09 35.56 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c4652c55-f0bc-47c2-b492-30948c866066")
-	)
-	(label "OW_PROT"
-		(at 160.02 191.77 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c50d6ce3-c36f-4323-ac0f-b0547a1e71f0")
-	)
-	(label "GPIO22"
-		(at 109.22 67.31 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c54df413-5025-4fb0-8d33-40e668c1412c")
-	)
-	(label "GPIO22"
-		(at 154.94 66.04 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c7b60d21-7807-464c-968d-158ebe2d5144")
-	)
-	(label "GPIO27"
-		(at 34.29 62.23 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "caac5fa5-fee9-4975-ab86-4b49aec93a82")
-	)
-	(label "GATE_LIGHT_COM"
-		(at 250.19 46.99 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "cb9f846a-24e2-47b3-a987-5e9c200f0e05")
-	)
-	(label "GND"
-		(at 85.09 55.88 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ce620bc0-5576-4d99-8926-b8290c8a144e")
-	)
-	(label "+3V3"
-		(at 69.85 191.77 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "cfbc3b18-f1e5-41f0-9bcc-0d9f81cea5d3")
-	)
-	(label "+5V_PI"
-		(at 46.99 46.99 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "cfe7c7bf-1c24-4c86-a1de-4aa896568ba5")
-	)
-	(label "+3V3"
-		(at 90.17 25.4 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d0b2078d-c984-417d-8825-166b11b787a4")
-	)
-	(label "GND"
-		(at 154.94 73.66 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d150b474-406d-462d-8af0-768f867fa82f")
-	)
-	(label "GND"
-		(at 154.94 148.59 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d45ce124-912d-432c-a0fe-76f641367b0f")
-	)
-	(label "GND"
-		(at 143.51 214.63 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "da05412b-ee12-4b3f-81cd-f693a8982865")
-	)
-	(label "+3V3"
-		(at 139.7 191.77 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "dcf03247-2a6f-4843-a41d-7a3a0dac1dfd")
-	)
-	(label "GPIO18"
-		(at 154.94 115.57 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e45808b4-e1ae-4f2b-bbf7-59d0ce830b45")
-	)
-	(label "OW_DATA"
-		(at 135.89 214.63 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e8bcb334-c9a8-4df1-8288-8c6da79373d3")
-	)
-	(label "GATE_LIGHT_NO"
-		(at 250.19 44.45 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ea1892e5-244a-4e70-9ca5-b3f31e5da60a")
-	)
-	(label "AUTO_GATE_NO"
-		(at 219.71 92.71 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ea3fdbf2-9dcf-4a5d-8894-f9f0a17e3b6e")
-	)
-	(label "OW_PROT"
-		(at 170.18 207.01 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ed89cf87-76c3-4403-8804-419ea95495d2")
+		(uuid "062a1166-2bfc-4c0a-9ed4-7e5f02d9e07e")
 	)
 	(label "+5V"
 		(at 209.55 77.47 0)
@@ -5173,17 +4313,227 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f0a7ddad-61f9-4f68-a09a-b5e8ca49817e")
+		(uuid "0bcbf372-4b66-4ded-b405-a03d07a34377")
 	)
-	(label "+5V"
-		(at 209.55 36.83 0)
+	(label "GND"
+		(at 96.52 72.39 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "f3d7f703-495f-46fb-b7a2-50c578c2c742")
+		(uuid "0bdad601-5ba0-4212-9790-efb26d035e1a")
+	)
+	(label "AUTO_GATE_NO"
+		(at 219.71 92.71 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0d51065b-71a9-4204-bfeb-26f866128e63")
+	)
+	(label "OW_DATA"
+		(at 139.7 199.39 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1443ee33-0910-49f3-a87d-ceccf4dc0bf4")
+	)
+	(label "+3V3"
+		(at 69.85 191.77 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "156f1020-9243-4847-a767-def6b7afc0f5")
+	)
+	(label "GPIO23"
+		(at 46.99 64.77 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1a978def-f1a0-4619-8fbf-adc450f0015d")
+	)
+	(label "GATE_LIGHT_NO"
+		(at 250.19 44.45 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1b912ca6-9abb-4d3e-b642-082d278f0b75")
+	)
+	(label "GPIO24"
+		(at 154.94 166.37 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1ee47966-0f33-4c33-8b2c-5b66b4605862")
+	)
+	(label "PED_GATE_COM"
+		(at 222.25 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1fed644f-04f8-491d-8008-58076a47f559")
+	)
+	(label "K4"
+		(at 209.55 172.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "20bb8a6f-016d-4f2d-91d5-e562d588a667")
+	)
+	(label "GPIO27"
+		(at 154.94 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "20d9aa46-1c6d-42ba-9929-fdc60c275c2a")
+	)
+	(label "+5V"
+		(at 85.09 35.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "217c2359-01b9-44c3-89a8-544d12f3506c")
+	)
+	(label "BOILER_COM"
+		(at 250.19 167.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "254e89b5-2038-4d23-9c6b-126faa618fc9")
+	)
+	(label "GND"
+		(at 69.85 43.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2568e2ed-c263-4cd7-b04b-0520325e202a")
+	)
+	(label "OW_DATA"
+		(at 34.29 54.61 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2e58db6d-4b58-4865-9fa9-f49ec0ed3d59")
+	)
+	(label "+3V3"
+		(at 170.18 201.93 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2ef366f7-a7e5-413f-b025-b92e82921a37")
+	)
+	(label "+5V_PI"
+		(at 46.99 46.99 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "34d9da5a-e0c8-4454-89a5-f22c5709559a")
+	)
+	(label "CTL1"
+		(at 129.54 74.93 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3578a679-3a5e-488d-82e5-6fa836820c12")
+	)
+	(label "GND"
+		(at 154.94 173.99 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3fb74866-fe96-46e6-9efd-cd64e8b1f8b3")
+	)
+	(label "GPIO23"
+		(at 154.94 140.97 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "448c4eb1-5715-444e-a9b5-92d758bd5a8e")
+	)
+	(label "GND"
+		(at 46.99 52.07 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "501c51b1-7dcc-4dde-9f3b-1a81c8fcfa6d")
+	)
+	(label "GATE_LIGHT_NO"
+		(at 219.71 52.07 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5492ec48-fdf8-46e7-ac74-5287a439af5a")
+	)
+	(label "GPIO22"
+		(at 109.22 67.31 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "566207b9-5197-4379-928c-e45d3adc127c")
 	)
 	(label "+3V3"
 		(at 34.29 46.99 0)
@@ -5193,7 +4543,47 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f6353e7f-1612-4091-9f98-7431fc7169d8")
+		(uuid "58b0dceb-a463-49e0-b1bd-bea7b23b98ea")
+	)
+	(label "+5V"
+		(at 100.33 43.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "592dc57e-3b8d-4978-b150-970077abfa3e")
+	)
+	(label "OW_DATA"
+		(at 135.89 214.63 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5be93e4e-a09d-468f-9f9f-38db64ce2e5a")
+	)
+	(label "K4"
+		(at 129.54 72.39 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5d0b7253-531d-4c38-84d4-e3ee7d704fe7")
+	)
+	(label "BOILER_NO"
+		(at 219.71 172.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5d243e9c-7d62-43d9-aab7-2faf3146d56d")
 	)
 	(label "+5V_PI"
 		(at 59.69 25.4 0)
@@ -5203,7 +4593,477 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "faf77160-6771-4864-ad3c-f4d1d53443b9")
+		(uuid "67af20e5-babb-461b-bece-0b641d9c29d4")
+	)
+	(label "GND"
+		(at 143.51 214.63 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "693876ac-f790-4156-8469-644ea61cd4d3")
+	)
+	(label "+5V"
+		(at 209.55 36.83 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6b53d827-951c-4bcc-bef8-381298bef3cb")
+	)
+	(label "AUTO_GATE_NO"
+		(at 250.19 85.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6b573061-c3f4-43de-9ac9-cfe7feed7133")
+	)
+	(label "+5V"
+		(at 74.93 25.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6f33e428-12a9-4166-8af9-aa21301ca93c")
+	)
+	(label "K1"
+		(at 129.54 64.77 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "70fc42d9-6fe8-4063-adaf-fb7eb49fd2dc")
+	)
+	(label "+3V3"
+		(at 90.17 25.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "71d66ea0-53fe-40ed-bcdb-46a79a56684b")
+	)
+	(label "GPIO18"
+		(at 46.99 59.69 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "72453d21-9363-4eb5-a4e4-27898d7c3089")
+	)
+	(label "GPIO22"
+		(at 154.94 66.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "73ad780b-75ae-47b1-9d09-14a6fda9af46")
+	)
+	(label "GND"
+		(at 154.94 73.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "760b2087-05ec-4be6-9987-e4b04ff2419b")
+	)
+	(label "GND"
+		(at 46.99 62.23 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7766cb29-1b62-4eef-9df9-e126a5abc4ec")
+	)
+	(label "GND"
+		(at 85.09 55.88 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7bbf20ef-4e50-4747-9ed1-07ea19e9bc46")
+	)
+	(label "K2"
+		(at 129.54 67.31 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7d1148b6-594f-4cfe-9033-65ab27ae2ee9")
+	)
+	(label "+3V3"
+		(at 34.29 67.31 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7f72e878-a9cf-4cb8-b620-d642099df42a")
+	)
+	(label "GATE_LIGHT_COM"
+		(at 250.19 46.99 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "81190550-c16e-4e8f-9f68-c260b11b215c")
+	)
+	(label "GPIO23"
+		(at 109.22 74.93 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "813672d9-79e6-4784-a8e6-d6ae1331a942")
+	)
+	(label "+5V_PI"
+		(at 46.99 49.53 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8440efc5-1e2e-4284-8427-d9355eb6af5a")
+	)
+	(label "GPIO27"
+		(at 34.29 62.23 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "863b75f3-8ae7-4611-94b8-dcb13fe5e9cf")
+	)
+	(label "OW_PROT"
+		(at 170.18 207.01 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "89db0f83-2ad9-426c-8ed6-746c373a1bd3")
+	)
+	(label "K2"
+		(at 209.55 92.71 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8c0dcf25-40c2-4135-bb71-685378fb77a8")
+	)
+	(label "OW_PROT"
+		(at 160.02 191.77 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8cba0807-6f7f-4618-b05a-94b0a4873ffe")
+	)
+	(label "GPIO18"
+		(at 109.22 72.39 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8e03f6b0-ecac-4942-a7aa-7062240bee10")
+	)
+	(label "GND"
+		(at 34.29 57.15 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8fab62e3-c94b-4437-a870-17ba93c95334")
+	)
+	(label "GND"
+		(at 250.19 212.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "957fffb4-d600-4bdb-b23d-0feae1ffbbb9")
+	)
+	(label "AUTO_GATE_COM"
+		(at 250.19 87.63 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9598721a-f835-4f5d-8c00-3366a8277b9f")
+	)
+	(label "CTL1"
+		(at 250.19 214.63 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "971243e4-98e6-4d95-8c68-3d373cb4772c")
+	)
+	(label "+5V"
+		(at 100.33 55.88 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "971f2cdb-c0eb-4fb1-8d62-cb81e519fc83")
+	)
+	(label "CTL2"
+		(at 129.54 77.47 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "987452d2-f0ea-4b8d-9b53-87c623fe6b25")
+	)
+	(label "GND"
+		(at 154.94 123.19 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9bd2670c-309f-4643-a03c-a2b88a61b603")
+	)
+	(label "GND"
+		(at 105.41 25.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a9a6ab1a-1535-46af-9e94-66b301931a56")
+	)
+	(label "GPIO18"
+		(at 154.94 115.57 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "aba683b0-40a4-4d61-8139-4ad9be96ccf0")
+	)
+	(label "CTL2"
+		(at 250.19 217.17 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "afea9248-31db-4433-8052-9d3e488f6092")
+	)
+	(label "GND"
+		(at 154.94 48.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b05217d9-4f88-499e-bf68-42ca5f5d0a41")
+	)
+	(label "GND"
+		(at 119.38 87.63 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b3ba1730-7095-469a-bb93-43b8880ea0c5")
+	)
+	(label "GATE_LIGHT_COM"
+		(at 222.25 36.83 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b459e369-7504-4aac-8a4c-3f999f666285")
+	)
+	(label "+5V"
+		(at 209.55 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b582ce68-a7d8-4b08-9050-1635b3a3c452")
+	)
+	(label "PED_GATE_NO"
+		(at 219.71 132.08 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b97f23f5-2c88-45c1-be91-8feafcdd46ed")
+	)
+	(label "AUTO_GATE_COM"
+		(at 222.25 77.47 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bd68da66-a1b4-45b2-9ec1-3c6d8e5a5021")
+	)
+	(label "+5V_PI"
+		(at 100.33 35.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bdd5453a-b2fb-4b7a-b58d-b2ba4171e241")
+	)
+	(label "K1"
+		(at 209.55 52.07 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "be347831-be33-4549-ba54-e578d0e89784")
+	)
+	(label "+5V"
+		(at 69.85 35.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bf9c87c3-6266-4eb9-b347-292840fab6ca")
+	)
+	(label "GND"
+		(at 69.85 199.39 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c4d96697-98ea-4be1-bb9e-f87bbcdcb9cb")
+	)
+	(label "PED_GATE_COM"
+		(at 250.19 127 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c529dad7-c0d2-4566-bc92-7420adcd405b")
+	)
+	(label "GND"
+		(at 170.18 204.47 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c586465b-fbb5-43c3-8446-5d23d5f2230c")
+	)
+	(label "+5V"
+		(at 250.19 209.55 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ca62252f-8fd9-4ac7-8daf-55e93acf1b38")
+	)
+	(label "GPIO24"
+		(at 109.22 77.47 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cbc84925-4b51-4d0c-8c81-b2cd7f7cb9d9")
+	)
+	(label "GND"
+		(at 46.99 69.85 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ce950f33-7528-4744-9314-adef3c3e61db")
+	)
+	(label "BOILER_NO"
+		(at 250.19 165.1 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d5ca44f2-ec9e-4b35-b24b-fe3e043c8fe4")
 	)
 	(label "GPIO22"
 		(at 34.29 64.77 0)
@@ -5213,806 +5073,147 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "fcff9162-88da-4524-8afc-94cf9184b6ad")
+		(uuid "d6f30a9a-f749-46bf-be12-3376b8556be6")
 	)
-	(symbol
-		(lib_id "Device:R")
-		(at 154.94 119.38 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "030ba3d0-6c19-45f0-987c-3cbd69a764c6")
-		(property "Reference" "R4"
-			(at 156.972 119.38 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
+	(label "GND"
+		(at 154.94 148.59 0)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left bottom)
 		)
-		(property "Value" "10k"
-			(at 154.94 119.38 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 153.162 119.38 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 154.94 119.38 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 154.94 119.38 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "222f51f2-5ef2-437b-a9c7-1ed7c058524d")
-		)
-		(pin "2"
-			(uuid "4887e2d3-ab77-41e5-bde2-935b462573bc")
-		)
-		(instances
-			(project "poderebot-io"
-				(path "/1a0c15d3-7b65-4bda-a84e-2b91e9915316"
-					(reference "R4")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "d7e2a775-a6a3-457a-9571-bc810da65b64")
 	)
-	(symbol
-		(lib_id "Connector:Screw_Terminal_01x02")
-		(at 255.27 44.45 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "057c73c4-4bfd-4509-92bb-bb23be0eff11")
-		(property "Reference" "J2"
-			(at 255.27 46.99 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
+	(label "GND"
+		(at 85.09 43.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left bottom)
 		)
-		(property "Value" "LUCI CANCELLO"
-			(at 255.27 39.37 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm"
-			(at 255.27 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 255.27 44.45 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 255.27 44.45 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d80e5f14-480d-4d61-8fd9-27f139f4fdc1")
-		)
-		(pin "2"
-			(uuid "288b3d63-caa9-4a8d-b0b3-8064d540dfbd")
-		)
-		(instances
-			(project "poderebot-io"
-				(path "/1a0c15d3-7b65-4bda-a84e-2b91e9915316"
-					(reference "J2")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "da5a9951-64c0-40b9-a8ca-ff8be747f3df")
 	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 59.69 25.4 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "210f3538-cb83-4ecb-8582-c818ecda97df")
-		(property "Reference" "PWR1"
-			(at 59.69 27.305 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
+	(label "+5V"
+		(at 129.54 62.23 0)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left bottom)
 		)
-		(property "Value" "PWR_FLAG"
-			(at 59.69 20.32 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 59.69 25.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 59.69 25.4 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 59.69 25.4 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "43057395-af35-4e8b-806a-3767217e53c1")
-		)
-		(instances
-			(project "poderebot-io"
-				(path "/1a0c15d3-7b65-4bda-a84e-2b91e9915316"
-					(reference "PWR1")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "dcc8d12f-35e8-4551-a925-875c10e28e55")
 	)
-	(symbol
-		(lib_id "Relay:FINDER-32.21-x300")
-		(at 214.63 165.1 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "230bfdf2-b01e-4048-85e9-af08f4939e71")
-		(property "Reference" "K4"
-			(at 226.06 168.91 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
+	(label "+5V"
+		(at 85.09 48.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left bottom)
 		)
-		(property "Value" "32.21.7.005"
-			(at 226.06 166.37 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Relay_THT:Relay_SPST_Finder_32.21-x300"
-			(at 246.888 164.338 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 214.63 165.1 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 214.63 165.1 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "11"
-			(uuid "2cc41bc6-fa4f-4ac9-9744-f0f18212b228")
-		)
-		(pin "14"
-			(uuid "9cdd920b-bd33-4ebe-99f4-a3d3252a769e")
-		)
-		(pin "A1"
-			(uuid "4aaccb0f-605f-416b-8af0-5eafc143c86a")
-		)
-		(pin "A2"
-			(uuid "99ebfc71-fa8c-4587-a684-d8bad653b3ef")
-		)
-		(instances
-			(project "poderebot-io"
-				(path "/1a0c15d3-7b65-4bda-a84e-2b91e9915316"
-					(reference "K4")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "dd8c9821-075e-486a-a8de-88606ee374f0")
 	)
-	(symbol
-		(lib_id "Device:C")
-		(at 85.09 52.07 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2a810198-8102-4d11-af14-4bb6037749d2")
-		(property "Reference" "C3"
-			(at 85.725 54.61 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
+	(label "+3V3"
+		(at 139.7 191.77 0)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left bottom)
 		)
-		(property "Value" "100nF"
-			(at 85.725 49.53 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 86.0552 48.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 85.09 52.07 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 85.09 52.07 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9acfc74f-a1c9-4c11-a16c-92d5516386bb")
-		)
-		(pin "2"
-			(uuid "5caeb81a-2d92-4373-8ff7-9dc65dbb9506")
-		)
-		(instances
-			(project "poderebot-io"
-				(path "/1a0c15d3-7b65-4bda-a84e-2b91e9915316"
-					(reference "C3")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "de518bea-3d50-4b81-bbc5-f81666a0dd3e")
 	)
-	(symbol
-		(lib_id "Connector:Screw_Terminal_01x02")
-		(at 255.27 124.46 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2b05b208-96db-4932-ab1f-bd42949d215c")
-		(property "Reference" "J4"
-			(at 255.27 127 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
+	(label "GPIO17"
+		(at 34.29 59.69 0)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left bottom)
 		)
-		(property "Value" "CANCELLO PED"
-			(at 255.27 119.38 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm"
-			(at 255.27 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 255.27 124.46 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 255.27 124.46 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "99fdf6ce-de32-43d8-8186-ebc92f11a173")
-		)
-		(pin "2"
-			(uuid "9ccaa97b-44f5-4f52-846c-bbe69d405bcb")
-		)
-		(instances
-			(project "poderebot-io"
-				(path "/1a0c15d3-7b65-4bda-a84e-2b91e9915316"
-					(reference "J4")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "e111ae4c-46c2-49a9-99e6-2e038eac6c18")
 	)
-	(symbol
-		(lib_id "Relay:FINDER-32.21-x300")
-		(at 214.63 124.46 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2eb53b95-a328-4751-9da8-a98070990b61")
-		(property "Reference" "K3"
-			(at 226.06 128.27 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
+	(label "K3"
+		(at 129.54 69.85 0)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left bottom)
 		)
-		(property "Value" "32.21.7.005"
-			(at 226.06 125.73 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Relay_THT:Relay_SPST_Finder_32.21-x300"
-			(at 246.888 123.698 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 214.63 124.46 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 214.63 124.46 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "11"
-			(uuid "eeb339f5-3775-418c-9fd1-dcc61b068cfa")
-		)
-		(pin "14"
-			(uuid "2489081f-9065-42f0-8de2-5a493551bc4a")
-		)
-		(pin "A1"
-			(uuid "209b07b1-789e-4620-8dcf-9797690bbc29")
-		)
-		(pin "A2"
-			(uuid "43639669-b41d-4b3a-9826-59ef79733535")
-		)
-		(instances
-			(project "poderebot-io"
-				(path "/1a0c15d3-7b65-4bda-a84e-2b91e9915316"
-					(reference "K3")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "e116f920-2931-4f72-b296-8fe5a7828252")
 	)
-	(symbol
-		(lib_id "Device:R")
-		(at 154.94 95.25 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2f0c7f70-09d2-4457-b056-11c98107ce6f")
-		(property "Reference" "R3"
-			(at 156.972 95.25 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
+	(label "K3"
+		(at 209.55 132.08 0)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left bottom)
 		)
-		(property "Value" "10k"
-			(at 154.94 95.25 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 153.162 95.25 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 154.94 95.25 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 154.94 95.25 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "35d61936-ec43-4414-a29a-e10d8019a43e")
-		)
-		(pin "2"
-			(uuid "b5bc3e47-a366-4bb5-be41-fe0f05b43cc1")
-		)
-		(instances
-			(project "poderebot-io"
-				(path "/1a0c15d3-7b65-4bda-a84e-2b91e9915316"
-					(reference "R3")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "e6147b4e-b681-43ba-ab0b-f24622f65d19")
 	)
-	(symbol
-		(lib_id "Connector:Screw_Terminal_01x02")
-		(at 255.27 165.1 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3404180f-4558-4cb6-a24d-68510ef562f6")
-		(property "Reference" "J5"
-			(at 255.27 167.64 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
+	(label "GPIO27"
+		(at 109.22 69.85 0)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left bottom)
 		)
-		(property "Value" "CALDAIA"
-			(at 255.27 160.02 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm"
-			(at 255.27 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 255.27 165.1 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 255.27 165.1 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "bc018872-20af-4dae-822f-e94fb48a06f4")
-		)
-		(pin "2"
-			(uuid "4a51677c-ffbb-4fe7-a298-60e3b43e04d0")
-		)
-		(instances
-			(project "poderebot-io"
-				(path "/1a0c15d3-7b65-4bda-a84e-2b91e9915316"
-					(reference "J5")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "f0f72528-aa49-40f2-81bf-72c3ceaa3340")
 	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 100.33 72.39 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3820fb49-bad9-43fe-9a33-ec936f46a91b")
-		(property "Reference" "D5"
-			(at 100.33 74.93 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
+	(label "GPIO17"
+		(at 154.94 40.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left bottom)
 		)
-		(property "Value" "PWR"
-			(at 100.33 69.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
+		(uuid "f2016dd0-175c-4242-8a2d-934762376dd3")
+	)
+	(label "BOILER_COM"
+		(at 222.25 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left bottom)
 		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
-			(at 100.33 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+		(uuid "f63d28ca-f274-4b4c-8533-8b5fca387fd8")
+	)
+	(label "PED_GATE_NO"
+		(at 250.19 124.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left bottom)
 		)
-		(property "Datasheet" ""
-			(at 100.33 72.39 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+		(uuid "f70f0a2e-bf62-4a3d-b509-00d358767183")
+	)
+	(label "GPIO17"
+		(at 109.22 64.77 0)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left bottom)
 		)
-		(property "Description" ""
-			(at 100.33 72.39 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+		(uuid "f95dace3-35fb-444d-bcd5-ac07a83bf6f5")
+	)
+	(label "+5V"
+		(at 209.55 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left bottom)
 		)
-		(pin "1"
-			(uuid "6a6e5c19-18e0-4af3-8e67-31cf13e01e5c")
-		)
-		(pin "2"
-			(uuid "af823540-dd73-4267-b8e7-3e2b9e6441ce")
-		)
-		(instances
-			(project "poderebot-io"
-				(path "/1a0c15d3-7b65-4bda-a84e-2b91e9915316"
-					(reference "D5")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "fdbfecb3-6b76-4fa9-b33d-14d435991623")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -6024,7 +5225,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "3f72c0f8-b244-49c5-a074-f9ea1a7f4285")
+		(uuid "0e5a1aef-be46-4f34-ba31-7c1387d25154")
 		(property "Reference" "C4"
 			(at 70.485 198.12 0)
 			(show_name no)
@@ -6079,1690 +5280,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "42b14fd2-89d6-47d9-a1c6-86f8f6ec3821")
+			(uuid "2337cfb2-8440-482c-ad3a-7a92a5a963e8")
 		)
 		(pin "2"
-			(uuid "a4fb76c9-91ba-42a6-bffe-d462c5610afb")
+			(uuid "f173d0a1-2327-469d-99f2-92ca5088d817")
 		)
 		(instances
 			(project "poderebot-io"
-				(path "/1a0c15d3-7b65-4bda-a84e-2b91e9915316"
+				(path "/31ce342b-aabe-41dc-b3e9-caedb23003d5"
 					(reference "C4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:Screw_Terminal_01x06")
-		(at 255.27 214.63 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "522cc899-6a5f-4830-b320-76a63ab74d84")
-		(property "Reference" "J7"
-			(at 255.27 222.25 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "COMANDO LUCI"
-			(at 255.27 204.47 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-06P_1x06_P5.00mm"
-			(at 255.27 214.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 255.27 214.63 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 255.27 214.63 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a83b6684-e751-4059-8d41-7a2b6acd82a8")
-		)
-		(pin "2"
-			(uuid "be22989b-7f77-4c52-b8c7-4e423cdc7717")
-		)
-		(pin "3"
-			(uuid "9cec260a-985a-4987-8797-86da62e8ce41")
-		)
-		(pin "4"
-			(uuid "80025a58-9763-49bf-a3e9-06391852014b")
-		)
-		(pin "5"
-			(uuid "ab5a24b2-57c1-45a3-a287-846edbd1e3ce")
-		)
-		(pin "6"
-			(uuid "0870a95a-a61d-4af5-b3cd-6709c2dc11b5")
-		)
-		(instances
-			(project "poderebot-io"
-				(path "/1a0c15d3-7b65-4bda-a84e-2b91e9915316"
-					(reference "J7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 154.94 69.85 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5a4b2ee0-c32c-4a15-8002-b1f437259b8b")
-		(property "Reference" "R2"
-			(at 156.972 69.85 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 154.94 69.85 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 153.162 69.85 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 154.94 69.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 154.94 69.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "335931ff-2b6c-4a7b-af25-d55cfed24e9e")
-		)
-		(pin "2"
-			(uuid "5f746cb2-de49-450e-b259-5f5edf14b2a2")
-		)
-		(instances
-			(project "poderebot-io"
-				(path "/1a0c15d3-7b65-4bda-a84e-2b91e9915316"
-					(reference "R2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 154.94 170.18 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6b7dcc93-8edd-4266-bb2e-207b4e79c5e1")
-		(property "Reference" "R6"
-			(at 156.972 170.18 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 154.94 170.18 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 153.162 170.18 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 154.94 170.18 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 154.94 170.18 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "90617b39-4135-4395-9e02-43877c58c475")
-		)
-		(pin "2"
-			(uuid "765163f8-a501-4125-9368-a2dcd6775ea9")
-		)
-		(instances
-			(project "poderebot-io"
-				(path "/1a0c15d3-7b65-4bda-a84e-2b91e9915316"
-					(reference "R6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 139.7 195.58 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "74bc2566-ec64-4b71-98f5-bb1727a72645")
-		(property "Reference" "R12"
-			(at 141.732 195.58 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "4.7k"
-			(at 139.7 195.58 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 137.922 195.58 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 139.7 195.58 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 139.7 195.58 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b8ae46d5-8163-4418-b533-db74910be82e")
-		)
-		(pin "2"
-			(uuid "d1bc1232-bcfc-4ff7-a0fe-f979b026c2a2")
-		)
-		(instances
-			(project "poderebot-io"
-				(path "/1a0c15d3-7b65-4bda-a84e-2b91e9915316"
-					(reference "R12")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:Screw_Terminal_01x02")
-		(at 255.27 85.09 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7a4f29cd-ab0a-4923-a814-ac43e7181b48")
-		(property "Reference" "J3"
-			(at 255.27 87.63 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "CANCELLO AUTO"
-			(at 255.27 80.01 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm"
-			(at 255.27 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 255.27 85.09 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 255.27 85.09 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3529194e-f3da-4c0a-aed9-3d32caf62ee6")
-		)
-		(pin "2"
-			(uuid "14cdd8e8-7e05-4b44-b37d-0836c1ac324a")
-		)
-		(instances
-			(project "poderebot-io"
-				(path "/1a0c15d3-7b65-4bda-a84e-2b91e9915316"
-					(reference "J3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 90.17 25.4 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7af1e237-31ef-461f-b9e2-2aefcee98474")
-		(property "Reference" "PWR3"
-			(at 90.17 27.305 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 90.17 20.32 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 90.17 25.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 90.17 25.4 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 90.17 25.4 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "fe8944dd-5eb0-4ec6-939e-b1607a28fb8f")
-		)
-		(instances
-			(project "poderebot-io"
-				(path "/1a0c15d3-7b65-4bda-a84e-2b91e9915316"
-					(reference "PWR3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 105.41 25.4 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "87966983-d2e2-4218-a9ab-91335404347f")
-		(property "Reference" "PWR4"
-			(at 105.41 27.305 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 105.41 20.32 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 105.41 25.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 105.41 25.4 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 105.41 25.4 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9e5ef79f-c012-487e-bebd-4509ce872596")
-		)
-		(instances
-			(project "poderebot-io"
-				(path "/1a0c15d3-7b65-4bda-a84e-2b91e9915316"
-					(reference "PWR4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:D_TVS")
-		(at 139.7 214.63 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "894d57c1-2f1e-439b-a8a5-ce067f96118a")
-		(property "Reference" "D6"
-			(at 139.7 217.17 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "PESD5V0S1BA"
-			(at 139.7 212.09 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SOD-323"
-			(at 139.7 214.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 139.7 214.63 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 139.7 214.63 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0800d166-78cc-4f5e-a3a5-276a2076dd51")
-		)
-		(pin "2"
-			(uuid "a9747d94-9685-469d-b06f-1369f3a14ccc")
-		)
-		(instances
-			(project "poderebot-io"
-				(path "/1a0c15d3-7b65-4bda-a84e-2b91e9915316"
-					(reference "D6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Relay:FINDER-32.21-x300")
-		(at 214.63 85.09 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "8b0164fb-054c-48ab-b9e7-bde021f5d83d")
-		(property "Reference" "K2"
-			(at 226.06 88.9 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "32.21.7.005"
-			(at 226.06 86.36 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Relay_THT:Relay_SPST_Finder_32.21-x300"
-			(at 246.888 84.328 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 214.63 85.09 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 214.63 85.09 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "11"
-			(uuid "aed58939-07c0-49d0-8341-4b104ecf4acd")
-		)
-		(pin "14"
-			(uuid "3b7d0289-313d-4774-beaa-fa1e89e2198a")
-		)
-		(pin "A1"
-			(uuid "405d041f-7da4-4cbf-ac24-2b2dfa19f0de")
-		)
-		(pin "A2"
-			(uuid "e0ecb9c2-42de-4412-99bc-531a2b8cc805")
-		)
-		(instances
-			(project "poderebot-io"
-				(path "/1a0c15d3-7b65-4bda-a84e-2b91e9915316"
-					(reference "K2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Transistor_Array:ULN2803A")
-		(at 119.38 69.85 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9cea6091-989f-4bc5-9b20-a666a2a05d03")
-		(property "Reference" "U1"
-			(at 119.38 83.185 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "ULN2803A"
-			(at 119.38 81.28 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_DIP:DIP-18_W7.62mm"
-			(at 120.65 53.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 119.38 69.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 119.38 69.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2e7fe0ad-f26b-486d-adad-a5bca756273b")
-		)
-		(pin "2"
-			(uuid "f976d7aa-ccf1-48a5-83c4-b5733a6435dd")
-		)
-		(pin "3"
-			(uuid "d46465bf-bb47-45e9-8ca5-75d9a3bacc6a")
-		)
-		(pin "4"
-			(uuid "ae43aa3d-d8be-444b-811a-398f72f980d6")
-		)
-		(pin "5"
-			(uuid "b6bf641c-a64e-4751-9456-e2b194d055ab")
-		)
-		(pin "6"
-			(uuid "085a541c-67e5-4ee5-805a-70a37b0c5679")
-		)
-		(pin "7"
-			(uuid "05481ab4-7f00-430f-bf48-6438498b09dc")
-		)
-		(pin "8"
-			(uuid "6382dcc9-6e0c-4251-9595-c824e045e3d4")
-		)
-		(pin "9"
-			(uuid "bd620956-7e9a-498a-bb27-258fb2bca5d0")
-		)
-		(pin "10"
-			(uuid "5795e64d-0c57-4d5d-8872-8f183cea75d9")
-		)
-		(pin "11"
-			(uuid "e041aae5-2d2a-4f7a-9e43-f34f37dc4088")
-		)
-		(pin "12"
-			(uuid "c27d8213-323e-4a01-a634-726a8b6704a4")
-		)
-		(pin "13"
-			(uuid "c20f474c-5c71-42d2-ba88-cc38f0932790")
-		)
-		(pin "14"
-			(uuid "af9a258a-4066-4cae-b868-e9551eae2b0b")
-		)
-		(pin "15"
-			(uuid "6b9bba12-f074-441a-afdf-b28d76d9d453")
-		)
-		(pin "16"
-			(uuid "bcd1fed1-afe4-436b-8d41-e8c130792f58")
-		)
-		(pin "17"
-			(uuid "6dd8bada-629e-4e1d-951c-97540a57d24c")
-		)
-		(pin "18"
-			(uuid "fc0e037b-dcb7-40ed-9eab-f70a0f1dbbb5")
-		)
-		(instances
-			(project "poderebot-io"
-				(path "/1a0c15d3-7b65-4bda-a84e-2b91e9915316"
-					(reference "U1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 154.94 44.45 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a0a2f664-039a-4a72-89f8-5df3c535e63b")
-		(property "Reference" "R1"
-			(at 156.972 44.45 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 154.94 44.45 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 153.162 44.45 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 154.94 44.45 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 154.94 44.45 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "75d7786e-10f4-413a-b689-817dc8bb4c96")
-		)
-		(pin "2"
-			(uuid "69e94f67-1b09-4bf1-b1fe-58ce3383173c")
-		)
-		(instances
-			(project "poderebot-io"
-				(path "/1a0c15d3-7b65-4bda-a84e-2b91e9915316"
-					(reference "R1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:Screw_Terminal_01x03")
-		(at 175.26 204.47 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a2667ef7-b7bd-4299-9bcc-7b813e4ae473")
-		(property "Reference" "J6"
-			(at 175.26 209.55 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "SONDA 1WIRE"
-			(at 175.26 199.39 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-03P_1x03_P5.00mm"
-			(at 175.26 204.47 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 175.26 204.47 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 175.26 204.47 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "dd29b3a4-c82b-4b0a-a191-769a218c3cdc")
-		)
-		(pin "2"
-			(uuid "3a786b7f-1c8e-4c45-900d-3b8d2ef639e6")
-		)
-		(pin "3"
-			(uuid "cf5227d2-5629-4be7-aa3b-0d0667aa35b7")
-		)
-		(instances
-			(project "poderebot-io"
-				(path "/1a0c15d3-7b65-4bda-a84e-2b91e9915316"
-					(reference "J6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 85.09 39.37 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ad2b7365-71fb-486f-b34c-5bdd6e3d36bd")
-		(property "Reference" "C2"
-			(at 85.725 41.91 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10uF"
-			(at 85.725 36.83 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 86.0552 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 85.09 39.37 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 85.09 39.37 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f8f010d4-9935-47ac-a2bd-28007961c7b2")
-		)
-		(pin "2"
-			(uuid "88aab9e4-9581-4f96-9ca7-928451c2785b")
-		)
-		(instances
-			(project "poderebot-io"
-				(path "/1a0c15d3-7b65-4bda-a84e-2b91e9915316"
-					(reference "C2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_02x20_Odd_Even")
-		(at 39.37 69.85 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b40137ee-748a-476a-bb73-65ea704f7597")
-		(property "Reference" "J1"
-			(at 40.64 95.25 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "2x20"
-			(at 40.64 41.91 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical"
-			(at 39.37 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 39.37 69.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 39.37 69.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3ccf5d74-7858-4794-8c2f-be735f1e8c87")
-		)
-		(pin "2"
-			(uuid "073b7de3-659f-493f-9998-5b142fc3e6a7")
-		)
-		(pin "3"
-			(uuid "437e2c87-0fed-4555-b031-2087e013999e")
-		)
-		(pin "4"
-			(uuid "0937645b-60b1-441a-a2c6-f00113455d31")
-		)
-		(pin "5"
-			(uuid "436cd4c4-d266-4bf5-a0ea-f4a2d7f48238")
-		)
-		(pin "6"
-			(uuid "3c063799-e601-4a77-b831-add04cec9e38")
-		)
-		(pin "7"
-			(uuid "7062c526-55e5-417f-8d4b-e9cc2bf528fc")
-		)
-		(pin "8"
-			(uuid "d0fd2807-0af5-4e8c-ad31-73199147f934")
-		)
-		(pin "9"
-			(uuid "2ca7b7ec-d898-492d-91ed-2c39f76ba6a2")
-		)
-		(pin "10"
-			(uuid "69c74480-b97e-4fd5-82d1-6b7273e9f1bf")
-		)
-		(pin "11"
-			(uuid "4fa49987-9465-470d-88ea-ee0db007e754")
-		)
-		(pin "12"
-			(uuid "8d8bf731-cf32-4d00-b6e7-902a116a179a")
-		)
-		(pin "13"
-			(uuid "37008c7c-e614-49b2-bcc2-d94f53e86a57")
-		)
-		(pin "14"
-			(uuid "0dacd241-44be-4f32-b7dc-b2bb2010a568")
-		)
-		(pin "15"
-			(uuid "bfa645a6-7f4b-4eb7-9fee-cd4b528d6812")
-		)
-		(pin "16"
-			(uuid "2708719f-0287-47d2-ae9b-deef8477d724")
-		)
-		(pin "17"
-			(uuid "7b57eba6-3d3f-4b68-8413-19adc1b4e787")
-		)
-		(pin "18"
-			(uuid "0f5dec05-bfc0-4398-8257-015f3efc694e")
-		)
-		(pin "19"
-			(uuid "3af6e6aa-24c7-45dc-a490-9cdaf819b2fa")
-		)
-		(pin "20"
-			(uuid "80c0362b-c766-4512-b3e7-59f6f629641f")
-		)
-		(pin "21"
-			(uuid "800199e9-bdcb-493a-96a7-e0b0621c9101")
-		)
-		(pin "22"
-			(uuid "8e87eb43-9ffa-49fe-b32d-a49848131fc0")
-		)
-		(pin "23"
-			(uuid "c307faaf-5dd4-4bde-b592-1c407c7b53c5")
-		)
-		(pin "24"
-			(uuid "7b3b07c1-98c4-43a4-91e8-86506c4bb5d6")
-		)
-		(pin "25"
-			(uuid "b0aa3bd9-c9e4-426c-af2d-c93771a8fc4b")
-		)
-		(pin "26"
-			(uuid "ed0b3087-3ed4-4366-bdf7-9fc999c6c601")
-		)
-		(pin "27"
-			(uuid "432ab911-1d0c-4f9f-895c-d2dfece71d4e")
-		)
-		(pin "28"
-			(uuid "25d5c8e1-35f9-4cb0-b837-30ddf1250d95")
-		)
-		(pin "29"
-			(uuid "3ba99c68-e207-4223-af66-0810fd46ac05")
-		)
-		(pin "30"
-			(uuid "21c60eb6-9113-4893-99e6-803b7e63c545")
-		)
-		(pin "31"
-			(uuid "4791aebb-dc32-4d0c-8a57-34c87add4c2c")
-		)
-		(pin "32"
-			(uuid "7d68f512-1e40-47d8-b230-85421d828794")
-		)
-		(pin "33"
-			(uuid "06f72af7-efa9-4035-b398-c0a0f3ace7a6")
-		)
-		(pin "34"
-			(uuid "719bc168-7fcd-46ec-848a-2aa1e3648861")
-		)
-		(pin "35"
-			(uuid "02b25f22-a258-44fc-81db-1b863dd786cc")
-		)
-		(pin "36"
-			(uuid "07f1820b-e231-407b-a4b9-dcc10ebad006")
-		)
-		(pin "37"
-			(uuid "adb06bbd-00b0-4078-aae3-f571780ee699")
-		)
-		(pin "38"
-			(uuid "7bc1eff5-9c38-4ee9-ba28-429618c042bf")
-		)
-		(pin "39"
-			(uuid "c4011d9e-3e1d-4e5a-9804-e8c2111534c1")
-		)
-		(pin "40"
-			(uuid "1f192cb3-3792-4588-8131-473d81fbb238")
-		)
-		(instances
-			(project "poderebot-io"
-				(path "/1a0c15d3-7b65-4bda-a84e-2b91e9915316"
-					(reference "J1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 160.02 195.58 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "bb271e07-8fbf-49e6-9b58-ae822516b5c7")
-		(property "Reference" "R13"
-			(at 162.052 195.58 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100"
-			(at 160.02 195.58 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 158.242 195.58 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 160.02 195.58 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 160.02 195.58 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "788a19c1-5558-483d-a4eb-c0482a6599d4")
-		)
-		(pin "2"
-			(uuid "fa976b20-f086-4464-8f3c-a20b31bb2fcc")
-		)
-		(instances
-			(project "poderebot-io"
-				(path "/1a0c15d3-7b65-4bda-a84e-2b91e9915316"
-					(reference "R13")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 154.94 144.78 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "be9f1f5c-4355-424e-b1eb-31559a7686f3")
-		(property "Reference" "R5"
-			(at 156.972 144.78 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 154.94 144.78 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 153.162 144.78 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 154.94 144.78 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 154.94 144.78 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "704dc959-4e54-4113-9d09-3fbb0cd49887")
-		)
-		(pin "2"
-			(uuid "e9ae7701-e6d1-44e4-8fee-22f9799da8b7")
-		)
-		(instances
-			(project "poderebot-io"
-				(path "/1a0c15d3-7b65-4bda-a84e-2b91e9915316"
-					(reference "R5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:Polyfuse")
-		(at 100.33 39.37 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c1acf45c-b895-4ad0-9a65-a912c7e85d97")
-		(property "Reference" "F1"
-			(at 97.79 39.37 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1.1A"
-			(at 102.87 39.37 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Fuse:Fuse_Bourns_MF-RG1100"
-			(at 101.6 34.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 100.33 39.37 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 100.33 39.37 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b064ba49-828e-4274-80fb-3db9102d10e2")
-		)
-		(pin "2"
-			(uuid "9ede3250-95ff-4940-a3f3-b76ecddaed80")
-		)
-		(instances
-			(project "poderebot-io"
-				(path "/1a0c15d3-7b65-4bda-a84e-2b91e9915316"
-					(reference "F1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C_Polarized")
-		(at 69.85 39.37 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c8712bfd-8b36-4110-9fed-5d3df042a25e")
-		(property "Reference" "C1"
-			(at 70.485 41.91 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "470uF"
-			(at 70.485 36.83 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
-			(at 70.8152 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 69.85 39.37 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 69.85 39.37 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a2c82adf-b838-4c97-bfd5-0a45a8c92d2e")
-		)
-		(pin "2"
-			(uuid "1bea585b-0b9d-463e-90ff-7a5a99cfa48b")
-		)
-		(instances
-			(project "poderebot-io"
-				(path "/1a0c15d3-7b65-4bda-a84e-2b91e9915316"
-					(reference "C1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 74.93 25.4 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c9ad4ba2-d5e6-4d9e-b1b8-196ea890831b")
-		(property "Reference" "PWR2"
-			(at 74.93 27.305 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 74.93 20.32 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 74.93 25.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 74.93 25.4 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 74.93 25.4 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "bae75fe5-ac44-42d5-b65f-c4ab4f66268d")
-		)
-		(instances
-			(project "poderebot-io"
-				(path "/1a0c15d3-7b65-4bda-a84e-2b91e9915316"
-					(reference "PWR2")
 					(unit 1)
 				)
 			)
@@ -7778,7 +5304,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d4e7d54c-0418-484e-850d-6f6672e2078c")
+		(uuid "116d549a-2fd8-44e0-90bf-c74bf2c92fad")
 		(property "Reference" "K1"
 			(at 226.06 48.26 0)
 			(show_name no)
@@ -7833,21 +5359,577 @@
 			)
 		)
 		(pin "11"
-			(uuid "728949c6-d199-41ae-994a-a6985a2b928a")
+			(uuid "98b991ee-61f4-48fb-aab6-f347dfdab975")
 		)
 		(pin "14"
-			(uuid "e09551fb-7a6d-41d4-9032-481b7f5e39a8")
+			(uuid "3e7bf55d-1178-49ce-9edb-fa60c242f8af")
 		)
 		(pin "A1"
-			(uuid "89a09c07-c2ad-45b3-9154-edca76f8cce8")
+			(uuid "eff3e9aa-3d18-4c59-a1f9-18670b55a672")
 		)
 		(pin "A2"
-			(uuid "9c192362-644b-4e1f-b034-ffed7437f40d")
+			(uuid "a9fb7678-03be-4731-b30a-89c94d11dd1f")
 		)
 		(instances
 			(project "poderebot-io"
-				(path "/1a0c15d3-7b65-4bda-a84e-2b91e9915316"
+				(path "/31ce342b-aabe-41dc-b3e9-caedb23003d5"
 					(reference "K1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 85.09 52.07 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "193920c2-fdb9-4110-b4d1-731e1f57a687")
+		(property "Reference" "C3"
+			(at 85.725 54.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 85.725 49.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 86.0552 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 85.09 52.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 85.09 52.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9529e457-4008-4db7-a103-02d3b321b410")
+		)
+		(pin "2"
+			(uuid "2f2d62a4-1333-4f9f-a12e-3733353ea9ae")
+		)
+		(instances
+			(project "poderebot-io"
+				(path "/31ce342b-aabe-41dc-b3e9-caedb23003d5"
+					(reference "C3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 154.94 44.45 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "20b42b00-9388-45cf-9695-96332fed1353")
+		(property "Reference" "R1"
+			(at 156.972 44.45 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 154.94 44.45 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 153.162 44.45 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 154.94 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 154.94 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9ce3327c-babf-422f-8921-595883170d0b")
+		)
+		(pin "2"
+			(uuid "59d33d0d-d526-4bae-ab37-9606ca5a40ee")
+		)
+		(instances
+			(project "poderebot-io"
+				(path "/31ce342b-aabe-41dc-b3e9-caedb23003d5"
+					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 154.94 119.38 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "26174922-0439-4ab3-88b0-71f4271831da")
+		(property "Reference" "R4"
+			(at 156.972 119.38 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 154.94 119.38 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 153.162 119.38 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 154.94 119.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 154.94 119.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "87b64138-063a-4448-9285-99e61ad79625")
+		)
+		(pin "2"
+			(uuid "0d310cdd-a0d1-486f-8c36-9a17d0bf0d6a")
+		)
+		(instances
+			(project "poderebot-io"
+				(path "/31ce342b-aabe-41dc-b3e9-caedb23003d5"
+					(reference "R4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 154.94 170.18 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3008ba2d-6d05-4d70-b81a-3f61275dec28")
+		(property "Reference" "R6"
+			(at 156.972 170.18 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 154.94 170.18 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 153.162 170.18 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 154.94 170.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 154.94 170.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "07677cfa-ff76-4001-928c-f0d8867d2178")
+		)
+		(pin "2"
+			(uuid "db263b41-4233-45bc-9d83-a9716bec5810")
+		)
+		(instances
+			(project "poderebot-io"
+				(path "/31ce342b-aabe-41dc-b3e9-caedb23003d5"
+					(reference "R6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 59.69 25.4 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3304f5b4-0304-443d-bb1e-a0a78ca84ece")
+		(property "Reference" "PWR1"
+			(at 59.69 27.305 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 59.69 20.32 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 59.69 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 59.69 25.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 59.69 25.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "513d5c06-4212-4d8b-8096-1d3c7611bc47")
+		)
+		(instances
+			(project "poderebot-io"
+				(path "/31ce342b-aabe-41dc-b3e9-caedb23003d5"
+					(reference "PWR1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Relay:FINDER-32.21-x300")
+		(at 214.63 85.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "340fd5fa-215d-4a12-9b18-feebfbfa8a52")
+		(property "Reference" "K2"
+			(at 226.06 88.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "32.21.7.005"
+			(at 226.06 86.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Relay_THT:Relay_SPST_Finder_32.21-x300"
+			(at 246.888 84.328 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 214.63 85.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 214.63 85.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "11"
+			(uuid "12f12596-ade8-4315-a0b8-e960035204b3")
+		)
+		(pin "14"
+			(uuid "ef53203c-77ad-4730-bd83-1b05942fe516")
+		)
+		(pin "A1"
+			(uuid "3f8a28a1-081c-4991-8a6b-95ef39f77eb1")
+		)
+		(pin "A2"
+			(uuid "bb460151-6c3a-4a66-9be4-452d144eafe7")
+		)
+		(instances
+			(project "poderebot-io"
+				(path "/31ce342b-aabe-41dc-b3e9-caedb23003d5"
+					(reference "K2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:Screw_Terminal_01x02")
+		(at 255.27 124.46 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3c259612-3356-4626-8201-f2283466ac06")
+		(property "Reference" "J4"
+			(at 255.27 127 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "CANCELLO PED"
+			(at 255.27 119.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm"
+			(at 255.27 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 255.27 124.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 255.27 124.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "78b17107-356d-4491-be0e-9666399953aa")
+		)
+		(pin "2"
+			(uuid "0d9a3779-7388-453d-a0d8-908b2282efda")
+		)
+		(instances
+			(project "poderebot-io"
+				(path "/31ce342b-aabe-41dc-b3e9-caedb23003d5"
+					(reference "J4")
 					(unit 1)
 				)
 			)
@@ -7863,7 +5945,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "f53fe556-6afd-4682-b802-3e43a4392483")
+		(uuid "41647c83-21a8-476a-981f-0d5c9ef2fe06")
 		(property "Reference" "R11"
 			(at 102.362 59.69 90)
 			(show_name no)
@@ -7918,15 +6000,1933 @@
 			)
 		)
 		(pin "1"
-			(uuid "806340d9-ad4f-4c2c-b499-f242b901ad8e")
+			(uuid "769ca4e5-bab2-49cd-b77b-0a6871d9ba53")
 		)
 		(pin "2"
-			(uuid "8e9932d7-bdf1-400f-be1b-0c1e37800b8a")
+			(uuid "ef267dbb-08d1-4509-9c46-d78ace7c82e1")
 		)
 		(instances
 			(project "poderebot-io"
-				(path "/1a0c15d3-7b65-4bda-a84e-2b91e9915316"
+				(path "/31ce342b-aabe-41dc-b3e9-caedb23003d5"
 					(reference "R11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_02x20_Odd_Even")
+		(at 39.37 69.85 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "512687d8-929f-4a7d-920c-7c3f03cd754c")
+		(property "Reference" "J1"
+			(at 40.64 95.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2x20"
+			(at 40.64 41.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical"
+			(at 39.37 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 39.37 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 39.37 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "87844b9b-efa6-4803-87fd-6dcc1906e641")
+		)
+		(pin "2"
+			(uuid "2f5314aa-44ad-4b9e-b091-b2fa4043f3d5")
+		)
+		(pin "3"
+			(uuid "39f85680-8ca1-4cb5-9214-f42a97c9871a")
+		)
+		(pin "4"
+			(uuid "50c6d944-9b06-4938-801e-dcaca3acabd0")
+		)
+		(pin "5"
+			(uuid "ac59ae84-1f0f-4c15-8f3c-11c3c015b912")
+		)
+		(pin "6"
+			(uuid "45098fcb-c114-4f24-a0ac-897290360b16")
+		)
+		(pin "7"
+			(uuid "6aa9826c-82d3-43e3-ac49-0a6cec3958f8")
+		)
+		(pin "8"
+			(uuid "8e12226e-5675-422c-b949-84a77e0e0adc")
+		)
+		(pin "9"
+			(uuid "757e19fe-5fce-4021-8096-d7490386ce78")
+		)
+		(pin "10"
+			(uuid "da80700b-fd86-40e1-a953-eef1f3343a6f")
+		)
+		(pin "11"
+			(uuid "79d66b3c-4716-4df4-ac5d-02d8a9bb312b")
+		)
+		(pin "12"
+			(uuid "a55a7e6c-feb1-49de-b52d-966e32f17137")
+		)
+		(pin "13"
+			(uuid "ac138d2f-626e-4e9d-8271-0e848c890daf")
+		)
+		(pin "14"
+			(uuid "e6cb1ce7-8207-43e3-b12f-a75c53a38ad1")
+		)
+		(pin "15"
+			(uuid "a229f95f-840d-4d67-808a-6214902e6c35")
+		)
+		(pin "16"
+			(uuid "232694eb-dd2a-4af3-9de7-39e6d7d6d45d")
+		)
+		(pin "17"
+			(uuid "a5114c39-7d6e-494c-9b52-4c531c35b537")
+		)
+		(pin "18"
+			(uuid "c145b6ca-ba0e-4ece-82d3-43632ef7a1c2")
+		)
+		(pin "19"
+			(uuid "01ee89b4-fb1b-46b5-9b6d-8e47a34c9312")
+		)
+		(pin "20"
+			(uuid "4775c822-fc50-4900-ac60-c037576c73c2")
+		)
+		(pin "21"
+			(uuid "89f80339-e3c4-4746-b5fd-86a60d0402cd")
+		)
+		(pin "22"
+			(uuid "83314462-845b-445d-a9bf-0402f7d373d2")
+		)
+		(pin "23"
+			(uuid "527e36f3-2f9d-4bc8-978d-f3b59667b42d")
+		)
+		(pin "24"
+			(uuid "d260c747-062b-4546-bd89-c3d3602188b3")
+		)
+		(pin "25"
+			(uuid "6b873edf-33d0-4861-b5b1-10c3b0b01c6d")
+		)
+		(pin "26"
+			(uuid "da5570cc-20e6-4a7a-ba30-45d0e8cda530")
+		)
+		(pin "27"
+			(uuid "66e8e9ef-17af-4a0d-82c7-a1d96bcddf0a")
+		)
+		(pin "28"
+			(uuid "f85e16cd-f366-4297-ac96-e9793c767dbd")
+		)
+		(pin "29"
+			(uuid "848b8d6b-3065-4924-9fce-120eb4f1d0d6")
+		)
+		(pin "30"
+			(uuid "c01243ce-bada-4711-a36d-19c221739a93")
+		)
+		(pin "31"
+			(uuid "81f0cb69-44ff-4596-99cd-0f4cf83c8997")
+		)
+		(pin "32"
+			(uuid "5acaf97c-e94b-422e-8bbb-634df6d522bd")
+		)
+		(pin "33"
+			(uuid "112635a5-99c8-4f66-b3e6-49e82eb4aad5")
+		)
+		(pin "34"
+			(uuid "041add3b-fb8c-4f04-b15a-e07487d80b2f")
+		)
+		(pin "35"
+			(uuid "9fefc5ae-7e35-4cca-a986-2a7903d98eb9")
+		)
+		(pin "36"
+			(uuid "e007de1a-445b-476f-a9a8-9745b0cbdff6")
+		)
+		(pin "37"
+			(uuid "34a15ad0-efe7-4d99-b0c3-68436a09fff7")
+		)
+		(pin "38"
+			(uuid "4c6500b5-bd73-41d8-9bad-9cc7bb5643b0")
+		)
+		(pin "39"
+			(uuid "a7465d5c-cd45-466a-b782-08e97b7cbe5a")
+		)
+		(pin "40"
+			(uuid "95e535af-7191-453d-b0d1-412da61926c4")
+		)
+		(instances
+			(project "poderebot-io"
+				(path "/31ce342b-aabe-41dc-b3e9-caedb23003d5"
+					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 160.02 195.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "53055665-cc3f-4c00-9be6-65b7134b790d")
+		(property "Reference" "R13"
+			(at 162.052 195.58 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100"
+			(at 160.02 195.58 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 158.242 195.58 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 160.02 195.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 160.02 195.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "399fafde-af81-46b7-80c2-19660a9a65c4")
+		)
+		(pin "2"
+			(uuid "b38f7ef7-6f29-4e3c-9d09-c63f0ecb37e4")
+		)
+		(instances
+			(project "poderebot-io"
+				(path "/31ce342b-aabe-41dc-b3e9-caedb23003d5"
+					(reference "R13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:Screw_Terminal_01x02")
+		(at 255.27 85.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "67b60ff7-a123-4aa1-8c5d-8821a886e7be")
+		(property "Reference" "J3"
+			(at 255.27 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "CANCELLO AUTO"
+			(at 255.27 80.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm"
+			(at 255.27 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 255.27 85.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 255.27 85.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c8892907-3f38-4832-9eab-9972b5aabb92")
+		)
+		(pin "2"
+			(uuid "a1dba2f4-6aed-4c05-9727-6d76ad211abc")
+		)
+		(instances
+			(project "poderebot-io"
+				(path "/31ce342b-aabe-41dc-b3e9-caedb23003d5"
+					(reference "J3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Transistor_Array:ULN2803A")
+		(at 119.38 69.85 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6c6ab5b8-39d9-4c98-b088-53bdba29a0d3")
+		(property "Reference" "U1"
+			(at 119.38 83.185 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "ULN2803A"
+			(at 119.38 81.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_DIP:DIP-18_W7.62mm"
+			(at 120.65 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 119.38 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 119.38 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "02531549-5e50-4492-9c9f-7460bd746e1a")
+		)
+		(pin "2"
+			(uuid "ab16aa52-9d8b-460c-ab38-9163a34f9d0c")
+		)
+		(pin "3"
+			(uuid "4808c4af-6198-40b1-a19e-255a08b1b526")
+		)
+		(pin "4"
+			(uuid "86ba9d39-0bcd-43d6-8c1f-a91fe768831c")
+		)
+		(pin "5"
+			(uuid "508696be-7ede-4b84-8d94-ef1dbca20d1b")
+		)
+		(pin "6"
+			(uuid "4ea5d60c-32ac-483d-aebb-d25e49ee865a")
+		)
+		(pin "7"
+			(uuid "7e5ef93b-2cb8-40ea-824f-e37f292c3b9c")
+		)
+		(pin "8"
+			(uuid "456bdea7-47e6-4258-b1c0-2fa3219af1f1")
+		)
+		(pin "9"
+			(uuid "f8b51fe0-2915-4a13-9651-e9d62902b350")
+		)
+		(pin "10"
+			(uuid "3566456f-8dd6-49d9-ba99-b6855c7fa4de")
+		)
+		(pin "11"
+			(uuid "23d4f601-b9ed-4db8-8773-b6f2e8699b34")
+		)
+		(pin "12"
+			(uuid "8db7ae3a-3ee4-49df-8692-79948f117b67")
+		)
+		(pin "13"
+			(uuid "33882f62-d590-4a5f-8bb1-36b09738ac40")
+		)
+		(pin "14"
+			(uuid "9e8499c7-01d2-4557-999a-3275b93dc3b7")
+		)
+		(pin "15"
+			(uuid "b846242c-6ee0-448d-9a1f-c9c87245b0eb")
+		)
+		(pin "16"
+			(uuid "dfc0eca0-e37a-4e16-9646-d84841dcc26b")
+		)
+		(pin "17"
+			(uuid "92a40064-eb08-43fc-a2c3-7ce68a84538d")
+		)
+		(pin "18"
+			(uuid "9d404dd6-232c-4496-99ac-0905183a5299")
+		)
+		(instances
+			(project "poderebot-io"
+				(path "/31ce342b-aabe-41dc-b3e9-caedb23003d5"
+					(reference "U1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 154.94 144.78 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "78dbcfe9-be03-4fb9-9685-eec1eabb47ae")
+		(property "Reference" "R5"
+			(at 156.972 144.78 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 154.94 144.78 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 153.162 144.78 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 154.94 144.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 154.94 144.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f06fe81b-3d6e-446c-ad39-4c81b8176916")
+		)
+		(pin "2"
+			(uuid "5575e279-4ba5-4b72-9f08-1e6933c22885")
+		)
+		(instances
+			(project "poderebot-io"
+				(path "/31ce342b-aabe-41dc-b3e9-caedb23003d5"
+					(reference "R5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:Screw_Terminal_01x02")
+		(at 255.27 165.1 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8683ba51-59db-426e-808a-ebd2ec1f0911")
+		(property "Reference" "J5"
+			(at 255.27 167.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "CALDAIA"
+			(at 255.27 160.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm"
+			(at 255.27 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 255.27 165.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 255.27 165.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c043f09d-e2bc-45c8-898d-e99a73c3a10b")
+		)
+		(pin "2"
+			(uuid "cd3d711a-3587-4397-be2a-28d57a2b5cf1")
+		)
+		(instances
+			(project "poderebot-io"
+				(path "/31ce342b-aabe-41dc-b3e9-caedb23003d5"
+					(reference "J5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Relay:FINDER-32.21-x300")
+		(at 214.63 124.46 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "92e459b9-fd78-4f02-90ef-f78804e48c54")
+		(property "Reference" "K3"
+			(at 226.06 128.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "32.21.7.005"
+			(at 226.06 125.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Relay_THT:Relay_SPST_Finder_32.21-x300"
+			(at 246.888 123.698 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 214.63 124.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 214.63 124.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "11"
+			(uuid "8e794b6e-ea4f-44a8-bc1d-4cedd2a757b5")
+		)
+		(pin "14"
+			(uuid "a6af9071-0e01-44f5-ab0c-ebf88abb2551")
+		)
+		(pin "A1"
+			(uuid "9d6fa3c1-50c7-43a7-89fb-bd3c3d227dc6")
+		)
+		(pin "A2"
+			(uuid "e5ab45f1-b050-40d2-a6be-e1d991f380f3")
+		)
+		(instances
+			(project "poderebot-io"
+				(path "/31ce342b-aabe-41dc-b3e9-caedb23003d5"
+					(reference "K3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:Screw_Terminal_01x03")
+		(at 175.26 204.47 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a28575fc-9e82-46b9-8f08-ee7928999c59")
+		(property "Reference" "J6"
+			(at 175.26 209.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SONDA 1WIRE"
+			(at 175.26 199.39 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-03P_1x03_P5.00mm"
+			(at 175.26 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 175.26 204.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 175.26 204.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4e9f673e-ebb2-4e4e-b1d4-db5d8265047d")
+		)
+		(pin "2"
+			(uuid "104b3313-7ff8-4005-b83f-a7fbabce73db")
+		)
+		(pin "3"
+			(uuid "70832abc-de9d-4a42-941b-60662d96075f")
+		)
+		(instances
+			(project "poderebot-io"
+				(path "/31ce342b-aabe-41dc-b3e9-caedb23003d5"
+					(reference "J6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 139.7 195.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a6db3376-3d68-4a78-90a0-9d1961d3793a")
+		(property "Reference" "R12"
+			(at 141.732 195.58 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 139.7 195.58 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 137.922 195.58 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 139.7 195.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 139.7 195.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8d549856-a2f6-458a-b681-28933fa2a744")
+		)
+		(pin "2"
+			(uuid "dd8c219d-d5a7-430b-b833-f31b5b2eee8b")
+		)
+		(instances
+			(project "poderebot-io"
+				(path "/31ce342b-aabe-41dc-b3e9-caedb23003d5"
+					(reference "R12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 85.09 39.37 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ae82a53f-736f-467c-bc54-21d475513384")
+		(property "Reference" "C2"
+			(at 85.725 41.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10uF"
+			(at 85.725 36.83 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 86.0552 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 85.09 39.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 85.09 39.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "012614a7-6b38-47ef-a1f2-020ff87e7f49")
+		)
+		(pin "2"
+			(uuid "98e28cc8-83d5-4146-bdec-4cb8bf37a3c8")
+		)
+		(instances
+			(project "poderebot-io"
+				(path "/31ce342b-aabe-41dc-b3e9-caedb23003d5"
+					(reference "C2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 105.41 25.4 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b817f4a6-5d4f-40b8-8f9b-30d872ef8f43")
+		(property "Reference" "PWR4"
+			(at 105.41 27.305 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 105.41 20.32 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 105.41 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 105.41 25.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 105.41 25.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e1627cc2-6c79-405f-8c33-280e6acc2725")
+		)
+		(instances
+			(project "poderebot-io"
+				(path "/31ce342b-aabe-41dc-b3e9-caedb23003d5"
+					(reference "PWR4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:Screw_Terminal_01x06")
+		(at 255.27 214.63 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ba5a4173-1368-44c9-a52f-536172968ae5")
+		(property "Reference" "J7"
+			(at 255.27 222.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "COMANDO LUCI"
+			(at 255.27 204.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-06P_1x06_P5.00mm"
+			(at 255.27 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 255.27 214.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 255.27 214.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "adc23e1e-abf9-4225-961c-1a00e5af3925")
+		)
+		(pin "2"
+			(uuid "5a44ae5a-6c39-4893-bcdf-a326c7f34550")
+		)
+		(pin "3"
+			(uuid "65417cd6-d5d5-4ecb-aae3-f11bc2edc21a")
+		)
+		(pin "4"
+			(uuid "6b7e7823-0e13-48a0-8eb0-2e006eee4803")
+		)
+		(pin "5"
+			(uuid "d7f914d1-320f-4f73-965f-cbe1d529c3d0")
+		)
+		(pin "6"
+			(uuid "1a239a6e-236c-4c0a-b114-90f513b288e0")
+		)
+		(instances
+			(project "poderebot-io"
+				(path "/31ce342b-aabe-41dc-b3e9-caedb23003d5"
+					(reference "J7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:Polyfuse")
+		(at 100.33 39.37 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "babbbf5f-0158-4c68-992f-21c8aec26f42")
+		(property "Reference" "F1"
+			(at 97.79 39.37 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1.1A"
+			(at 102.87 39.37 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Fuse:Fuse_Bourns_MF-RG1100"
+			(at 101.6 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 100.33 39.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 100.33 39.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "63699926-3762-43f2-ad89-baadb41932f5")
+		)
+		(pin "2"
+			(uuid "5a5dc0de-fbe6-4371-a0b3-21f559be235a")
+		)
+		(instances
+			(project "poderebot-io"
+				(path "/31ce342b-aabe-41dc-b3e9-caedb23003d5"
+					(reference "F1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:Screw_Terminal_01x02")
+		(at 255.27 44.45 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c0e9fc1f-a613-4f50-acd2-6040855e2d3f")
+		(property "Reference" "J2"
+			(at 255.27 46.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "LUCI CANCELLO"
+			(at 255.27 39.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm"
+			(at 255.27 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 255.27 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 255.27 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "699d2196-1465-4e28-bbaf-12217fc10dda")
+		)
+		(pin "2"
+			(uuid "abcfa16c-b4ae-41ea-8f4c-2c3b0b1274ad")
+		)
+		(instances
+			(project "poderebot-io"
+				(path "/31ce342b-aabe-41dc-b3e9-caedb23003d5"
+					(reference "J2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 154.94 95.25 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cb0cd7e4-0b21-4db1-9542-ff243e678701")
+		(property "Reference" "R3"
+			(at 156.972 95.25 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 154.94 95.25 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 153.162 95.25 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 154.94 95.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 154.94 95.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c39d4256-14e8-4443-a20d-a63ef3f7b4cf")
+		)
+		(pin "2"
+			(uuid "af650144-831a-4f7d-9fc2-6c624ef3488b")
+		)
+		(instances
+			(project "poderebot-io"
+				(path "/31ce342b-aabe-41dc-b3e9-caedb23003d5"
+					(reference "R3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 74.93 25.4 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d127e5c0-cb30-4bf1-a216-5cefa926c008")
+		(property "Reference" "PWR2"
+			(at 74.93 27.305 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 74.93 20.32 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 74.93 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 74.93 25.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 74.93 25.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d324af1d-563a-48ee-9d7c-835030354655")
+		)
+		(instances
+			(project "poderebot-io"
+				(path "/31ce342b-aabe-41dc-b3e9-caedb23003d5"
+					(reference "PWR2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Relay:FINDER-32.21-x300")
+		(at 214.63 165.1 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d321076f-649e-4467-b717-576bb62e4161")
+		(property "Reference" "K4"
+			(at 226.06 168.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "32.21.7.005"
+			(at 226.06 166.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Relay_THT:Relay_SPST_Finder_32.21-x300"
+			(at 246.888 164.338 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 214.63 165.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 214.63 165.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "11"
+			(uuid "5e9a06a2-a2d0-4dc1-8103-48c92694f45b")
+		)
+		(pin "14"
+			(uuid "59a1bdfe-dd79-4ef6-a781-f559a9379059")
+		)
+		(pin "A1"
+			(uuid "e07b0bd9-6b40-4aba-95d3-c8a1526bd31e")
+		)
+		(pin "A2"
+			(uuid "2a20c6e7-f1bb-44ea-b8ca-2c7aaf969dfc")
+		)
+		(instances
+			(project "poderebot-io"
+				(path "/31ce342b-aabe-41dc-b3e9-caedb23003d5"
+					(reference "K4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 154.94 69.85 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d632ee3f-f227-49d0-92f1-31cfc5e8f998")
+		(property "Reference" "R2"
+			(at 156.972 69.85 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 154.94 69.85 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 153.162 69.85 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 154.94 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 154.94 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4ec2dde6-48d4-4a68-88ed-4e5893e97d2d")
+		)
+		(pin "2"
+			(uuid "e761b0b7-764d-464c-8c6c-18bbf8c4b73b")
+		)
+		(instances
+			(project "poderebot-io"
+				(path "/31ce342b-aabe-41dc-b3e9-caedb23003d5"
+					(reference "R2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Polarized")
+		(at 69.85 39.37 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d9e9f5c1-b1aa-42cd-8328-e313b6a4e919")
+		(property "Reference" "C1"
+			(at 70.485 41.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "470uF"
+			(at 70.485 36.83 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+			(at 70.8152 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 69.85 39.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 69.85 39.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "518868ba-5882-4b01-95d2-669cc3d0c572")
+		)
+		(pin "2"
+			(uuid "ac5783e2-5494-4054-84ef-eb5b0d47ff70")
+		)
+		(instances
+			(project "poderebot-io"
+				(path "/31ce342b-aabe-41dc-b3e9-caedb23003d5"
+					(reference "C1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D_TVS")
+		(at 139.7 214.63 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e0ef454a-7eb2-4f91-aebf-c5d57217d8a3")
+		(property "Reference" "D6"
+			(at 139.7 217.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "PESD3V3L1BA"
+			(at 139.7 212.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 139.7 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 139.7 214.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 139.7 214.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5edd730a-098e-40b1-b3da-da549c7ba1ef")
+		)
+		(pin "2"
+			(uuid "aa248089-677f-4004-a31d-768fa5ac6a66")
+		)
+		(instances
+			(project "poderebot-io"
+				(path "/31ce342b-aabe-41dc-b3e9-caedb23003d5"
+					(reference "D6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 100.33 72.39 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e59f867b-e8e9-459f-b9f2-7f56d293dc63")
+		(property "Reference" "D5"
+			(at 100.33 74.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "PWR"
+			(at 100.33 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
+			(at 100.33 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 100.33 72.39 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 100.33 72.39 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9ac7d485-6b38-4bb5-91b7-07e24df7d073")
+		)
+		(pin "2"
+			(uuid "8dc18c07-feb1-40ad-8718-573d4b447542")
+		)
+		(instances
+			(project "poderebot-io"
+				(path "/31ce342b-aabe-41dc-b3e9-caedb23003d5"
+					(reference "D5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 90.17 25.4 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e796e218-16b1-45d5-88ee-f49cd5315bdc")
+		(property "Reference" "PWR3"
+			(at 90.17 27.305 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 90.17 20.32 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 90.17 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 90.17 25.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 90.17 25.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "238bd9a1-4002-4901-a27f-3c36d8b331c5")
+		)
+		(instances
+			(project "poderebot-io"
+				(path "/31ce342b-aabe-41dc-b3e9-caedb23003d5"
+					(reference "PWR3")
 					(unit 1)
 				)
 			)

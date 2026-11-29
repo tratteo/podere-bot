@@ -72,7 +72,7 @@ PLACEMENT = {
     # bus 1-Wire
     "R12": ("Device:R", "4.7k", R_0805, (140, 195)),
     "R13": ("Device:R", "100", R_0805, (160, 195)),
-    "D6": ("Device:D_TVS", "PESD5V0S1BA", SOD323, (140, 215)),
+    "D6": ("Device:D_TVS", "PESD3V3L1BA", SOD323, (140, 215)),
     # disaccoppiamento
     "C1": ("Device:C_Polarized", "470uF", CP_RADIAL, (70, 40)),
     "C2": ("Device:C", "10uF", C_0805, (85, 40)),

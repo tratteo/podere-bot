@@ -83,6 +83,14 @@ COMP = re.compile(r'\(comp\s*\(ref "([^"]+)"\)\s*\(value "[^"]*"\)\s*\(footprint
 CELL = 0.25  # passo della griglia di impacchettamento
 CLEAR = 0.3  # distanza minima fra due ingombri
 
+# Passo della griglia di instradamento di route.py (10 mil), allineata al pad 1 di J1: ogni
+# footprint viene spostato di meno di 0,13 mm perche' il suo pad di riferimento ci cada sopra,
+# cosi' le piste escono dritte dal centro del pad. Il riferimento e' il pad 1, salvo qui.
+ROUTE_GRID_NM = 254_000
+GRID_ANCHOR = {
+    "D5": "2",  # il pad 1 va al piano di massa, il 2 e' quello tracciato
+}
+
 
 def read_netlist(path: Path):
     text = path.read_text(encoding="utf-8")
@@ -291,6 +299,8 @@ def main() -> None:
         if not placed:
             missing.append(ref)
 
+    snap_to_route_grid(board)
+
     # 3. net sui pad
     for fp in board.GetFootprints():
         ref = fp.GetReference()
@@ -353,6 +363,27 @@ def main() -> None:
     print(f"scritto {BOARD}")
     if missing:
         print("NON POSIZIONATI: " + ", ".join(sorted(missing)))
+
+
+def snap_to_route_grid(board: pcbnew.BOARD) -> None:
+    """Porta il pad di riferimento di ogni footprint sulla griglia di instradamento.
+
+    J1 resta dov'e' (lo fissa il template HAT) e definisce l'origine della griglia; i fori di
+    montaggio non hanno piste.
+    """
+    header = board.FindFootprintByReference("J1")
+    origin = header.FindPadByNumber("1").GetPosition()
+    for fp in board.GetFootprints():
+        ref = fp.GetReference()
+        if ref == "J1" or ref.startswith("MH"):
+            continue
+        pad = fp.FindPadByNumber(GRID_ANCHOR.get(ref, "1"))
+        if pad is None:
+            continue
+        pos = pad.GetPosition()
+        dx = round((pos.x - origin.x) / ROUTE_GRID_NM) * ROUTE_GRID_NM + origin.x - pos.x
+        dy = round((pos.y - origin.y) / ROUTE_GRID_NM) * ROUTE_GRID_NM + origin.y - pos.y
+        fp.Move(pcbnew.VECTOR2I(int(dx), int(dy)))
 
 
 def add_edge(board: pcbnew.BOARD) -> None:
