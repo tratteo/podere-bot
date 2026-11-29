@@ -89,6 +89,11 @@ CLEAR = 0.3  # distanza minima fra due ingombri
 ROUTE_GRID_NM = 254_000
 GRID_ANCHOR = {
     "D5": "2",  # il pad 1 va al piano di massa, il 2 e' quello tracciato
+    # i rele' non hanno un pad 1: il riferimento e' la bobina
+    "K1": "A1",
+    "K2": "A1",
+    "K3": "A1",
+    "K4": "A1",
 }
 
 
