@@ -60,7 +60,7 @@ STRUCTURAL = {
     "R6": (49.7, 10.4, 0),
     # condensatori di disaccoppiamento nella corsia fra i due rele
     "C2": (12.5, 24.0, 0),
-    "C3": (16.0, 24.0, 0),
+    "C3": (16.4, 24.0, 0),
 }
 
 # dove vorremmo ogni passivo: il packer lo mette il piu' vicino possibile a questo punto
