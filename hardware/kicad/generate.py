@@ -36,7 +36,7 @@ TB2 = "TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm"
 TB3 = "TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-03P_1x03_P5.00mm"
 TB6 = "TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-06P_1x06_P5.00mm"
 PI_HEADER = "Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical"
-RELAY = "Relay_THT:Relay_SPST_SANYOU_SRD_Series_Form_A"
+RELAY = "Relay_THT:Relay_SPST_Finder_32.21-x300"
 FUSE = "Fuse:Fuse_Bourns_MF-RG1100"
 SOD323 = "Diode_SMD:D_SOD-323"
 
@@ -48,13 +48,13 @@ PLACEMENT = {
     # protezione del 5 V
     "F1": ("Device:Polyfuse", "1.1A", FUSE, (100, 40)),
     # relè e morsetti, una riga per canale
-    "K1": ("Relay:SANYOU_SRD_Form_A", "SRD-05VDC-SL-A", RELAY, (215, 45)),
+    "K1": ("Relay:FINDER-32.21-x300", "32.21.7.005", RELAY, (215, 45)),
     "J2": ("Connector:Screw_Terminal_01x02", "LUCI CANCELLO", TB2, (255, 45)),
-    "K2": ("Relay:SANYOU_SRD_Form_A", "SRD-05VDC-SL-A", RELAY, (215, 85)),
+    "K2": ("Relay:FINDER-32.21-x300", "32.21.7.005", RELAY, (215, 85)),
     "J3": ("Connector:Screw_Terminal_01x02", "CANCELLO AUTO", TB2, (255, 85)),
-    "K3": ("Relay:SANYOU_SRD_Form_A", "SRD-05VDC-SL-A", RELAY, (215, 125)),
+    "K3": ("Relay:FINDER-32.21-x300", "32.21.7.005", RELAY, (215, 125)),
     "J4": ("Connector:Screw_Terminal_01x02", "CANCELLO PED", TB2, (255, 125)),
-    "K4": ("Relay:SANYOU_SRD_Form_A", "SRD-05VDC-SL-A", RELAY, (215, 165)),
+    "K4": ("Relay:FINDER-32.21-x300", "32.21.7.005", RELAY, (215, 165)),
     "J5": ("Connector:Screw_Terminal_01x02", "CALDAIA", TB2, (255, 165)),
     # connettori di campo
     "J6": ("Connector:Screw_Terminal_01x03", "SONDA 1WIRE", TB3, (175, 205)),
@@ -134,10 +134,10 @@ NETS: dict[str, dict[str, str]] = {
     "R5": {"1": "GPIO23", "2": "GND"},
     "R6": {"1": "GPIO24", "2": "GND"},
     # bobine, contatti e LED dei quattro canali
-    "K1": {"1": "+5V", "2": "K1", "3": "GATE_LIGHT_NO", "5": "GATE_LIGHT_COM"},
-    "K2": {"1": "+5V", "2": "K2", "3": "AUTO_GATE_NO", "5": "AUTO_GATE_COM"},
-    "K3": {"1": "+5V", "2": "K3", "3": "PED_GATE_NO", "5": "PED_GATE_COM"},
-    "K4": {"1": "+5V", "2": "K4", "3": "BOILER_NO", "5": "BOILER_COM"},
+    "K1": {"A1": "+5V", "A2": "K1", "11": "GATE_LIGHT_NO", "14": "GATE_LIGHT_COM"},
+    "K2": {"A1": "+5V", "A2": "K2", "11": "AUTO_GATE_NO", "14": "AUTO_GATE_COM"},
+    "K3": {"A1": "+5V", "A2": "K3", "11": "PED_GATE_NO", "14": "PED_GATE_COM"},
+    "K4": {"A1": "+5V", "A2": "K4", "11": "BOILER_NO", "14": "BOILER_COM"},
     # alimentazione
     "R11": {"1": "+5V"},
     "D5": {"1": "GND"},

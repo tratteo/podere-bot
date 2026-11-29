@@ -38,10 +38,10 @@ HOLE_KEEPOUT_R = 3.1
 # componenti con posizione decisa a mano: (x centro, y centro, rotazione)
 STRUCTURAL = {
     "J1": (8.37, 4.77, -90),  # dal template HAT, non e' il centro
-    "K1": (21.1, 20.0, 180),
-    "K2": (41.4, 20.0, 180),
-    "K3": (21.1, 36.2, 0),
-    "K4": (41.4, 36.2, 0),
+    "K1": (20.4, 17.0, 180),
+    "K2": (41.9, 17.0, 180),
+    "K3": (20.4, 31.0, 0),
+    "K4": (41.9, 31.0, 0),
     "U1": (59.6, 19.7, 0),
     "J7": (4.8, 31.0, 90),
     "J2": (12.5, 51.4, 0),
@@ -347,6 +347,8 @@ def add_holes(board: pcbnew.BOARD) -> None:
 
 if __name__ == "__main__":
     main()
+
+
 
 
 

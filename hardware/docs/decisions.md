@@ -115,5 +115,18 @@ resto, e il packer ne lasciava fuori metà.
 Motivo: lo stato dei canali si legge dal pannello e da Telegram, che è più comodo di guardare dentro
 una scatola chiusa. Il LED che resta è quello di presenza alimentazione.
 
-Conseguenza: se in revisione B servono, si recuperano spostando i passivi sul lato inferiore o
-passando a relè più piccoli. La scheda ha comunque quattro punti di test sui segnali dei relè.
+Conseguenza: se in revisione B servono, si recuperano con i relè più piccoli introdotti in ADR-013.
+
+## ADR-013: relè Finder 32.21 al posto del Songle
+
+Il relè della revisione A era il Songle SRD, 19,2 × 15,6 mm. Il Finder 32.21 SPST-NO, che KiCad ha
+già come footprint (`Relay_SPST_Finder_32.21-x300`), misura 20,9 × 10,6: stessa larghezza, **5,4 mm
+in meno di profondità**.
+
+Motivo: è un componente europeo, si compra da TME o DigiKey con datasheet vero, ed è più piccolo,
+quindi libera spazio. Con il Songle quattro resistenze finivano sul lato inferiore; con il Finder
+stanno tutte sopra.
+
+Conseguenza: i piedini cambiano nome (bobina `A1`/`A2`, contatti `11`/`14` invece di `1`/`2`/`3`/`5`)
+e il codice d'ordine va scelto con bobina 5 V.
+
