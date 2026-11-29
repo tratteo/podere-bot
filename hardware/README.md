@@ -50,6 +50,7 @@ hardware/
 | `docs/as-built.md` | com'è adesso l'impianto, misure e punti dolenti |
 | `docs/architecture.md` | architettura di destinazione, domini di tensione, flusso dei segnali |
 | `docs/pinout.md` | Raspberry, scheda, morsetti, colori dei fili |
+| `docs/netlist.md` | net per net, i piedini collegati: verifica del progetto senza leggere lo schema |
 | `docs/power-budget.md` | correnti, dissipazioni, sezioni delle piste |
 | `docs/safety.md` | 230 V, separazione, norme, cosa fa chi |
 | `docs/decisions.md` | decisioni di progetto con motivazione |
