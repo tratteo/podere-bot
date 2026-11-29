@@ -12,7 +12,7 @@ Due contenitori separati, per la ragione in `decisions.md` ADR-001 e ADR-004.
 | Scheda HAT | 65 × 56,5 mm, fori M2.5 sul passo 58 × 49, distanziali da 11 mm |
 | Connettore 2×20 | 8,5 mm di plastica, più 11 mm di distanziale per l'HAT |
 | Relè saldati | ~16 mm di altezza dal PCB |
-| Morsetti 5,08 mm | ~10 mm di altezza, sporgono di ~5 mm oltre il bordo della scheda |
+| Morsetti 5,0 mm | ~10 mm di altezza, sporgono di ~5 mm oltre il bordo della scheda |
 | Porte del Pi | micro-USB, HDMI, jack sul lato corto; Ethernet e 2 prese USB sul lato lungo |
 
 ### Volume interno

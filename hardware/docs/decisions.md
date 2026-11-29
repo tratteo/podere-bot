@@ -91,3 +91,17 @@ Motivo: oggi i moduli usano `COM` e `NO`, e i cancelli e la caldaia si comandano
 anche `NC` significa due morsetti in più per canale e un modo in più di sbagliare il collegamento.
 
 Conseguenza: se un domani serve un contatto normalmente chiuso, si cambia relè con uno a due scambi.
+
+## ADR-011: la revisione A dello schema è generata, non disegnata a mano
+
+`hardware/kicad/generate.py` scrive `poderebot-io.kicad_sch` con una libreria Python: i componenti
+sono in una tabella e la connettività è un dizionario piedino-net, quindi si verifica leggendo il
+codice e l'ERC invece di guardare i fili.
+
+Motivo: un PCB fatto a mano in un file di testo è una fonte di errori silenziosi, mentre il netlist
+generato è verificabile riga per riga, e le etichette sui piedini rendono esplicito ogni net.
+
+Conseguenza: lo schema ha l'aria di un netlist e non di un disegno da rivista. Va benissimo per
+portare il progetto al layout; se un domani lo si ridisegna a mano in KiCad, lo script diventa
+storia e resta come documentazione della revisione A. **Non rilanciare lo script su uno schema
+modificato a mano**: lo sovrascrive.

@@ -3,7 +3,32 @@
 Qui vive `poderebot-io.kicad_pro` con schema, layout, librerie e datasheet. Il progetto si crea in F2
 e da quel momento è la fonte di verità elettrica: quello che non è nello schema non esiste.
 
+## Come è nato lo schema
+
+`generate.py` scrive `poderebot-io.kicad_sch` usando `kicad-sch-api`: i componenti stanno in una
+tabella (`PLACEMENT`), la connettività è un dizionario piedino-net (`NETS`), e ogni piedino porta
+un'etichetta locale col nome del net invece di un filo. Così il netlist si legge dal codice e si
+verifica con l'ERC, senza dipendere dal tracciamento dei fili.
+
+```powershell
+cd hardware/kicad
+python -m venv .venv
+.venv/Scripts/python.exe -m pip install -r requirements.txt
+.venv/Scripts/python.exe generate.py
+kicad-cli sch upgrade poderebot-io.kicad_sch
+kicad-cli sch erc --severity-all --output ../build/erc.rpt poderebot-io.kicad_sch
+```
+
+Serve `KICAD_SYMBOL_DIR` puntato a `...\KiCad\10.0\share\kicad\symbols`; lo script se lo imposta da
+solo se la cartella esiste al percorso standard.
+
+**Attenzione:** lo script sovrascrive lo schema. Se lo modifichi a mano in KiCad, non rilanciarlo.
+
+Lo stato attuale è ERC senza violazioni: zero errori e zero warning, con le librerie risolte grazie a
+`sym-lib-table`, `fp-lib-table` e al file di progetto.
+
 ## Convenzioni
+
 
 - Nome base `poderebot-io`, revisione nella serigrafia (`rev A`, `rev B`).
 - Due strati, 1,6 mm, 1 oz di rame, HASL. Nessun motivo per salire di strato su una scheda così.

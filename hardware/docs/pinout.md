@@ -33,7 +33,7 @@ li aggiunge in F6. Fino ad allora restano bassi e le luci non si accendono.
 Sotto la scheda, entra sui 40 pin del Pi. Popolato tutto, cablati solo i pin della tabella sopra.
 Serigrafia `PIN 1` sul pin 1 e foro di riferimento.
 
-### J2, J3, J4: morsetti 2 vie passo 5,08 mm, contatti cancelli
+### J2, J3, J4: morsetti 2 vie passo 5,0 mm, contatti cancelli
 
 | Pin | Net | Colore filo |
 |-----|-----|-------------|
