@@ -297,6 +297,28 @@ def main() -> None:
             if net and not net.startswith("unconnected-"):
                 pad.SetNet(nets[net])
 
+    # 4. piano di massa sul lato B: collega da solo tutti i piedini GND
+    gnd = nets.get("GND")
+    if gnd is not None:
+        zone = pcbnew.ZONE(board)
+        zone.SetLayer(pcbnew.B_Cu)
+        zone.SetNet(gnd)
+        zone.SetLocalClearance(pcbnew.FromMM(0.3))
+        zone.SetMinThickness(pcbnew.FromMM(0.25))
+        outline = zone.Outline()
+        outline.NewOutline()
+        inset = 0.6
+        for x, y in (
+            (inset, inset),
+            (BOARD_W - inset, inset),
+            (BOARD_W - inset, BOARD_H - inset),
+            (inset, BOARD_H - inset),
+        ):
+            outline.Append(pcbnew.FromMM(ORIGIN_X + x), pcbnew.FromMM(ORIGIN_Y + y))
+        board.Add(zone)
+
+    pcbnew.SaveBoard(str(BOARD), board)
+    pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     pcbnew.SaveBoard(str(BOARD), board)
     print(f"scritto {BOARD}")
     if missing:
