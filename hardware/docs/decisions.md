@@ -105,3 +105,15 @@ Conseguenza: lo schema ha l'aria di un netlist e non di un disegno da rivista. V
 portare il progetto al layout; se un domani lo si ridisegna a mano in KiCad, lo script diventa
 storia e resta come documentazione della revisione A. **Non rilanciare lo script su uno schema
 modificato a mano**: lo sovrascrive.
+
+## ADR-012: niente LED di stato sui quattro canali
+
+La scheda HAT è 65 × 56 e ci stanno quattro relè, sette morsetti, il driver e i passivi. Nella
+prima stesura c'erano cinque LED con le loro resistenze: non entravano senza comprimere tutto il
+resto, e il packer ne lasciava fuori metà.
+
+Motivo: lo stato dei canali si legge dal pannello e da Telegram, che è più comodo di guardare dentro
+una scatola chiusa. Il LED che resta è quello di presenza alimentazione.
+
+Conseguenza: se in revisione B servono, si recuperano spostando i passivi sul lato inferiore o
+passando a relè più piccoli. La scheda ha comunque quattro punti di test sui segnali dei relè.

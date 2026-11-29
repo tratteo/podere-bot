@@ -29,7 +29,7 @@ OUT = Path(__file__).with_name("poderebot-io.kicad_sch")
 
 R_0805 = "Resistor_SMD:R_0805_2012Metric"
 C_0805 = "Capacitor_SMD:C_0805_2012Metric"
-CP_RADIAL = "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
+CP_RADIAL = "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
 LED_0805 = "LED_SMD:LED_0805_2012Metric"
 DIP18 = "Package_DIP:DIP-18_W7.62mm"
 TB2 = "TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm"
@@ -66,15 +66,6 @@ PLACEMENT = {
     "R4": ("Device:R", "10k", R_0805, (155, 120)),
     "R5": ("Device:R", "10k", R_0805, (155, 145)),
     "R6": ("Device:R", "10k", R_0805, (155, 170)),
-    # LED di stato dei canali
-    "R7": ("Device:R", "470", R_0805, (190, 40)),
-    "D1": ("Device:LED", "LED", LED_0805, (190, 52)),
-    "R8": ("Device:R", "470", R_0805, (190, 80)),
-    "D2": ("Device:LED", "LED", LED_0805, (190, 92)),
-    "R9": ("Device:R", "470", R_0805, (190, 120)),
-    "D3": ("Device:LED", "LED", LED_0805, (190, 132)),
-    "R10": ("Device:R", "470", R_0805, (190, 160)),
-    "D4": ("Device:LED", "LED", LED_0805, (190, 172)),
     # LED di presenza alimentazione
     "R11": ("Device:R", "1k", R_0805, (100, 60)),
     "D5": ("Device:LED", "PWR", LED_0805, (100, 72)),
@@ -147,14 +138,6 @@ NETS: dict[str, dict[str, str]] = {
     "K2": {"1": "+5V", "2": "K2", "3": "AUTO_GATE_NO", "5": "AUTO_GATE_COM"},
     "K3": {"1": "+5V", "2": "K3", "3": "PED_GATE_NO", "5": "PED_GATE_COM"},
     "K4": {"1": "+5V", "2": "K4", "3": "BOILER_NO", "5": "BOILER_COM"},
-    "R7": {"1": "+5V"},
-    "R8": {"1": "+5V"},
-    "R9": {"1": "+5V"},
-    "R10": {"1": "+5V"},
-    "D1": {"1": "K1"},
-    "D2": {"1": "K2"},
-    "D3": {"1": "K3"},
-    "D4": {"1": "K4"},
     # alimentazione
     "R11": {"1": "+5V"},
     "D5": {"1": "GND"},
@@ -177,10 +160,6 @@ NETS: dict[str, dict[str, str]] = {
 
 # connessioni disegnate con un filo vero, perche' i due componenti stanno uno sopra l'altro
 LOCAL_WIRES = [
-    ("R7", "2", "D1", "2"),
-    ("R8", "2", "D2", "2"),
-    ("R9", "2", "D3", "2"),
-    ("R10", "2", "D4", "2"),
     ("R11", "2", "D5", "2"),
 ]
 

@@ -9,9 +9,9 @@ componenti scelti, i valori vanno sostituiti e i conti rifatti: le formule resta
 |--------|---------:|------|
 | Bobine dei relè (4) | 4 × 90 mA = 360 mA | bobina da 5 V, 70-80 mA tipici, 90 mA come caso peggiore |
 | Ingressi SSR (2) | 2 × 20 mA = 40 mA | ingresso 3-32 VDC, ~10 mA tipici |
-| LED di stato (5) | 15 mA | 470 Ω da 3,3 V, ~3 mA ciascuno |
+| LED di presenza alimentazione | 3 mA | 1kΩ da 5 V |
 | Bus 1-Wire | 2 mA | DS18B20 in conversione |
-| **Totale scheda** | **~420 mA** | |
+| **Totale scheda** | **~405 mA** | |
 | Raspberry Pi 3 B+ | 500-700 mA | dipende dal carico, non misurato |
 | **Totale impianto** | **~1,1 A** | su un alimentatore da 2,5 A, 45% di margine |
 

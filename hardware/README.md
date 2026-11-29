@@ -14,7 +14,7 @@ la mappa dei pin è allineata a `appsettings.json` del bot.
 | F1 | Formalizzazione (documenti) | fatto, da rivedere |
 | F2 | Schema elettrico KiCad | fatto, ERC pulito |
 | F3 | BOM e acquisti | da fare |
-| F4 | Layout, DRC, Gerber | da fare |
+| F4 | Layout, DRC, Gerber | posizionamento fatto, DRC pulito, piste da fare |
 | F5 | Case parametrico | da fare |
 | F6 | Montaggio e collaudo | da fare |
 
