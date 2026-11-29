@@ -1,0 +1,57 @@
+digraph system {
+  graph [rankdir=LR, fontname="Segoe UI", fontsize=10, nodesep=0.30, ranksep=0.55, pad=0.2];
+  node [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#555555", fontname="Segoe UI", fontsize=10, margin="0.16,0.09"];
+  edge [color="#666666", fontname="Segoe UI", fontsize=9, arrowsize=0.7];
+
+  subgraph cluster_selv {
+    label="SELV, dentro il case stampato";
+    fontsize=11;
+    style="rounded,dashed";
+    color="#aaaaaa";
+
+    psu  [label="Alimentatore\n5 V / 2,5 A"];
+    pi   [label="Raspberry Pi 3 B+"];
+    hat  [label="Scheda HAT\nULN2803A + 4 rele", fillcolor="#eef4ff"];
+    term [label="Morsetti\nJ2 J3 J4 J5"];
+    ow   [label="1-Wire\npull-up 4,7 k"];
+    sens [label="DS18B20\n60 cm"];
+    ctl  [label="Connettore comando\n6 vie, 5 V"];
+  }
+
+  gate   [label="Centrali dei cancelli\ncontatto pulito"];
+  boiler [label="Caldaia\ncontatto pulito"];
+
+  subgraph cluster_box {
+    label="Scatola a muro, 230 V";
+    fontsize=11;
+    style="rounded,filled";
+    fillcolor="#fff4f0";
+    color="#cc8877";
+
+    ssr1 [label="SSR 15 A\nluce A"];
+    ssr2 [label="SSR 15 A\nluce B"];
+    fuse [label="2 fusibili\n6,3 A"];
+    mov  [label="MOV 275 V"];
+  }
+
+  net   [label="Rete 230 V\nprotetta", fillcolor="#ffecec"];
+  loads [label="Luci giardino\n1 kW max"];
+
+  psu  -> pi   [label="micro-USB"];
+  pi   -> hat  [label="2x20"];
+  hat  -> term;
+  term -> gate;
+  term -> boiler;
+  hat  -> ow;
+  ow   -> sens;
+  hat  -> ctl;
+  ctl  -> ssr1 [label="CTL1"];
+  ctl  -> ssr2 [label="CTL2"];
+  ctl  -> ssr1 [label="5 V", style=dashed];
+  net  -> ssr1;
+  net  -> ssr2;
+  net  -> mov  [style=dotted];
+  ssr1 -> fuse;
+  ssr2 -> fuse;
+  fuse -> loads;
+}

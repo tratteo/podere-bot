@@ -30,6 +30,14 @@ build.failed.*/
 # Visual Studio
 .vs
 
+# Hardware: stato locale di KiCad e report generati
+hardware/**/*.kicad_prl
+hardware/**/fp-info-cache
+hardware/**/*-bak
+hardware/**/*.lck
+hardware/**/_autosave-*
+hardware/build/
+
 # User-specific files
 *.suo
 *.user

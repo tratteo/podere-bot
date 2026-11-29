@@ -139,6 +139,17 @@ Systemd watchdog polls `GET /api/health` every 10 minutes; restarts the service 
 
 The deploy core is the generated `update.sh` (called with `--no-lock` while `install.sh` holds the lock). It builds beside the running service, stops the watchdog timer, swaps `build` with `build.old`, restarts, checks `/api/health` and rolls back the build and SHA on failure. A failed SHA is recorded and not retried automatically; the manual `install.sh` forces a retry. `install.sh --check` reports running and target SHAs and writes the check date.
 
+## Hardware
+
+`hardware/` carries the electrical design of the interface board: the KiCad 10 project, the docs, the BOM, the Gerber files and the 3D case. Read `hardware/README.md` first.
+
+The board is a HAT stacked on the Pi 3 B+ through a 2x20 socket, with four soldered relays driven by a ULN2803A, active high. It is SELV only (5 V, 3.3 V, dry contacts): the 230 V for the garden lights stays in a separate wall box reached by a 5 V control cable. `hardware/docs/pinout.md` is the single source of truth for the pin map and must stay aligned with `Pins` in `appsettings.json`.
+
+```powershell
+pwsh hardware/scripts/build.ps1 -All   # ERC, DRC, SVG, Gerber, STEP, BOM
+pwsh hardware/scripts/diagrams.ps1     # block diagram SVG from Graphviz
+```
+
 ## What is NOT here
 
 - CI runs `dotnet build -c Release` and `dotnet test` on every push (`.github/workflows/ci.yml`)

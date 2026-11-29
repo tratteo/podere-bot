@@ -1,0 +1,86 @@
+# Mappa dei pin
+
+Fonte di verità condivisa fra scheda e codice. Se cambia una riga qui, cambia anche
+`appsettings.json` e la serigrafia della scheda.
+
+## Raspberry Pi 3 B+, connettore 40 pin
+
+Sono usati solo i pin da 1 a 20, che è il motivo del connettore 2×10 in posizione 1-20. La scheda
+usa comunque un 2×20 completo: un 2×10 si infilerebbe anche girato o spostato di una fila.
+
+| Pin fisico | BCM | Funzione | Chiave `appsettings.json` | Net scheda | Morsetto |
+|-----------:|----:|----------|---------------------------|------------|----------|
+| 1 | - | 3V3 | - | `+3V3` | J6.1 |
+| 2 | - | 5V | - | `+5V` | J1 |
+| 4 | - | 5V | - | `+5V` | J1 |
+| 6, 9, 14, 20 | - | GND | - | `GND` | J1 |
+| 7 | 4 | 1-Wire data | `OneWire:DevicesRoot` | `OW_DATA` | J6.3 |
+| 11 | 17 | Luci cancello | `Pins:GatesLight` | `GPIO17` → U1.IN1 → RL1 | J2 |
+| 12 | 18 | Caldaia | `Pins:Heating` | `GPIO18` → U1.IN4 → RL4 | J5 |
+| 13 | 27 | Cancello pedonale | `Pins:PedestrianGate` | `GPIO27` → U1.IN3 → RL3 | J4 |
+| 15 | 22 | Cancello automatico | `Pins:AutomaticGate` | `GPIO22` → U1.IN2 → RL2 | J3 |
+| 16 | 23 | Luci giardino A | `Pins:GardenLightA` (da aggiungere) | `GPIO23` → U1.IN5 → `CTL1` | J7.3 |
+| 17 | - | 3V3 | - | `+3V3` | J6.1 |
+| 18 | 24 | Luci giardino B | `Pins:GardenLightB` (da aggiungere) | `GPIO24` → U1.IN6 → `CTL2` | J7.4 |
+
+I pin 23 e 24 sono riservati alle luci del giardino: la scheda li porta già al connettore, il codice
+li aggiunge in F6. Fino ad allora restano bassi e le luci non si accendono.
+
+## Connettori della scheda
+
+### J1, connettore Raspberry 2×20 femmina, altezza 11 mm
+
+Sotto la scheda, entra sui 40 pin del Pi. Popolato tutto, cablati solo i pin della tabella sopra.
+Serigrafia `PIN 1` sul pin 1 e foro di riferimento.
+
+### J2, J3, J4: morsetti 2 vie passo 5,08 mm, contatti cancelli
+
+| Pin | Net | Colore filo |
+|-----|-----|-------------|
+| 1 | `RL1.NO` / `RL2.NO` / `RL3.NO` | marrone |
+| 2 | `RL1.COM` / `RL2.COM` / `RL3.COM` | blu |
+
+Contatti asciutti, nessuna tensione presente sulla scheda. Il morsetto è da 300 V per prudenza, così
+un domani non serve cambiarlo.
+
+### J5, morsetto 2 vie, caldaia
+
+| Pin | Net | Colore filo |
+|-----|-----|-------------|
+| 1 | `RL4.NO` | nero |
+| 2 | `RL4.COM` | grigio |
+
+Contatto pulito, il circuito del termostato a muro è a bassa tensione (era un termostato analogico).
+
+### J6, morsetto 3 vie, sonda
+
+| Pin | Net | Colore filo |
+|-----|-----|-------------|
+| 1 | `+3V3` | rosso |
+| 2 | `GND` | nero |
+| 3 | `OW_DATA` | giallo |
+
+**Cambio rispetto a oggi:** la sonda passa da 5 V a 3,3 V. Il DS18B20 accetta da 3,0 a 5,5 V, ma il
+livello logico del bus è riferito alla sua alimentazione: a 5 V servirebbe un data line a 3,5 V
+minimi, che un GPIO da 3,3 V non può dare. A 3,3 V è dentro specifica e la resistenza interna del
+Raspberry non viene più scavalcata da un pull-up verso i 5 V. Il cavo è 60 cm, quindi il margine di
+rumore non è un problema.
+
+### J7, morsetto 6 vie, cavo di comando verso la scatola a muro
+
+| Pin | Net | Funzione | Colore proposto |
+|-----|-----|----------|-----------------|
+| 1 | `+5V` | alimentazione degli ingressi SSR | rosso |
+| 2 | `GND` | riferimento | nero |
+| 3 | `CTL1` | luce giardino A, chiusa a massa dall'ULN | giallo |
+| 4 | `CTL2` | luce giardino B, chiusa a massa dall'ULN | verde |
+| 5 | riserva | futuro terzo circuito | bianco |
+| 6 | riserva | futuro terzo circuito | marrone |
+
+Nella scatola a muro: `+5V` va a `IN+` di entrambi gli SSR, `CTL1` e `CTL2` ai rispettivi `IN-`. La
+massa del comando non è connessa in nessun modo alla rete: l'SSR è già isolato per costruzione.
+
+## Serigrafia minima
+
+`PODEREBOT IO rev A`, data, il numero di revisione, `PIN 1`, il nome di ogni morsetto, `5V` e `3V3`
+sui punti di test, e un QR che punta a questa cartella. Sul bordo, la scritta `SELV, nessuna rete`.
