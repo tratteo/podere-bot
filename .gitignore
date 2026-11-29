@@ -3,6 +3,8 @@
 project.lock.json
 .DS_Store
 *.pyc
+__pycache__/
+.venv/
 nupkg/
 .env
 db.json
@@ -31,7 +33,6 @@ build.failed.*/
 .vs
 
 # Hardware: stato locale di KiCad e report generati
-hardware/**/.venv/
 hardware/**/*.kicad_prl
 hardware/**/fp-info-cache
 hardware/**/*-bak
