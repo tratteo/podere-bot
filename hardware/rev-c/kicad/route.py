@@ -958,7 +958,14 @@ def main() -> None:
     for item in list(board.GetTracks()):
         board.RemoveNative(item)
 
-    pads = [Pad(index, pad) for index, pad in enumerate(p for fp in board.GetFootprints() for p in fp.Pads())]
+    # l'ordine dei pad deve venire dallo schema, non dall'ordine interno del file: gli indici
+    # entrano nelle scelte di parita' del router e senza un ordine stabile due esecuzioni sulla
+    # stessa scheda darebbero tracciati diversi.
+    ordered = sorted(
+        ((fp.GetReference(), pad) for fp in board.GetFootprints() for pad in fp.Pads()),
+        key=lambda item: (item[0], item[1].GetNumber()),
+    )
+    pads = [Pad(index, pad) for index, (_, pad) in enumerate(ordered)]
     header_pad = next(p for fp in board.GetFootprints() if fp.GetReference() == HEADER for p in fp.Pads() if p.GetNumber() == "1")
     hp = header_pad.GetPosition()
     grid = Grid(

@@ -1,0 +1,26 @@
+Quantita;Codice TME;Componente;Descrizione;Note
+1;TBD62083APG;Toshiba TBD62083APG;Driver 8 canali DMOS, DIP-18;Non l'ULN2803A, non la versione AFG/AFNG (SMD)
+6;32.21.7.005.4300;Finder 32.21.7.005.4300;Relè 1 NA 6 A, bobina 5 V sensibile 125 ohm;Non il 34.51.7.005.5010 della rev B
+1;MF-R110;Bourns MF-R110;Polifusibile radiale 1,1 A;
+1;PESD3V3L1BA;Nexperia PESD3V3L1BA,115;Diodo ESD bidirezionale 3,3 V, SOD-323;
+1;KP-2012SURCK;Kingbright KP-2012SURCK;LED rosso 0805;
+6;DG301-5.0-2P12;DEGSON DG301-5.0-02P-12-00A(H);Morsetto a vite 2 vie, passo 5,0 mm;J2 J3 J4 J5 J8 J9
+1;DG301-5.0-3P12;DEGSON DG301-5.0-03P-12-00A(H);Morsetto a vite 3 vie, passo 5,0 mm;J6, variante -00Z equivalente
+1;DG301-5.0-6P12;DEGSON DG301-5.0-06P-12-00A(H);Morsetto a vite 6 vie, passo 5,0 mm;J7, codice da confermare su TME
+1;PPPC202LFBN-RC;Sullins PPPC202LFBN-RC;Connettore femmina 2x20, passo 2,54, corpo 8,5 mm;Da confermare l'altezza sulla pagina; niente "round machined" / "extra tall"
+1;61300311121;Wurth 61300311121;Strip 1x3 passo 2,54, THT;J10, va bene qualunque strip equivalente
+8;RC0805FR-0710KL;Yageo RC0805FR-0710KL;Resistenza 0805 10 kOhm 1%;Confezione minima TME: prendere la più piccola
+2;RC0805FR-07100RL;Yageo RC0805FR-07100RL;Resistenza 0805 100 Ohm 1%;R13 sempre, R9 solo per la modalità C (DNP)
+1;RC0805FR-071KL;Yageo RC0805FR-071KL;Resistenza 0805 1 kOhm 1%;R11
+1;RC0805FR-074K7L;Yageo RC0805FR-074K7L;Resistenza 0805 4,7 kOhm 1%;R12
+1;CL21A106KOQNNNE;Samsung CL21A106KOQNNNE;Condensatore 0805 10 µF 16 V X5R;C2
+2;CL21B104KBCNNNC;Samsung CL21B104KBCNNNC;Condensatore 0805 100 nF 50 V X7R;C3 C4
+1;;Elettrolitico 470 µF 10 V;Radiale Ø 6,3 mm, passo 2,5 mm, 105 °C, alto al massimo 12 mm;Nessun codice: filtrare per queste caratteristiche
+4;;Distanziale M2,5 femmina-femmina 11 mm;Ottone o nylon;Fra Raspberry e scheda
+4;;Distanziale M2,5 maschio-femmina 15 mm;Maschio da almeno 5 mm;Sopra la scheda
+4;;Vite M2,5 x 10;Testa bombata ISO 7380 o DIN 7985, non DIN 912;Dal fondo del case
+4;;Vite M2,5 x 6;Qualsiasi testa;Dal coperchio
+2;;Passacavo in gomma Ø 8 mm;Per foro da 8 mm;Lato sinistro: cavo J7 e cavetto J10
+2;;Tasselli e viti da 4 mm;Fissaggio a muro;
+1 conf.;;Puntalini isolati 0,25-0,5 mm²;Per i fili nei morsetti;
+1;;Cavo Dupont femmina-femmina 3 fili 20 cm;Passo 2,54;Solo modalità C

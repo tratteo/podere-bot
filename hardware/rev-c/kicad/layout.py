@@ -294,6 +294,12 @@ def main() -> None:
 
     snap_to_route_grid(board)
 
+    # R9 non si monta di default: il PCB deve dire lo stesso dello schema, altrimenti il controllo
+    # di parita' del DRC segnala due "Do not populate" diversi fra simbolo e footprint.
+    r9 = board.FindFootprintByReference("R9")
+    if r9 is not None:
+        r9.SetDNP(True)
+
     overlaps = check_overlaps(board)
     if overlaps:
         raise SystemExit("ingombri sovrapposti: " + ", ".join(overlaps))

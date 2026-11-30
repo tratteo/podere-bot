@@ -241,6 +241,14 @@ def main() -> None:
 
     sch.save(OUT)
 
+    # R9 non si monta di default: serve solo per la caldaia in modalita' C con un modulo rele'
+    # attivo alto. Il simbolo va marcato DNP, cosi' la BOM e il montaggio lo saltano.
+    text = OUT.read_text(encoding="utf-8")
+    anchor = text.index('(property "Reference" "R9"')
+    dnp = text.rindex("(dnp no)", 0, anchor)
+    text = text[:dnp] + "(dnp yes)" + text[dnp + len("(dnp no)") :]
+    OUT.write_text(text, encoding="utf-8")
+
     # I PWR_FLAG servono solo all'ERC: fuori dal PCB e dalla BOM, altrimenti il controllo di
     # parita' del DRC li cerca sulla scheda.
     text = OUT.read_text(encoding="utf-8")
