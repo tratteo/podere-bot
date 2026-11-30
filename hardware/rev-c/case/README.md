@@ -24,8 +24,8 @@ scheda (`scripts/build.ps1 -Step`).
 
 | Voce | Valore |
 |---|---|
-| Ingombro esterno | 109,5 × 70,2 × 35,0 mm (con le alette di fissaggio 132,9 × 70,2) |
-| Vano interno | 105,5 × 66,2 mm, parete 2 mm, fondo 3 mm |
+| Ingombro esterno | 109,5 × 70,2 × 35,0 mm (con le alette di fissaggio 132,9 × 70,2), misurato sull'STL: 132,91 × 70,20 × 35,00 |
+| Vano interno | 105,5 × 66,2 mm, parete 2 mm, fondo 3 mm; coperchio 109,50 × 70,20 × 4,39 (piastra 2,4 + labbro) |
 | Piano della scheda | z 18,6 mm dal fondo (3 di fondo + 3 di pilastrini + 1,6 di Pi + 11 di distanziali) |
 | Coperchio | appoggia sui distanziali da 15 mm: z 35,2; il bordo del corpo resta 0,2 mm sotto |
 | Componente più alto | C1, 12 mm sopra la scheda (z 32,2); i relè 32.21 arrivano a 10,7 (z 30,9) |
