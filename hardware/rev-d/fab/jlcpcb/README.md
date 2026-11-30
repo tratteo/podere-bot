@@ -11,6 +11,18 @@ Si caricano su JLCPCB dopo aver scelto "PCB Assembly": la distinta nella sezione
 nella sezione CPL. I codici LCSC sono già scritti nel campo `LCSC Part #`, quindi non serve
 compilare a mano la colonna dei codici.
 
+## Come si ordina, passo per passo
+
+1. `https://cart.jlcpcb.com/quote`, pulsante **Add gerber file**: si carica
+   `hardware/rev-d/fab/poderebot-io-revD.zip`.
+2. Nelle opzioni: 2 strati, 1,6 mm, HASL, 5 pezzi, colore a piacere.
+3. Attivare **PCB Assembly** ("Assemble your PCB boards") e scegliere **Both sides**: R1-R8 stanno
+   sotto, con "Top only" resterebbero fuori.
+4. Continuare: si apre la pagina di montaggio, con le sezioni **BOM** e **CPL**. Caricare lì
+   `bom-full.csv` e `cpl-full.csv` (oppure la coppia `-smd`).
+5. JLCPCB associa da solo i codici LCSC. Controllare che non ci siano parti "unmatched", guardare
+   l'anteprima 3D e poi pagare.
+
 ## Cosa è dentro
 
 - **SMD (16):** R1-R8 sul lato inferiore, R11, R12, R13, C2, C3, C4, D5 e D6 sul superiore.
