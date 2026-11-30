@@ -1,0 +1,178 @@
+# PodereBot IO, revisione B
+
+Scheda HAT per il Raspberry Pi 3 B+ del Podere 739: sei relè a contatto asciutto, la sonda 1-Wire,
+il cavo di comando verso la scatola a muro e il comando della caldaia in tre modi diversi.
+
+Questa cartella è autonoma. La revisione A (`hardware/kicad`, `hardware/fab`, `hardware/case`,
+`hardware/docs`) resta com'è, sulla scrivania e nella storia git: qui dentro ci sono gli script, il
+progetto KiCad, la fabbricazione e il case della revisione B, con i percorsi interni che scrivono
+solo in `hardware/rev-b`.
+
+## Cosa cambia rispetto alla revisione A
+
+| | Revisione A | Revisione B | Perché |
+|---|---|---|---|
+| Relè | 4 × Finder 32.21 (20,9 × 10,6) | 6 × Finder 34.51 (28 × 5) | il 34.51 è spesso 5 mm invece di 10,6: sei relè occupano 38,1 mm di passo invece di 21,2 mm su due file, e hanno i contatti dorati |
+| Canali del driver | 6 usati, 7 e 8 liberi | 8 su 8 | i due canali che il TBD62083APG aveva già dentro ora comandano K5 e K6 |
+| Ingressi nuovi | - | GPIO25 (pin 22) e GPIO12 (pin 32) | servono gli ingressi dei canali 7 e 8, con il pull-down da 10 kΩ (R7, R8) |
+| Morsetti | J2-J5 (2 vie), J6 (3 vie), J7 (6 vie) | più J8 e J9 (2 vie) | i contatti di K5 e K6 |
+| Caldaia | K4 su J5, varianti A e B | K4 su J5 (A e B) più J10 a 3 piedini (C) | un modulo relè esterno si comanda da GPIO18 senza toccare la scheda |
+| Carico minimo dei contatti | 500 mW (10 V / 5 mA) | 50 mW (5 V / 2 mA) | il 34.51.7.005.5010 ha i contatti AgNi dorati: ADR-016 chiuso |
+| Serigrafia | sigle dei piedini solo su alcuni morsetti | funzione e piedini di ogni morsetto, canale di ogni relè, `PIN 1`, `SELV - NIENTE 230 V` | la scheda si monta e si collega leggendola |
+| Dimensioni | 65 × 56 mm | 65 × 56 mm, fori M2,5 sul passo 58 × 49 | invariata |
+
+Il resto è la revisione A: stesso connettore 2×20 sotto la scheda, stesso TBD62083APG (DIP-18,
+pin-compatibile ULN2803A), stesso polifusibile da 1,1 A, stessa sonda a 3,3 V, stesso morsetto a 6 vie
+verso la scatola a muro.
+
+## La caldaia in tre modi
+
+La caldaia Daikin D2CND028A1AB ha l'ingresso termostato X2M 5-6 a **260 V in continua** (misurato) e
+l'ingresso OpenTherm X1M 3-4 a bassa tensione. Sulla scheda non entra nessuna delle due tensioni
+direttamente: si sceglie **una** delle tre modalità, e le altre due si lasciano scollegate.
+
+### A, OpenTherm diretto (preferita)
+
+I due fili che oggi arrivano a X2M 5-6 si spostano su X1M 3-4 e finiscono su J5. K4 li chiude come
+un termostato. Sul cavo restano circa 18 V, tutti sul contatto di K4.
+
+| J5.1 (`BOILER_NO`) | J5.2 (`BOILER_COM`) |
+|---|---|
+| un filo del doppino OpenTherm | l'altro filo del doppino |
+
+J7.5 e J7.6 restano liberi. Nessun ponticello.
+
+### B, relè d'interfaccia nella scatola a muro
+
+Se la caldaia resta su X2M 5-6, i fili a 260 V non arrivano alla scheda: nella scatola a muro c'è un
+relè d'interfaccia con bobina a 5 V e K4 comanda la bobina.
+
+| Ponticello | Da | A | Cosa porta |
+|---|---|---|---|
+| 1 | J7.1 (`+5V`) | J5.2 (`BOILER_COM`) | l'alimentazione della bobina |
+| 2 | J5.1 (`BOILER_NO`) | J7.5 (morsetto libero sul PCB) | i 5 V commutati, che dal quinto conduttore del cavo vanno al `+` della bobina |
+| filo del cavo | J7.2 (`GND`) | `-` della bobina | il ritorno |
+
+J7.5 sul PCB non è collegato a niente: è solo un punto di serraggio. J10 resta libero.
+
+### C, modulo relè esterno sul bordo
+
+J10 porta fuori alimentazione e segnale per un modulo relè a 5 V qualsiasi (tipo Arduino, un canale).
+
+| J10 | Net | Funzione |
+|---|---|---|
+| 1 | `+5V` | alimentazione del modulo, dopo il polifusibile F1 |
+| 2 | `HEATING` | il segnale, che segue **GPIO18** attraverso R9 da 100 Ω, non il contatto di K4 |
+| 3 | `GND` | riferimento |
+
+Il segnale esce da un GPIO da 3,3 V attraverso 100 Ω in serie: se il cavetto va a massa o a 5 V la
+corrente resta sotto i 50 mA, e la resistenza smorza i rimbalzi sul cavo. Un modulo relè con ingresso
+a transistor e pull-up proprio lavora bene con 3,3 V; un modulo con optoaccoppiatore a 5 V va
+verificato, perché molti vogliono almeno 3,5 V sul `IN` (in quel caso si alimenta il `IN` dal `+5V`
+del modulo e si usa il segnale come sink, oppure si mette un transistor).
+
+**HEATING segue GPIO18**, cioè lo stesso pin che comanda K4: nelle modalità A e B il segnale su J10.2
+c'è comunque, quindi J10 va lasciato libero quando si usa K4, altrimenti la caldaia riceve due
+comandi indipendenti. J5 va lasciato libero (o ponticellato come in B) quando si usa J10.
+
+## Scheda
+
+- 65 × 56 mm, quattro fori M2,5 sul passo 58 × 49, connettore 2×20 femmina alto 8,5 mm sotto la
+  scheda, come il template HAT.
+- Quattro strati, 1,6 mm, 1 oz, HASL: GND su In1.Cu, +5V su In2.Cu, segnali su F.Cu e B.Cu.
+- Piste 0,25 mm (0,5 mm sul tratto `+5V_PI` prima del fusibile), vie 0,6/0,3 mm.
+- Sei relè in colonna a passo 6,35 mm sulla sinistra, driver U1 a sinistra, morsetti sui tre bordi
+  utili: J2-J5 in basso, J6/J8/J9 a destra, J7 e J10 a sinistra.
+
+Conto della corrente sul `+5V` (dopo F1 da 1,1 A hold):
+
+| Voce | Corrente |
+|---|---|
+| 6 bobine 34.51 a 5 V (130 Ω) | 6 × 38,4 mA = 230 mA |
+| LED di presenza (1 kΩ da 5 V) | 3 mA |
+| modulo relè esterno su J10, se collegato | ~70 mA |
+| ingressi degli SSR del giardino, dal cavo di J7 | ~20 mA |
+| **totale peggiore** | **~325 mA** |
+
+Con 4,75 V dal Pi, 0,04 V sul polifusibile e 0,13 V sul driver, alla bobina arrivano circa 4,58 V
+contro i 3,5 V di aggancio: margine 1,08 V, meglio dei 0,68 V della revisione A.
+
+## Come si rigenera
+
+```powershell
+$py = 'C:\Users\matteo\AppData\Local\Programs\KiCad\10.0\bin\python.exe'
+pwsh hardware/rev-b/scripts/build.ps1 -Erc -Netlist   # schema e netlist
+& $py hardware/rev-b/kicad/layout.py                  # posizionamento e serigrafia
+& $py hardware/rev-b/kicad/route.py                   # piste
+pwsh hardware/rev-b/scripts/build.ps1 -Drc -Gerbers -Svg -Step -Bom
+```
+
+`layout.py` e `route.py` sono deterministici: rilanciarli rifà la scheda uguale. Se serve spostare
+qualcosa si cambia la tabella `PLACEMENT` in `layout.py`, non il PCB a mano.
+
+## Verifiche fatte
+
+| Controllo | Esito |
+|---|---|
+| ERC (`kicad-cli sch erc --severity-all`) | 0 violazioni |
+| DRC (`--severity-error --schematic-parity`) | 0 errori, 0 collegamenti aperti, 0 problemi di parità |
+| Serigrafia sopra piazzole | 0 testi sovrapposti a un pad sullo stesso lato |
+| Angoli delle piste | solo 0, 45, 90, 135 gradi |
+| Gerber e drill | in `fab/gerber/`, zip `fab/poderebot-io-revB.zip` |
+
+I numeri misurati (angoli, distanze minime, piste e vie) stanno in fondo a questo file.
+
+## Cosa non è stato verificato
+
+- **Distanza fra i relè.** Finder raccomanda almeno 5 mm fra due relè montati sulla scheda, per il
+  calore delle bobine. Qui il passo è 6,35 mm con corpo da 5 mm, quindi 1,35 mm d'aria. Con 0,19 W
+  per bobina e la scheda dentro un case ventilato non dovrebbe essere un problema, ma la temperatura
+  delle bobine dopo un'ora di sei relè eccitati va misurata al collaudo (F6).
+- **Aggancio a freddo.** I 4,58 V calcolati sono a 25 °C con il Pi a 4,75 V. Sotto i 5 V di
+  alimentazione o con la scheda a 60 °C il margine si riduce: da misurare sul banco.
+- **Corrente nei contatti dei cancelli.** Serve il multimetro sull'impianto (ADR-016): i contatti
+  dorati del 34.51 dichiarano 50 mW minimi, ma la corrente reale non è ancora stata misurata.
+- **Modulo relè della modalità C.** Non è stato scelto né provato un modello: la tensione di soglia
+  dell'ingresso va verificata sul modulo che si compra, perché molti vogliono 5 V sul pin `IN`.
+- **Case.** Gli STL sono generati e controllati a vista, ma non stampati e provati sul Pi.
+
+## Decisioni
+
+**D1, relè Finder 34.51.7.005.5010 invece del 32.21.** Datasheet Finder serie 34 (II-2026): bobina
+5 V codice 7.005 con aggancio 3,5 V, rilascio, 130 Ω, 38,4 mA; contatti 1 scambio 6 A / 250 V AC,
+1500 VA in AC1; isolamento bobina-contatti 6 kV; corpo 28 × 5 mm, 11,5 mm sopra la scheda (misurato
+sul modello 3D KiCad). La variante `.5010` ha i contatti **AgNi + Au** con carico minimo 50 mW
+(5 V / 2 mA) invece dei 500 mW del 32.21: è la conseguenza principale, perché chiude ADR-016 sui
+segnali deboli dei cancelli. Costa qualche millimetro in lunghezza e li recupera in larghezza.
+
+**D2, sei relè a passo 6,35 mm.** 25 nodi della griglia di instradamento da 0,254 mm, quindi le
+bobine restano allineate alle piste. Finder monta gli stessi relè a 6,2 mm nelle basi 93.xx
+affiancate. Sotto i 5 mm raccomandati: vedi "Cosa non è stato verificato".
+
+**D3, GPIO25 (pin 22) e GPIO12 (pin 32).** Sono dentro 9-27, hanno il pull-down di default
+all'avvio, non sono UART, I2C o 1-Wire, non sono in `appsettings.json` né nel codice. GPIO12 è anche
+`PCM_CLK`: se un domani si monta una scheda audio I2S su questo Pi, il canale K6 va spostato. GPIO25
+non ha altri usi sul connettore.
+
+**D4, J10 sul bordo sinistro, sotto J7.** Con sei relè e sette morsetti la scheda è piena: il bordo
+inferiore è occupato da J2-J5 (fino a x 55,3), il destro da J6/J8/J9 (da x 55,6) e il superiore dal
+2×20. Restava la striscia sinistra sotto J7, larga 6,3 mm e alta 10,8: un puntalino 1×3 da 2,54 mm
+(3,63 × 8,71 mm di courtyard) ci sta. Per farlo stare C1 si è spostato di 3,3 mm a destra e 1,3 mm
+in su.
+
+**D5, quattro strati.** Con sei relè e otto segnali dal 2×20 a U1 due strati non bastano: le otto
+piste da 0,25 mm con 0,3 mm di spazio chiedono 4,4 mm di corsia e fra J7 e U1 ce ne sono 3,5. Su due
+strati il router (provato con cinque ordini diversi, poi con dieci) lasciava sempre almeno un net
+aperto, il più delle volte `/GPIO12`. Allora GND va su In1.Cu, +5V su In2.Cu e B.Cu diventa una
+seconda striscia di segnali: stesso ingombro, stesso spessore, costo JLCPCB più alto (4 strati invece
+di 2) e una pista di ritorno pulita per tutto ciò che sta sopra il piano. Il `+5V` non è più
+tracciato: lo porta la zona su In2, e i tre pad SMD che ci stanno sopra (C2, C3, R11) scendono con
+una via.
+
+**D6, R9 da 100 Ω su HEATING.** Costa un componente e toglie la possibilità di bruciare il GPIO se il
+cavetto Dupont va a massa o a 5 V, che è l'incidente più probabile su un connettore volante.
+
+**D7, serigrafia parlante.** Testo alto 1 mm, tratto 0,15 mm (limite JLCPCB), mai sopra una piazzola.
+I nomi dei piedini stanno accanto al piedino, il nome del morsetto sopra o sotto, ogni relè porta
+`Kx OUTy`, cioè il canale del driver che lo comanda. J10 ha le sigle ruotate di 90 gradi perché la
+striscia fra i suoi pad e C1 è larga 1 mm.
