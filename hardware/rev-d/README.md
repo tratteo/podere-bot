@@ -198,9 +198,9 @@ net e cartiglio rinominati sul file, così UUID e campi d'acquisto restano quell
 ## Ordine dei componenti
 
 `fab/ordine.md` è il piano d'ordine: pezzi, prezzi, giacenze e link, letti sui cataloghi il 30
-novembre 2026. Servono **quattro siti** (TME, DigiKey, LCSC, Cariati) perché nessuno li copre tutti:
-D6 esiste solo su LCSC e i relè solo da Cariati. Il conto dei componenti disponibili subito è
-**37,93 €**. `fab/ordine.xlsx` è lo stesso elenco con le colonne
+novembre 2026. Servono **tre siti**: LCSC copre 13 voci su 15, i relè Finder li ha solo Cariati e
+il connettore femmina 2x20 da 8,5 mm solo DigiKey. Il conto dei componenti disponibili subito è
+**35,18 €**. `fab/ordine.xlsx` è lo stesso elenco con le colonne
 dello stato (`da ordinare`, `ordinato`, `ricevuto`): la fonte è `fab/ordine.json`, e
 `python hardware/rev-d/fab/ordine.py` rigenera markdown e foglio insieme.
 

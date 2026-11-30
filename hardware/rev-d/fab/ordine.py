@@ -59,23 +59,23 @@ def markdown(data: dict) -> str:
         + data["nota_iva"]
     )
     out.append("")
-    out.append("## Perché quattro siti")
+    out.append("## Perché tre siti")
     out.append("")
-    out.append("| Componente | TME | DigiKey | Farnell | RS | Cariati | LCSC |")
-    out.append("|---|---|---|---|---|---|---|")
-    out.append("| U1, TBD62083APG | non disponibile | **6.504 pezzi, 2,44** | 1.245 pezzi, 3,64 | non trattato | non disponibile | 1.702 pezzi, 2,06 USD |")
-    out.append("| K1-K6, Finder 32.21.7.005.4300 | 0 pezzi, 11 settimane | non trattato | su ordinazione | 4,90 ma esaurito, 22 pezzi dal 4/12 | **10 pezzi, 4,99** | non trattato |")
-    out.append("| J1, Sullins PPPC202LFBN-RC | non trattato | **1.256 pezzi, 1,97** | non trattato | solo equivalenti RS PRO | non disponibile | solo equivalenti da verificare |")
-    out.append("| J10, Würth 61300311121 | non trattato | **196.341 pezzi, 0,12** | 96.500 pezzi | non verificato | non disponibile | equivalenti generici |")
-    out.append("| C1, 470 uF 10 V Ø6,3 x 11 | **0 pezzi** | **114.164 pezzi, 0,30** | da verificare | non verificato | non trattato | 46.819 pezzi, 0,07 USD |")
-    out.append("| D6, TVS ESD 3,3 V SOD-323 | esaurito | 3,3 V solo marketplace | solo bobina intera | esaurito | non trattato | **61.480 pezzi, 0,03 USD** |")
-    out.append("| Passivi Yageo e Samsung | **tutti in stock, prezzi più bassi** | solo sostituti (RC0805FR non a catalogo) | da verificare | non verificati | solo generici | equivalenti |")
+    out.append("| Componente | LCSC | DigiKey | TME | Cariati |")
+    out.append("|---|---|---|---|---|")
+    out.append("| U1, TBD62083APG | **1.699 pezzi, 1,99 USD** | 6.504, 2,44 | non disponibile | non disponibile |")
+    out.append("| K1-K6, Finder 32.21.7.005.4300 | non trattato | non trattato | 0 pezzi, 11 settimane | **10 pezzi, 4,99** |")
+    out.append("| J1, connettore 2x20 femmina | solo maschi, niente 8,5 mm | **1.256 pezzi, 1,97** | assente | non disponibile |")
+    out.append("| Morsetti 5,0 mm | **KF301, 37.595 pezzi, 0,10 USD** | non trattati | DEGSON esauriti | non trattati |")
+    out.append("| Passivi | **UNI-ROYAL e YAGEO, milioni di pezzi** | solo sostituti | Yageo esatti, in stock | non trattati |")
+    out.append("| C1, 470 uF Ø6,3 x 11 | **46.810 pezzi, 0,07 USD** | 114.164, 0,30 | 0 pezzi | non trattati |")
+    out.append("| D6, TVS ESD 3,3 V SOD-323 | **61.480 pezzi, 0,03 USD** | 3,3 V solo marketplace | esaurito | non trattato |")
+    out.append("| F1 e D5 | stessi MPN, in stock | in stock | in stock | non trattati |")
     out.append("")
     out.append(
-        "Nessuno copre tutto: il driver non c'è su TME, il relè Finder è in stock solo da Cariati, i "
-        "passivi ai codici esatti solo su TME, e il diodo TVS da 3,3 V è esaurito su TME, DigiKey, "
-        "Farnell e RS (su DigiKey esiste solo in versione marketplace, 4.180 pezzi non spediti da loro). "
-        "Da qui i quattro ordini."
+        "LCSC copre tredici voci su quindici. Restano fuori solo i relè, che ha solo Cariati subito, e "
+        "il connettore femmina 2x20: su LCSC ci sono solo pin header maschi, e un maschio al posto "
+        "della femmina non entra sui pin del Raspberry. Da qui tre ordini invece di quattro."
     )
     out.append("")
     for site, rows in by_site.items():
@@ -133,22 +133,21 @@ def markdown(data: dict) -> str:
     out.append("")
     out.append(
         "JLCPCB monta anche i componenti a foro passante (manodopera intorno a 3,58-7,88 USD per "
-        "ordine più circa 0,016 USD per punto di saldatura, secondo le loro pagine di aiuto), ma solo "
-        "con pezzi del loro catalogo LCSC. Nel nostro caso ci sono U1, i passivi, il fusibile, il LED "
-        "e C1. **Non ci sono**: i sei relè Finder, i sette morsetti DEGSON e il connettore 2x20 "
-        "Sullins. Quindi una scheda completamente montata da JLCPCB con i pezzi esatti non è possibile."
+        "ordine più circa 0,016 USD per punto di saldatura, secondo le loro pagine di aiuto) e lavora "
+        "con il catalogo LCSC. Con questo piano **tredici voci su quindici sono già su LCSC**: "
+        "U1, D6, C1, F1, D5, resistenze, condensatori e i morsetti KF301. Restano fuori i **sei relè "
+        "Finder** e il **connettore 2x20 femmina**."
     )
     out.append("")
     out.append("| Strada | Cosa si monta da solo | Costo indicativo |")
     out.append("|---|---|---|")
-    out.append("| JLCPCB assieme a SMD e driver | 6 relè, 7 morsetti, connettore 2x20, fusibile, elettrolitico | 60-100 EUR per 5 schede, più i pezzi |")
-    out.append("| PCBWay o un assemblatore europeo turnkey | niente: comprano loro i pezzi e saldano tutto | da chiedere un preventivo, per 1-5 schede tipicamente 150-400 EUR |")
-    out.append("| Tutto a mano | tutto | i 38 EUR di pezzi, più saldatore e tempo |")
+    out.append("| JLCPCB monta LCSC, tu metti relè e connettore | 6 relè + 1 connettore 2x20 (46 punti) | 60-100 EUR per 5 schede, più i pezzi |")
+    out.append("| PCBWay o assemblatore europeo turnkey | niente: comprano loro anche relè e connettore | da chiedere un preventivo, tipicamente 150-400 EUR per 1-5 schede |")
+    out.append("| Tutto a mano | tutto | i 35 EUR di pezzi, più saldatore e tempo |")
     out.append("")
     out.append(
-        "La via di mezzo con meno rischio è la prima: i pezzi che restano da saldare sono grandi, "
-        "hanno piazzole generose e non c'è nessun componente a 0,5 mm da centrare. Il driver DIP-18, "
-        "che è l'unico con i piedini ravvicinati, lo monta JLCPCB."
+        "La via di mezzo è la prima: JLCPCB salda i 0805, il driver DIP-18, i morsetti e il fusibile; "
+        "restano i relè e il connettore, tutti a passo largo."
     )
     out.append("")
     out.append("## Come si tiene aggiornato")
