@@ -1,49 +1,55 @@
 # Bilancio di potenza e conti termici
 
-I numeri sono dimensionati con un margine, non misurati. Quando in F3 arrivano i datasheet dei
-componenti scelti, i valori vanno sostituiti e i conti rifatti: le formule restano.
+I valori dei componenti vengono dai datasheet dei produttori (copie in `hardware/datasheets/`, non
+versionate); le larghezze delle piste dalla scheda routata.
 
 ## Correnti sul rail 5 V della scheda
 
 | Carico | Corrente | Note |
 |--------|---------:|------|
-| Bobine dei relè (4) | 4 × 90 mA = 360 mA | bobina da 5 V, 70-80 mA tipici, 90 mA come caso peggiore |
+| Bobine dei relè (4) | 4 × 40 mA = 160 mA | Finder 32.21.7.005: 125 Ω, 40 mA a 5 V |
 | Ingressi SSR (2) | 2 × 20 mA = 40 mA | ingresso 3-32 VDC, ~10 mA tipici |
-| LED di presenza alimentazione | 3 mA | 1kΩ da 5 V |
-| Bus 1-Wire | 2 mA | DS18B20 in conversione |
-| **Totale scheda** | **~405 mA** | |
+| LED di presenza alimentazione | 3 mA | (5 V - 2 V) / 1 kΩ |
+| Bus 1-Wire | 2 mA | dal 3,3 V del Pi, non dal 5 V |
+| **Totale scheda** | **~205 mA** | tutti i canali accesi insieme, caso che non capita |
 | Raspberry Pi 3 B+ | 500-700 mA | dipende dal carico, non misurato |
-| **Totale impianto** | **~1,1 A** | su un alimentatore da 2,5 A, 45% di margine |
+| **Totale impianto** | **~0,9 A** | su un alimentatore da 2,5 A |
 
-Il 5 V entra da due pin (2 e 4) in parallelo, passa un polifusibile da 1,1 A e alimenta le bobine.
-La capacità di spunto la danno 470 µF sul rail bobine più 10 µF e 100 nF vicino all'ULN.
+Il 5 V entra da due pin (2 e 4) in parallelo e passa il polifusibile MF-R110 (1,1 A di tenuta,
+2,2 A di intervento, 0,10-0,18 Ω): a 205 mA cade al massimo 0,04 V. La capacità di spunto la danno
+470 µF più 10 µF e 100 nF sul rail.
 
-## Dissipazione dell'ULN2803A
+## Tensione sulla bobina
 
-Un Darlington saturo cade di circa 1,3 V a 100 mA.
+Il relè scatta da 3,9 V e regge fino a 7,5 V. Caso peggiore, con il 5 V del Pi a 4,75 V:
+
+| Driver | Caduta a 40 mA | Alla bobina | Margine sull'aggancio |
+|--------|---------------:|------------:|----------------------:|
+| ULN2803A (Darlington) | ~0,8-1,1 V (ST: 0,9 tip., 1,1 max a 100 mA) | 3,6-3,9 V | **nullo o negativo** |
+| TBD62083APG (DMOS, montato) | ≤ 0,13 V (3,25 Ω max) | 4,58 V | 0,68 V |
+
+Per questo la scheda monta il TBD62083APG (ADR-014).
+
+## Dissipazione del driver
 
 ```
-P_canale = V_ce(sat) × I_bobina = 1,3 V × 0,071 A = 92 mW
-P_totale = 7 × 92 mW = 0,65 W          (tutti e sette i canali accesi insieme)
-ΔT       = θJA × P = 70 °C/W × 0,65 W = +45 °C
+P_canale = R_on × I² = 3,25 Ω × (0,04 A)² = 5 mW
+P_totale = 6 × 5 mW = 31 mW        (sei canali accesi insieme)
 ```
 
-Con 40 °C dentro il case il die sta a ~85 °C, sotto i 125 °C del datasheet. Nella pratica i canali
-accesi insieme sono uno o due (i cancelli sono impulsi da 600 ms), quindi la dissipazione reale è
-dieci volte più bassa. Il DIP-18 va saldato con un po' di rame sui pad, non in un angolo isolato.
+Trascurabile: il Darlington dell'ULN avrebbe dissipato 6 × 1 V × 0,04 A = 0,24 W.
 
 ## Sezioni delle piste, 1 oz di rame
 
 | Net | Corrente | Larghezza | Perché |
 |-----|---------:|-----------|--------|
-| `+5V` | 0,42 A | 0,5 mm | 1 A per 0,5 mm con 10 °C di aumento |
-| `+5V` verso le bobine | 0,36 A | 0,8 mm | condivisa da 4 relè |
-| `GND` | 0,42 A | piano di rame | ritorno unico, niente stelle a mano |
-| `+3V3` | 20 mA | 0,25 mm | solo pull-up e LED |
-| `OW_DATA` | 2 mA | 0,25 mm | |
-| Contatti `COM`/`NO` | bassa | 1 mm | prudenza: se un domani ci attacchi un carico vero |
+| `+5V_PI`, `+5V` | 0,21 A | 0,5 mm | porta oltre 1 A con 10 °C di aumento |
+| `GND` | 0,21 A | piano di rame | ritorno unico, niente stelle a mano |
+| `+3V3` | 3 mA | 0,25 mm | pull-up, sonda e condensatore |
+| Segnali, bobine, `OW_DATA` | ≤ 40 mA | 0,25 mm | |
+| Contatti `COM`/`NO` | pochi mA | 0,25 mm | segnali verso centrali e termostato; **non** adatti alla rete (ADR-006) |
 
-Caduta sul rail 5 V: 0,42 A su 100 mm di pista da 0,5 mm sono circa 0,1 V, il 2%. Trascurabile.
+Distanza minima misurata sulla scheda: 0,28 mm fra pista e piedino, 0,34 mm fra due piste.
 
 ## Lato 230 V, nella scatola a muro
 

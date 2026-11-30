@@ -5279,6 +5279,22 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Samsung" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL21B104KBCNNNC" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "2337cfb2-8440-482c-ad3a-7a92a5a963e8")
 		)
@@ -5316,7 +5332,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "32.21.7.005"
+		(property "Value" "32.21.7.005.4300"
 			(at 226.06 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5338,7 +5354,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.findernet.com/app/uploads/S32EN.pdf"
 			(at 214.63 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5356,6 +5372,30 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "BOM Comments" "Bobina 5 V sensibile, 125 ohm, 40 mA, aggancio 3,9 V. 1 NO, AgSnO2, carico minimo 10 V / 5 mA." (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Finder" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "32.21.7.005.4300" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "11"
@@ -5443,6 +5483,22 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Samsung" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL21B104KBCNNNC" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "9529e457-4008-4db7-a103-02d3b321b410")
 		)
@@ -5520,6 +5576,22 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "Yageo" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-0710KL" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -5601,6 +5673,22 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-0710KL" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "87b64138-063a-4448-9285-99e61ad79625")
 		)
@@ -5678,6 +5766,22 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "Yageo" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-0710KL" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -5793,7 +5897,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "32.21.7.005"
+		(property "Value" "32.21.7.005.4300"
 			(at 226.06 86.36 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5815,7 +5919,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.findernet.com/app/uploads/S32EN.pdf"
 			(at 214.63 85.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5833,6 +5937,22 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "Finder" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "32.21.7.005.4300" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "11"
@@ -5920,6 +6040,22 @@
 				)
 			)
 		)
+		(property "Manufacturer" "DEGSON" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "DG301-5.0-02P-12-00A(H)" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "78b17107-356d-4491-be0e-9666399953aa")
 		)
@@ -5999,6 +6135,22 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-071KL" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "769ca4e5-bab2-49cd-b77b-0a6871d9ba53")
 		)
@@ -6076,6 +6228,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "BOM Comments" "Femmina 2x20 passo 2,54, THT dritta, corpo alto 8,5 mm (non 11): con la base da 2,5 mm dei pin del Pi fa gli 11 mm dei distanziali." (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -6271,6 +6431,22 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-07100RL" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "399fafde-af81-46b7-80c2-19660a9a65c4")
 		)
@@ -6350,6 +6526,22 @@
 				)
 			)
 		)
+		(property "Manufacturer" "DEGSON" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "DG301-5.0-02P-12-00A(H)" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "c8892907-3f38-4832-9eab-9972b5aabb92")
 		)
@@ -6387,7 +6579,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "ULN2803A"
+		(property "Value" "TBD62083APG"
 			(at 119.38 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6409,7 +6601,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://toshiba.semicon-storage.com/info/docget.jsp?did=29893"
 			(at 119.38 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6427,6 +6619,30 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "BOM Comments" "DMOS pin-compatibile con ULN2803A (simbolo e footprint restano quelli). Non montare l'ULN2803A: cade 0,9-1,1 V e lascia ai rele' meno dei 3,9 V di aggancio. ADR-014." (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Toshiba" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "TBD62083APG" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -6556,6 +6772,22 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-0710KL" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "f06fe81b-3d6e-446c-ad39-4c81b8176916")
 		)
@@ -6635,6 +6867,22 @@
 				)
 			)
 		)
+		(property "Manufacturer" "DEGSON" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "DG301-5.0-02P-12-00A(H)" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "c043f09d-e2bc-45c8-898d-e99a73c3a10b")
 		)
@@ -6672,7 +6920,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "32.21.7.005"
+		(property "Value" "32.21.7.005.4300"
 			(at 226.06 125.73 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6694,7 +6942,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.findernet.com/app/uploads/S32EN.pdf"
 			(at 214.63 124.46 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6712,6 +6960,22 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "Finder" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "32.21.7.005.4300" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "11"
@@ -6799,6 +7063,22 @@
 				)
 			)
 		)
+		(property "Manufacturer" "DEGSON" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "DG301-5.0-03P-12-00A(H)" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "4e9f673e-ebb2-4e4e-b1d4-db5d8265047d")
 		)
@@ -6881,6 +7161,22 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-074K7L" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "8d549856-a2f6-458a-b681-28933fa2a744")
 		)
@@ -6958,6 +7254,22 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "Samsung" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL21A106KOQNNNE" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -7115,6 +7427,22 @@
 				)
 			)
 		)
+		(property "Manufacturer" "DEGSON" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "DG301-5.0-06P-12-00A(H)" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "adc23e1e-abf9-4225-961c-1a00e5af3925")
 		)
@@ -7164,7 +7492,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1.1A"
+		(property "Value" "MF-R110"
 			(at 102.87 39.37 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7186,7 +7514,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.bourns.com/docs/product-datasheets/mf-r.pdf"
 			(at 100.33 39.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7204,6 +7532,30 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "BOM Comments" "1,1 A hold, 2,2 A trip, 30 V, passo 5,1 mm: il footprint MF-RG ha lo stesso passo e un offset di 1,2 mm, i reofori si piegano." (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Bourns" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "MF-R110" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -7285,6 +7637,30 @@
 				)
 			)
 		)
+		(property "BOM Comments" "Passo 5,0 mm come il footprint MX126. Non usare i Phoenix MKDS ...-5,08." (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "DEGSON" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "DG301-5.0-02P-12-00A(H)" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "699d2196-1465-4e28-bbaf-12217fc10dda")
 		)
@@ -7362,6 +7738,22 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "Yageo" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-0710KL" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -7477,7 +7869,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "32.21.7.005"
+		(property "Value" "32.21.7.005.4300"
 			(at 226.06 166.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7499,7 +7891,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://cdn.findernet.com/app/uploads/S32EN.pdf"
 			(at 214.63 165.1 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7517,6 +7909,22 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "Finder" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "32.21.7.005.4300" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "11"
@@ -7604,6 +8012,22 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-0710KL" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "4ec2dde6-48d4-4a68-88ed-4e5893e97d2d")
 		)
@@ -7683,6 +8107,14 @@
 				)
 			)
 		)
+		(property "BOM Comments" "Elettrolitico 470 uF 10 V (o 16 V), radiale diametro 6,3 mm, passo 2,5 mm, 105 gradi, altezza massima 12 mm." (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "518868ba-5882-4b01-95d2-669cc3d0c572")
 		)
@@ -7742,7 +8174,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PESD3V3L1BA.pdf"
 			(at 139.7 214.63 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7760,6 +8192,22 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "Nexperia" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "PESD3V3L1BA,115" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -7839,6 +8287,22 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "Manufacturer" "Kingbright" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "KP-2012SURCK" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"

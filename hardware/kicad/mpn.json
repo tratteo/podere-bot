@@ -1,0 +1,75 @@
+{
+  "U1": {
+    "Value": "TBD62083APG",
+    "MPN": "TBD62083APG",
+    "Manufacturer": "Toshiba",
+    "Datasheet": "https://toshiba.semicon-storage.com/info/docget.jsp?did=29893",
+    "BOM Comments": "DMOS pin-compatibile con ULN2803A (simbolo e footprint restano quelli). Non montare l'ULN2803A: cade 0,9-1,1 V e lascia ai rele' meno dei 3,9 V di aggancio. ADR-014."
+  },
+  "K1": {
+    "Value": "32.21.7.005.4300",
+    "MPN": "32.21.7.005.4300",
+    "Manufacturer": "Finder",
+    "Datasheet": "https://cdn.findernet.com/app/uploads/S32EN.pdf",
+    "BOM Comments": "Bobina 5 V sensibile, 125 ohm, 40 mA, aggancio 3,9 V. 1 NO, AgSnO2, carico minimo 10 V / 5 mA."
+  },
+  "K2": {
+    "Value": "32.21.7.005.4300",
+    "MPN": "32.21.7.005.4300",
+    "Manufacturer": "Finder",
+    "Datasheet": "https://cdn.findernet.com/app/uploads/S32EN.pdf"
+  },
+  "K3": {
+    "Value": "32.21.7.005.4300",
+    "MPN": "32.21.7.005.4300",
+    "Manufacturer": "Finder",
+    "Datasheet": "https://cdn.findernet.com/app/uploads/S32EN.pdf"
+  },
+  "K4": {
+    "Value": "32.21.7.005.4300",
+    "MPN": "32.21.7.005.4300",
+    "Manufacturer": "Finder",
+    "Datasheet": "https://cdn.findernet.com/app/uploads/S32EN.pdf"
+  },
+  "F1": {
+    "Value": "MF-R110",
+    "MPN": "MF-R110",
+    "Manufacturer": "Bourns",
+    "Datasheet": "https://www.bourns.com/docs/product-datasheets/mf-r.pdf",
+    "BOM Comments": "1,1 A hold, 2,2 A trip, 30 V, passo 5,1 mm: il footprint MF-RG ha lo stesso passo e un offset di 1,2 mm, i reofori si piegano."
+  },
+  "D6": {
+    "MPN": "PESD3V3L1BA,115",
+    "Manufacturer": "Nexperia",
+    "Datasheet": "https://assets.nexperia.com/documents/data-sheet/PESD3V3L1BA.pdf"
+  },
+  "J1": {
+    "BOM Comments": "Femmina 2x20 passo 2,54, THT dritta, corpo alto 8,5 mm (non 11): con la base da 2,5 mm dei pin del Pi fa gli 11 mm dei distanziali."
+  },
+  "J2": {
+    "MPN": "DG301-5.0-02P-12-00A(H)",
+    "Manufacturer": "DEGSON",
+    "BOM Comments": "Passo 5,0 mm come il footprint MX126. Non usare i Phoenix MKDS ...-5,08."
+  },
+  "J3": { "MPN": "DG301-5.0-02P-12-00A(H)", "Manufacturer": "DEGSON" },
+  "J4": { "MPN": "DG301-5.0-02P-12-00A(H)", "Manufacturer": "DEGSON" },
+  "J5": { "MPN": "DG301-5.0-02P-12-00A(H)", "Manufacturer": "DEGSON" },
+  "J6": { "MPN": "DG301-5.0-03P-12-00A(H)", "Manufacturer": "DEGSON" },
+  "J7": { "MPN": "DG301-5.0-06P-12-00A(H)", "Manufacturer": "DEGSON" },
+  "R1": { "MPN": "RC0805FR-0710KL", "Manufacturer": "Yageo" },
+  "R2": { "MPN": "RC0805FR-0710KL", "Manufacturer": "Yageo" },
+  "R3": { "MPN": "RC0805FR-0710KL", "Manufacturer": "Yageo" },
+  "R4": { "MPN": "RC0805FR-0710KL", "Manufacturer": "Yageo" },
+  "R5": { "MPN": "RC0805FR-0710KL", "Manufacturer": "Yageo" },
+  "R6": { "MPN": "RC0805FR-0710KL", "Manufacturer": "Yageo" },
+  "R11": { "MPN": "RC0805FR-071KL", "Manufacturer": "Yageo" },
+  "R12": { "MPN": "RC0805FR-074K7L", "Manufacturer": "Yageo" },
+  "R13": { "MPN": "RC0805FR-07100RL", "Manufacturer": "Yageo" },
+  "C1": {
+    "BOM Comments": "Elettrolitico 470 uF 10 V (o 16 V), radiale diametro 6,3 mm, passo 2,5 mm, 105 gradi, altezza massima 12 mm."
+  },
+  "C2": { "MPN": "CL21A106KOQNNNE", "Manufacturer": "Samsung" },
+  "C3": { "MPN": "CL21B104KBCNNNC", "Manufacturer": "Samsung" },
+  "C4": { "MPN": "CL21B104KBCNNNC", "Manufacturer": "Samsung" },
+  "D5": { "MPN": "KP-2012SURCK", "Manufacturer": "Kingbright" }
+}

@@ -11,8 +11,8 @@ circuito del termostato, che era di un termostato analogico a muro ed è quindi 
 Regole che la scheda deve rispettare:
 
 - Nessun conduttore a 230 V sul PCB, in nessuna revisione.
-- Il morsetto caldaia è comunque da 300 V e con 3 mm di distanza dal resto: costa niente e toglie il
-  dubbio se un domani quel contatto finisce su un circuito diverso.
+- Nemmeno il canale della caldaia regge la rete: piste da 0,25 mm a 0,3 mm dalle altre. Prima di
+  collegarlo si misura la tensione del termostato, che deve essere bassa tensione (ADR-006).
 - Il cavo di comando verso la scatola a muro porta solo 5 V.
 
 ## Cosa non costruiamo noi (230 V)

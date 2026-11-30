@@ -34,7 +34,22 @@ Lo stato attuale è ERC senza violazioni: zero errori e zero warning, con le lib
 - Due strati, 1,6 mm, 1 oz di rame, HASL. Nessun motivo per salire di strato su una scheda così.
 - Piano di massa intero sul lato B, segnato con una zona e non con piste simulate.
 - Sigle: `R`, `C`, `D`, `LED`, `U`, `K` per i relè, `J` per i connettori, `F` per il fusibile.
-- Ogni componente ha `MPN` e `LCSC` come proprietà del simbolo: è da lì che esce la BOM.
+- Ogni componente acquistabile ha `MPN`, `Manufacturer` e, dove serve, `BOM Comments` come proprietà
+  del simbolo: è da lì che esce `fab/bom.csv`.
+
+## Campi d'acquisto
+
+I campi stanno in `mpn.json` e si scrivono nello schema con gli script della skill `bom`, perché
+`generate.py` non li conosce. Dopo ogni rilancio di `generate.py`:
+
+```powershell
+$bom = "$env:USERPROFILE\.config\opencode\skills\bom\scripts"
+python "$bom\edit_properties.py" hardware\kicad\poderebot-io.kicad_sch --updates hardware\kicad\mpn.json
+python "$bom\bom_manager.py" export hardware\kicad\poderebot-io.kicad_sch -o hardware\fab\bom.csv
+```
+
+U1 usa il simbolo `ULN2803A` ma il valore e il componente montato sono `TBD62083APG`, con la stessa
+piedinatura (ADR-014).
 
 ## Regole di disegno per JLCPCB
 

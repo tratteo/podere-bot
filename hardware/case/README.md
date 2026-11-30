@@ -1,12 +1,30 @@
 # Case stampato
 
-- `case.scad` è il modello parametrico: misure del PCB, altezze dei morsetti e posizione delle
-  aperture stanno in testa al file come parametri, la geometria viene dopo.
-- `poderebot-io.step` è il modello 3D della scheda esportato da KiCad, serve per verificare gli
-  ingombri senza aprire KiCad.
-- `stl/` contiene i pezzi pronti da stampare, `step/` la versione per chi vuole modificarli.
+- `case.scad` è il modello parametrico: misure, distanziali e aperture stanno in testa al file.
+  `part="assembly"` mostra il corpo con Pi, scheda e componenti in trasparenza, per controllare gli
+  ingombri senza stampare.
+- `tray.stl` (corpo) e `lid.stl` (coperchio) sono i pezzi da stampare.
+- `poderebot-io.step` / `.stl` sono il modello 3D della scheda esportato da KiCad. KiCad non ha i
+  modelli dei morsetti, quindi lì mancano.
 
-Si rigenera lo STEP con `pwsh hardware/scripts/build.ps1 -Step`.
+```powershell
+$o = "C:\Program Files\OpenSCAD\openscad.exe"
+& $o -o tray.stl -D 'part="tray"' case.scad
+& $o -o lid.stl  -D 'part="lid"'  case.scad
+```
+
+Lo STEP della scheda si rigenera con `pwsh hardware/scripts/build.ps1 -Step`.
+
+## Montaggio
+
+Dal basso verso l'alto, la minuteria è in `fab/bom.md`:
+
+1. Quattro viti M2,5 × 10 dal fondo del corpo, attraverso i fori del Pi.
+2. Sopra il Pi, quattro distanziali femmina-femmina da 11 mm avvitati sulle viti.
+3. La scheda, infilata sui 40 pin e appoggiata sui distanziali.
+4. Quattro distanziali maschio-femmina da 15 mm: il maschio passa nei fori della scheda e si avvita
+   nei distanziali da 11.
+5. Cavi nei morsetti, poi il coperchio con quattro viti M2,5 × 6 nei distanziali da 15.
 
 ## Per la stampa
 
@@ -17,18 +35,12 @@ Si rigenera lo STEP con `pwsh hardware/scripts/build.ps1 -Step`.
 | Altezza strato | 0,2 mm |
 | Perimetri | 4 |
 | Riempimento | 20-30% |
-| Supporti | nessuno, il modello è orientato per evitarlo |
+| Supporti | nessuno |
 
-Pezzi: corpo e coperchio. Il corpo si stampa con la faccia dei morsetti verso l'alto, il coperchio in
-piano sulla faccia esterna.
-
-## Cosa dare al tuo amico
-
-La cartella `stl/` e nient'altro: i due file, il materiale e la tabella qui sopra. Se preferisce
-lavorare lui sull'orientamento, dagli anche `step/`, che apre in qualunque CAD.
+Il corpo si stampa sul fondo, il coperchio sulla faccia esterna con il labbro verso l'alto. Le
+aperture nelle pareti hanno il lato superiore dritto, che la stampante fa a ponte.
 
 ## Prova di accoppiamento prima di stampare tutto
 
-Stampare solo i primi 5 mm del corpo permette di verificare fori delle viti, sede del Pi e passaggio
-dei morsetti con venti grammi di filamento invece di due etti. Con la scheda in mano si controlla
-tutto quello che conta.
+Stampare solo i primi 8 mm del corpo verifica fori delle viti, appoggi del Pi, fessura della micro-SD
+e altezza delle prese micro-USB e HDMI con pochi grammi di filamento.

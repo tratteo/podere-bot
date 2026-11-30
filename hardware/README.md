@@ -22,7 +22,7 @@ la mappa dei pin è allineata a `appsettings.json` del bot.
 
 1. Il 230 V non entra nel case del Pi: i due circuiti del giardino stanno in una scatola a muro
    separata, comandata da un cavo di segnale a bassa tensione.
-2. Relè elettromeccanici saldati sulla scheda, pilotati da un ULN2803A.
+2. Relè elettromeccanici saldati sulla scheda, pilotati da un TBD62083APG (pin-compatibile ULN2803A).
 3. Scheda in formato HAT impilata sul Pi con un connettore 2×20 femmina, nessun jumper.
 4. Case stampato in PETG per Pi e scheda, scatola commerciale da guida DIN per il 230 V.
 5. JLCPCB per la revisione 1.

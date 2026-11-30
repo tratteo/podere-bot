@@ -28,10 +28,11 @@ li aggiunge in F6. Fino ad allora restano bassi e le luci non si accendono.
 
 ## Connettori della scheda
 
-### J1, connettore Raspberry 2×20 femmina, altezza 11 mm
+### J1, connettore Raspberry 2×20 femmina, corpo alto 8,5 mm
 
 Sotto la scheda, entra sui 40 pin del Pi. Popolato tutto, cablati solo i pin della tabella sopra.
-Serigrafia `PIN 1` sul pin 1 e foro di riferimento.
+Serigrafia `PIN 1` sul pin 1 e foro di riferimento. Con la base da 2,5 mm dei pin del Pi fa gli
+11 mm dei distanziali; un connettore più alto lascerebbe la scheda appesa sopra le colonne.
 
 ### J2, J3, J4: morsetti 2 vie passo 5,0 mm, contatti cancelli
 
@@ -40,8 +41,8 @@ Serigrafia `PIN 1` sul pin 1 e foro di riferimento.
 | 1 | `RL1.NO` / `RL2.NO` / `RL3.NO` | marrone |
 | 2 | `RL1.COM` / `RL2.COM` / `RL3.COM` | blu |
 
-Contatti asciutti, nessuna tensione presente sulla scheda. Il morsetto è da 300 V per prudenza, così
-un domani non serve cambiarlo.
+Contatti asciutti, nessuna tensione presente sulla scheda. Il morsetto regge 250 V, la scheda no:
+solo bassa tensione (ADR-006).
 
 ### J5, morsetto 2 vie, caldaia
 
@@ -51,6 +52,7 @@ un domani non serve cambiarlo.
 | 2 | `RL4.COM` | grigio |
 
 Contatto pulito, il circuito del termostato a muro è a bassa tensione (era un termostato analogico).
+Va misurato prima di collegare: se ci sono 230 V, questo canale non si usa (ADR-006).
 
 ### J6, morsetto 3 vie, sonda
 

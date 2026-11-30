@@ -8,44 +8,42 @@ Due contenitori separati, per la ragione in `decisions.md` ADR-001 e ADR-004.
 
 | Elemento | Misura |
 |----------|--------|
-| Raspberry Pi 3 B+ | 85 × 56 mm, fori M2.5 sul passo 58 × 49 |
-| Scheda HAT | 65 × 56,5 mm, fori M2.5 sul passo 58 × 49, distanziali da 11 mm |
-| Connettore 2×20 | 8,5 mm di plastica, più 11 mm di distanziale per l'HAT |
-| Relè saldati | ~16 mm di altezza dal PCB |
-| Morsetti 5,0 mm | ~10 mm di altezza, sporgono di ~5 mm oltre il bordo della scheda |
-| Porte del Pi | micro-USB, HDMI, jack sul lato corto; Ethernet e 2 prese USB sul lato lungo |
+| Raspberry Pi 3 B+ | 85 × 56 mm, fori M2,5 sul passo 58 × 49 a 3,5 mm dai bordi |
+| Porte del Pi, lato lungo opposto al connettore 40 pin | micro-USB a x 10,6, HDMI a x 32 (alta 6,5), audio a x 53,5 (alta 6) |
+| Porte del Pi, lato corto a x 85 | 2 × 2 USB a y 9 e 27 (alte 16), Ethernet a y 45,75 (alta 13,5) |
+| Micro-SD | sotto il Pi, lato corto a x 0, sporge di ~2,5 mm |
+| Scheda HAT | 65 × 56 mm, stessi fori del Pi |
+| Pi → HAT | distanziali da 11 mm: 2,5 mm di base dei pin del Pi + 8,5 mm di connettore femmina |
+| HAT → coperchio | distanziali da 15 mm |
+| Componente più alto sulla HAT | elettrolitico C1, 11-12 mm; relè Finder ~10,7 mm; morsetti ~10 mm |
+| Morsetti J2-J5 | lato lungo dei connettori del Pi, sopra micro-USB, HDMI e audio |
+| J6 sonda / J7 comando | bordo destro della HAT (sopra il Pi) / bordo sinistro |
 
-### Volume interno
+Le quote delle porte vengono dalla scheda prodotto del Raspberry Pi 3 B+ (micro-USB 10,6, HDMI 32,
+audio 53,5, altezze); le posizioni in y di USB ed Ethernet sono quelle della famiglia B+.
 
-Circa **92 × 62 × 45 mm** interni, con pareti da 2 mm. La parte bassa ospita il Pi appoggiato su
-quattro colonnine, la parte alta la scheda e i morsetti; il coperchio chiude sopra i morsetti.
+### Dimensioni
+
+Esterno circa **95 × 64 × 38 mm** con il coperchio, più due alette da 12 mm sui lati corti. Il Pi
+poggia su quattro appoggi da 3 mm sopra un fondo da 3 mm.
 
 ### Aperture
 
-- Lato corto: micro-USB per l'alimentazione, con un foro da 12 × 8 mm.
-- Lato lungo: Ethernet e almeno una presa USB, le altre due possono restare coperte.
-- Lato corto opposto: lo sportello dei morsetti J2-J5 e il passacavo per la sonda J6 e per il cavo di
-  comando J7.
-- Feritoie di ventilazione sulla parete opposta ai morsetti, con alette per non far entrare polvere
-  direttamente. Il Pi 3 B+ scalda poco, non serve una ventola.
-- Finestra per i LED di stato, in PETG trasparente o con un foro da 3 mm per canale.
+- Lato micro-USB: micro-USB, HDMI e audio in basso, sopra la finestra dei morsetti J2-J5, e il foro
+  per il cavo della sonda oltre il bordo della HAT.
+- Lato corto destro: USB ed Ethernet, a tutta altezza.
+- Lato corto sinistro: fessura della micro-SD e foro per il cavo di comando J7.
+- Lato del connettore 40 pin: feritoie fra Pi e HAT. Il Pi 3 B+ scalda poco, non serve una ventola.
+- Coperchio: feritoie sopra i relè.
 
 ### Dettagli costruttivi
 
 - PETG, 4 perimetri, 20-30% di riempimento, 2 mm di parete. Non PLA: dentro un case chiuso d'estate
   il PLA si deforma.
-- Inserti termici M3 per il coperchio, quattro viti. Niente viti autofilettanti su PETG stampato in
-  FDM: dopo tre aperture la filettatura è andata.
-- Alette di fissaggio a muro con due fori da 4 mm, o quattro piedini se va appoggiato.
-- Stampe senza supporti: il coperchio si stampa in piano, il corpo in verticale con la faccia dei
-  morsetti verso l'alto.
+- Il case non porta filetti: Pi, scheda e coperchio sono serrati dai distanziali (ADR-015).
+- Alette di fissaggio a muro con fori da 4,5 mm.
+- Stampe senza supporti: il corpo sul fondo, il coperchio sulla faccia esterna con il labbro in alto.
 - Etichetta incisa o adesiva con `PODEREBOT`, la revisione e la mappa dei morsetti.
-
-### Cosa resta aperto per F5
-
-Le posizioni esatte dei morsetti, l'altezza definitiva del stack e il passaggio del cavo di comando
-dipendono dal layout. Il modello parametrico in `case/case.scad` prende queste misure come parametri
-in testa al file, così si adatta senza riscrivere la geometria.
 
 ## Scatola a muro per le luci (commerciale)
 

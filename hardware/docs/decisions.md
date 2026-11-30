@@ -26,6 +26,9 @@ Conseguenza: l'ULN inverte (ingresso alto, uscita a massa), che è esattamente i
 attivo alto già usato dal codice. Serve un pull-down da 10 kΩ per canale per lo stato sicuro a Pi
 spento.
 
+Aggiornamento: il componente montato è il TBD62083APG, stessa piedinatura, per la caduta di tensione
+(ADR-014). Lo schema tiene il simbolo dell'ULN2803A.
+
 ## ADR-003: HAT impilato con connettore 2×20
 
 Motivo: tutti i pin usati stanno nelle prime 20 posizioni del connettore, quindi il 2×10 basta come
@@ -58,9 +61,11 @@ Motivo: il contatto della caldaia arrivava da un termostato analogico a muro, qu
 pulito a bassa tensione (verificare col multimetro, atteso 0-24 V). Non c'è rete, quindi non c'è
 motivo di portarlo altrove.
 
-Conseguenza: il morsetto caldaia è comunque da 300 V con 3 mm di distanza, così un domani che quel
-circuito si scoprisse a 230 V non serve rifare la scheda. Se la misura desse 230 V, la decisione
-cambia: relè Finder 40.31.7.005 nel locale caldaia e cavo esistente riusato come comando a 5 V.
+Conseguenza: la scheda **non** è adatta al 230 V, nemmeno sul canale della caldaia. Le piste dei
+contatti sono da 0,25 mm e distano 0,3 mm dalle altre (misura sul layout routato); il relè è isolato
+per la rete fra bobina e contatti, il PCB no. La prima stesura diceva il contrario: era sbagliata.
+La tensione del termostato va misurata prima di collegare. Se la misura desse 230 V: relè Finder
+40.31.7.005 nel locale caldaia e cavo esistente riusato come comando a 5 V.
 
 ## ADR-007: sonda alimentata a 3,3 V
 
@@ -128,5 +133,53 @@ quindi libera spazio. Con il Songle quattro resistenze finivano sul lato inferio
 stanno tutte sopra.
 
 Conseguenza: i piedini cambiano nome (bobina `A1`/`A2`, contatti `11`/`14` invece di `1`/`2`/`3`/`5`)
-e il codice d'ordine va scelto con bobina 5 V.
+e il codice d'ordine è `32.21.7.005.4300`: bobina sensibile 5 V, contatto NO in AgSnO2, l'unico
+materiale del catalogo attuale.
+
+## ADR-014: TBD62083APG al posto dell'ULN2803A
+
+Il relè scatta da 3,9 V (datasheet Finder, bobina 5 V: 125 Ω, 40 mA). L'ULN2803A è un Darlington e
+in saturazione cade 0,9 V tipici e 1,1 V massimi a 100 mA (datasheet ST); con il 5 V del Pi e il
+polifusibile, alla bobina arrivano 3,9-4,1 V. Un relè caldo o un alimentatore che cala sotto i 5 V
+lo lasciano aperto.
+
+Il TBD62083APG di Toshiba è un DMOS nello stesso DIP-18 con la stessa piedinatura (ingressi 1-8,
+GND 9, COMMON 10, uscite 18-11). Ha resistenza di uscita di 3,25 Ω massimi, cioè 0,13 V a 40 mA,
+accende pienamente con 2,5 V in ingresso (il GPIO garantisce 3,0 V) e ha i diodi di ricircolo verso
+COMMON come l'ULN.
+
+Conti con il caso peggiore: 4,75 V dal Pi, 0,04 V sul polifusibile (0,18 Ω × 0,2 A), 0,13 V sul
+driver: 4,58 V alla bobina, 0,68 V sopra l'aggancio.
+
+Conseguenza: nessuna modifica al PCB. Lo schema tiene il simbolo `ULN2803A` con valore
+`TBD62083APG`, e la BOM avverte di non montare l'ULN.
+
+## ADR-015: scheda e coperchio serrati dai distanziali
+
+Il Pi e la scheda non poggiano sul case: quattro viti M2,5 entrano dal fondo, attraversano il Pi e si
+avvitano in distanziali femmina-femmina da 11 mm; la scheda si appoggia sopra e la chiudono quattro
+distanziali maschio-femmina da 15 mm, su cui si avvita il coperchio.
+
+Motivo: la prima versione del case aveva i fori del coperchio senza niente in cui avvitarsi, le
+aperture delle porte del Pi sui lati sbagliati e l'altezza della scheda calcolata senza gli appoggi.
+Con i distanziali la geometria del case si riduce a pareti e aperture, e la forza sui morsetti finisce
+sulle colonne invece che sul connettore.
+
+Conseguenza: 11 mm fra Pi e scheda impongono un connettore femmina standard da 8,5 mm (8,5 + 2,5 di
+base dei pin del Pi). I 15 mm sopra la scheda coprono il componente più alto (elettrolitico, 11-12
+mm) con margine.
+
+## ADR-016: contatti dei relè e carico minimo
+
+Il Finder 32.21 attuale ha solo contatti AgSnO2, con carico minimo di 500 mW (10 V, 5 mA). Gli
+ingressi delle centrali dei cancelli e del termostato sono segnali, spesso sotto questa soglia: il
+relè chiude lo stesso, ma su anni un contatto in argento che porta pochi milliampere può ossidarsi e
+diventare intermittente.
+
+Motivo per tenerlo: i moduli relè usati finora hanno lo stesso tipo di contatto e funzionano; non
+esiste una variante dorata nello stesso footprint.
+
+Conseguenza: prima del montaggio si misura la corrente di ogni contatto. Se resta sotto i 5 mA e un
+canale diventa intermittente, la revisione B passa a un relè con contatti dorati sui canali di
+segnale.
 

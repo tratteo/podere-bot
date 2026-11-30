@@ -10,6 +10,9 @@ Uso:
 
 Lo script sovrascrive poderebot-io.kicad_sch: se lo schema e' stato modificato a mano in
 KiCad, non rilanciarlo. Vale come generatore della revisione A, non come sincronizzatore.
+
+I campi d'acquisto (MPN, Manufacturer, Datasheet, BOM Comments) non stanno qui ma in mpn.json:
+dopo un rilancio si riapplicano con edit_properties.py della skill bom (vedi kicad/README.md).
 """
 
 from __future__ import annotations
@@ -44,17 +47,18 @@ PLACEMENT = {
     # connettore del Raspberry
     "J1": ("Connector_Generic:Conn_02x20_Odd_Even", "2x20", PI_HEADER, (40, 70)),
     # driver
-    "U1": ("Transistor_Array:ULN2803A", "ULN2803A", DIP18, (120, 70)),
+    # simbolo dell'ULN2803A, componente montato TBD62083APG: stessa piedinatura (ADR-014)
+    "U1": ("Transistor_Array:ULN2803A", "TBD62083APG", DIP18, (120, 70)),
     # protezione del 5 V
-    "F1": ("Device:Polyfuse", "1.1A", FUSE, (100, 40)),
+    "F1": ("Device:Polyfuse", "MF-R110", FUSE, (100, 40)),
     # relè e morsetti, una riga per canale
-    "K1": ("Relay:FINDER-32.21-x300", "32.21.7.005", RELAY, (215, 45)),
+    "K1": ("Relay:FINDER-32.21-x300", "32.21.7.005.4300", RELAY, (215, 45)),
     "J2": ("Connector:Screw_Terminal_01x02", "LUCI CANCELLO", TB2, (255, 45)),
-    "K2": ("Relay:FINDER-32.21-x300", "32.21.7.005", RELAY, (215, 85)),
+    "K2": ("Relay:FINDER-32.21-x300", "32.21.7.005.4300", RELAY, (215, 85)),
     "J3": ("Connector:Screw_Terminal_01x02", "CANCELLO AUTO", TB2, (255, 85)),
-    "K3": ("Relay:FINDER-32.21-x300", "32.21.7.005", RELAY, (215, 125)),
+    "K3": ("Relay:FINDER-32.21-x300", "32.21.7.005.4300", RELAY, (215, 125)),
     "J4": ("Connector:Screw_Terminal_01x02", "CANCELLO PED", TB2, (255, 125)),
-    "K4": ("Relay:FINDER-32.21-x300", "32.21.7.005", RELAY, (215, 165)),
+    "K4": ("Relay:FINDER-32.21-x300", "32.21.7.005.4300", RELAY, (215, 165)),
     "J5": ("Connector:Screw_Terminal_01x02", "CALDAIA", TB2, (255, 165)),
     # connettori di campo
     "J6": ("Connector:Screw_Terminal_01x03", "SONDA 1WIRE", TB3, (175, 205)),
