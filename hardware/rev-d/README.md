@@ -168,7 +168,7 @@ net e cartiglio rinominati sul file, così UUID e campi d'acquisto restano quell
 | Distanziali | `check_geometry.py` | rame tracciato più vicino a un foro di fissaggio: 3,10 mm dal centro (minimo 3,0; sulla rev C 1,82) |
 | Ingombri | `check_geometry.py` | 80,00 × 60,00 mm, fori 58 × 49, 1,23 mm d'aria minima fra i relè, nessun ingombro fuori contorno |
 | BOM | `build.ps1 -Bom` | R9 su una riga sua con `DNP`, R13 fra i pezzi da montare |
-| Gerber e drill | `build.ps1 -Gerbers`, `scripts/check_gerber.py` | contorno 80 × 60, 4 fori NPTH da 2,7; zip `fab/poderebot-io-revD.zip` |
+| Gerber e drill | `build.ps1 -Gerbers`, `scripts/check_gerber.py` | contorno 80 × 60, 4 fori NPTH da 2,7; lo zip `fab/poderebot-io-revD.zip` contiene i 9 file che servono, senza le mappe dei fori (`*-drl_map.gbr`), che stanno fuori dal contorno e facevano leggere a JLCPCB 80 × 70 |
 | Case | OpenSCAD | `tray.stl` e `lid.stl` esportati come solidi chiusi (`Simple: yes`) |
 
 ## Numeri misurati

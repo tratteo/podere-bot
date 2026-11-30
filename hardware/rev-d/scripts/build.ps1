@@ -141,13 +141,17 @@ if ($Gerbers) {
     Invoke-KicadCli @('pcb', 'export', 'drill', '--excellon-separate-th',
         '--generate-map', '--map-format', 'gerberx2',
         '--output', $gerberDir, $board)
+    # le mappe dei fori (*-drl_map.gbr) stanno fuori dal contorno, accanto all'origine: JLCPCB le
+    # legge come parte del progetto e misura la scheda 80 x 70 invece di 80 x 60. Restano in
+    # fab/gerber per chi guarda i fori, ma non entrano nello zip.
+    $zipFiles = Get-ChildItem $gerberDir -File | Where-Object { $_.Name -notmatch '-drl_map\.gbr$|\.gbrjob$' }
     # i componenti DNP (R9) non vanno nel file di posizionamento: chi monta li salterebbe solo
     # se lo sapesse
     Invoke-KicadCli @('pcb', 'export', 'pos', '--format', 'csv', '--units', 'mm', '--side', 'both', '--exclude-dnp',
         '--output', (Join-Path $fabDir 'cpl.csv'), $board)
     $zip = Join-Path $fabDir 'poderebot-io-revD.zip'
     if (Test-Path $zip) { Remove-Item -Force $zip }
-    Compress-Archive -Path (Join-Path $gerberDir '*') -DestinationPath $zip
+    Compress-Archive -Path $zipFiles.FullName -DestinationPath $zip
     Write-Host "zip: $zip" -ForegroundColor DarkGray
 }
 
