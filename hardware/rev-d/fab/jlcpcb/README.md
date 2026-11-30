@@ -45,6 +45,12 @@ compilare a mano la colonna dei codici.
 
 ## Cose da guardare prima di pagare
 
+- **Foro passante: meglio evitarlo.** Provato il 12 dicembre: JLCPCB posiziona i morsetti e il DIP-18
+  spostati di 2-3 mm rispetto ai pad, e i pezzi girati risultano spostati quando li si ruota
+  nell'anteprima. Il punto di riferimento delle loro librerie per queste famiglie non coincide con il
+  centro dei pad del nostro footprint, e gli scostamenti cambiano da famiglia a famiglia. Gli SMD
+  invece cadono esatti. Per questo conviene ordinare con `bom-smd.csv` e `cpl-smd.csv` e saldare a
+  mano gli undici pezzi a foro passante: sono grandi, hanno piazzole larghe e entrano in un verso solo.
 - **Doppia faccia.** R1-R8 stanno sotto la scheda: JLCPCB fa una seconda passata e la addebita
   (indicativamente 1,5-3 USD in più, più la dima).
 - **Foro passante.** I dieci pezzi THT dipendono da quello che JLCPCB accetta di saldare in quel
