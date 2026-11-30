@@ -4,8 +4,13 @@ Quattro file per la scheda revisione D, generati da `fab/jlcpcb.py` leggendo il 
 
 | File | Contenuto |
 |---|---|
-| `bom-full.csv` + `cpl-full.csv` | 26 pezzi: 16 SMD e 10 a foro passante |
+| `bom-full.csv` + `cpl-full.csv` | 26 pezzi: 16 SMD e 10 a foro passante, coordinate dall'angolo della scheda |
 | `bom-smd.csv` + `cpl-smd.csv` | solo i 16 SMD, quelli che JLCPCB monta sempre |
+| `cpl-*-absolute.csv` | le stesse posizioni nelle coordinate dei Gerber (x 100..180, y -104..-44): con queste non serve nessun allineamento |
+
+JLCPCB chiede "i componenti sembrano spostati rispetto alla scheda, vuoi allineare?": succede perché i
+Gerber hanno l'origine in coordinate assolute mentre `cpl-full.csv` parte dall'angolo della scheda.
+Si risponde **sì** e si controlla l'anteprima, oppure si carica direttamente `cpl-full-absolute.csv`.
 
 Si caricano su JLCPCB dopo aver scelto "PCB Assembly": la distinta nella sezione BOM, le posizioni
 nella sezione CPL. I codici LCSC sono già scritti nel campo `LCSC Part #`, quindi non serve

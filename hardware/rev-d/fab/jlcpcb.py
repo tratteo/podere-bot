@@ -99,6 +99,9 @@ def main() -> None:
             "lcsc": LCSC[ref],
             "x": round(pos.x / 1e6 - ORIGIN_X, 3),
             "y": round(BOARD_H - (pos.y / 1e6 - ORIGIN_Y), 3),
+            # stesse coordinate dei Gerber: assolute, con la Y negativa come la scrive KiCad
+            "xa": round(pos.x / 1e6, 3),
+            "ya": round(-pos.y / 1e6, 3),
             "layer": side(fp),
             "rot": round(fp.GetOrientationDegrees(), 1),
             "tht": ref in THT,
@@ -118,11 +121,12 @@ def main() -> None:
             w.writerow(["Comment", "Designator", "Footprint", "LCSC Part #"])
             for (value, footprint, lcsc), refs in sorted(groups.items(), key=lambda kv: kv[1][0]):
                 w.writerow([value, ",".join(refs), footprint, lcsc])
-        with (OUT / f"cpl-{name}.csv").open("w", newline="", encoding="utf-8") as f:
-            w = csv.writer(f)
-            w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
-            for r in sorted(subset, key=lambda r: r["ref"]):
-                w.writerow([r["ref"], f"{r['x']:.3f}", f"{r['y']:.3f}", r["layer"], f"{r['rot']}"])
+        for suffix, keys in (("", ("x", "y")), ("-absolute", ("xa", "ya"))):
+            with (OUT / f"cpl-{name}{suffix}.csv").open("w", newline="", encoding="utf-8") as f:
+                w = csv.writer(f)
+                w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
+                for r in sorted(subset, key=lambda r: r["ref"]):
+                    w.writerow([r["ref"], f"{r[keys[0]]:.3f}", f"{r[keys[1]]:.3f}", r["layer"], f"{r['rot']}"])
 
     write("full", rows)
     write("smd", [r for r in rows if not r["tht"]])
