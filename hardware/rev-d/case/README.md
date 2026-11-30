@@ -1,0 +1,74 @@
+# Case della revisione D
+
+`case.scad` è il case della revisione C con tre correzioni:
+
+- **11,5 mm in più a sinistra.** Nella rev C fra la faccia di J7 e la parete restavano 2,7 mm, e sei
+  fili con il puntalino (colletto di 5-6 mm) non riuscivano a piegare verso il foro. Ora sono 14 mm
+  (`play_left = 14`).
+- **Coperchio 5 mm più alto.** Un connettore Dupont infilato su J10 arriva a circa 16,5 mm sopra la
+  scheda; con i distanziali da 15 mm il coperchio non chiudeva. Ora i distanziali alti sono da
+  **20 mm** e restano 3,5 mm per la piega del cavetto.
+- **Colonna destra dei morsetti girata.** J6, J8 e J9 hanno ora l'ingresso dei fili verso la parete
+  destra, dove c'è la feritoia sopra le prese USB; la feritoia copre y 6,5..48 della scheda.
+
+Il montaggio:
+
+```
+4 viti M2,5 x 10 dal fondo -> Pi -> 4 distanziali F-F da 11 mm -> scheda
+-> 4 distanziali M-F da 20 mm -> coperchio -> 4 viti M2,5 x 6
+```
+
+```powershell
+& 'C:\Program Files\OpenSCAD\openscad.exe' -o tray.stl -D 'part="tray"' case.scad
+& 'C:\Program Files\OpenSCAD\openscad.exe' -o lid.stl  -D 'part="lid"'  case.scad
+& 'C:\Program Files\OpenSCAD\openscad.exe' -o assembly.png --viewall --autocenter -D 'part="assembly"' case.scad
+```
+
+Gli STL in questa cartella sono quelli esportati da qui (OpenSCAD: `Simple: yes`, solidi chiusi);
+`poderebot-io.step` è il modello 3D della scheda (`scripts/build.ps1 -Step`).
+
+## Misure del case
+
+| Voce | Valore |
+|---|---|
+| Ingombro esterno | 121,0 × 70,2 × 40,0 mm (con le alette di fissaggio 144,4 × 70,2), misurato sull'STL |
+| Vano interno | 117,0 × 66,2 mm, parete 2 mm, fondo 3 mm; coperchio 121,0 × 70,2 × 4,39 (piastra 2,4 + labbro) |
+| Piano della scheda | z 18,6 mm dal fondo (3 di fondo + 3 di pilastrini + 1,6 di Pi + 11 di distanziali) |
+| Coperchio | appoggia sui distanziali da 20 mm: z 40,2; il bordo del corpo resta 0,2 mm sotto |
+| Componente più alto | J10 con il Dupont, circa 16,5 mm sopra la scheda (z 36,7); C1 12 mm, relè 10,7 |
+| Fori M2,5 | passo 58 × 49, a 3,5 mm dai bordi del Pi, come le revisioni precedenti |
+
+## Aperture
+
+| Parete | Apertura | Dove |
+|---|---|---|
+| Fronte (y = 0) | micro-USB larga 12, HDMI larga 22, audio Ø 9 | a livello del Pi |
+| Fronte | finestra dei morsetti J2-J5, 52 × 11,6 mm | da z 19,6 a 31,2: ci passano i corpi alti 10 mm e i fili |
+| Destro (x = 121) | USB 2×2 (32 × 17), Ethernet (16 × 15) | a livello del Pi |
+| Destro | feritoia 41,5 × 6,5 mm da z 24,7 | da lì escono i cavi di J6, J8 e J9, che passano sopra le prese USB (alte 16 mm) |
+| Sinistro (x = 0) | sportello micro-SD 15 × 4,1 mm | a livello del Pi, ma ora 29 mm dal bordo del Pi (17,5 nella rev C): non ci si arriva più, la micro-SD si cambia aprendo il coperchio e sfilando la scheda |
+| Sinistro | due fori Ø 8 con passacavo | cavo di J7 (y 43,1) e cavetto Dupont di J10 (y 18,6) |
+| Dietro (y = 70,2) | 8 feritoie 3 × 8 mm | fra Pi e scheda, sopra il processore |
+| Coperchio | 7 feritoie 2,4 × 41,8 mm | sopra i sei relè |
+
+## Cosa cambia rispetto al case della revisione C
+
+| Zona | Revisione C | Revisione D |
+|---|---|---|
+| Ingombro | 109,5 × 70,2 × 35 mm | 121,0 × 70,2 × 40 mm |
+| Sinistro | 2,5 mm fra scheda e parete | 14 mm: i fili di J7 piegano verso il foro |
+| Distanziali alti | 15 mm | 20 mm, per J10 con il Dupont |
+| Destro | feritoia per cavi che uscivano dal lato dei relè | stessa feritoia (y 6,5..48), ora davanti all'ingresso dei fili di J6, J8 e J9 |
+| Modello di controllo | relè a x 24,5 e 47,6 | colonna destra dei relè a x 46,6, J6/J8/J9 a x 67,6..76,5 |
+
+## Da verificare
+
+Gli STL sono generati e guardati in anteprima con `part="assembly"`, ma non stampati. In particolare
+vanno provati:
+
+- le spine vere di HDMI e micro-USB nelle finestre del fronte (22 × 12 e 12 × 8): il bordo del Pi sta
+  8 mm dentro la parete;
+- il passaggio dei fili dei morsetti J2-J5 attraverso la finestra del fronte;
+- il cavo di J7 e il cavetto di J10 nei due fori da 8 mm del lato sinistro;
+- i cavi di J6, J8 e J9 nella feritoia destra, sopra le prese USB;
+- la tenuta del coperchio con i distanziali da 20 mm.
