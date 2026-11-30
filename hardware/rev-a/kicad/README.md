@@ -11,7 +11,7 @@ un'etichetta locale col nome del net invece di un filo. Così il netlist si legg
 verifica con l'ERC, senza dipendere dal tracciamento dei fili.
 
 ```powershell
-cd hardware/kicad
+cd hardware/rev-a/kicad
 python -m venv .venv
 .venv/Scripts/python.exe -m pip install -r requirements.txt
 .venv/Scripts/python.exe generate.py
@@ -74,5 +74,5 @@ Il profilo completo lo conosce la skill `jlcpcb`, che va consultata quando si pr
 
 ## Export
 
-Non si esporta a mano: `pwsh hardware/scripts/build.ps1 -All` fa ERC, DRC, SVG, Gerber, drill, CPL,
-STEP e BOM. I report finiscono in `hardware/build/`, che è ignorato da git.
+Non si esporta a mano: `pwsh hardware/rev-a/scripts/build.ps1 -All` fa ERC, DRC, SVG, Gerber, drill, CPL,
+STEP e BOM. I report finiscono in `hardware/rev-a/build/`, che è ignorato da git.

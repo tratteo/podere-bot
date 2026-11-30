@@ -1,89 +1,85 @@
 # Hardware PodereBot
 
-Scheda di interfaccia per il Raspberry Pi 3 B+ che sostituisce i quattro moduli relè da banco e i
-jumper volanti, più la scatola a muro per le luci del giardino.
+L'elettronica del bot: una scheda HAT per il Raspberry Pi 3 B+ con sei relè, bus 1-Wire e uscite
+verso la scatola a muro, il suo case stampato, e il nodo sonda ESP32 che manda una temperatura via
+Wi-Fi. Tutto quello che serve per ordinare, montare e modificare l'hardware sta qui.
 
-Questa cartella è la fonte di verità dell'hardware: schema, layout, BOM, Gerber e case stanno qui, e
-la mappa dei pin è allineata a `appsettings.json` del bot.
+## Da dove partire
 
-## Stato
+**La revisione attuale è la D: `rev-d/`.** È quella da ordinare: il file per JLCPCB è
+`rev-d/fab/poderebot-io-revD.zip`, la lista dei pezzi `rev-d/fab/ordine-tme.csv` (o
+`ordine-digikey.csv`), il case `rev-d/case/tray.stl` e `lid.stl`. Si legge per primo
+`rev-d/README.md`, poi `rev-d/pinout.md` per i collegamenti.
 
-| Fase | Cosa | Stato |
-|------|------|-------|
-| F0 | Tool e struttura | fatto |
-| F1 | Formalizzazione (documenti) | fatto, da rivedere |
-| F2 | Schema elettrico KiCad | fatto, ERC pulito |
-| F3 | BOM e acquisti | da fare |
-| F4 | Layout, DRC, Gerber | fatto: piste tracciate, DRC pulito, Gerber in `fab/gerber/` |
-| F5 | Case parametrico | da fare |
-| F6 | Montaggio e collaudo | da fare |
+## Revisioni della scheda
 
-## Decisioni bloccate
+Ogni revisione sta in una cartella sua, autonoma: progetto KiCad, script, file di fabbricazione,
+case e documenti. Una revisione superata non si modifica più: le correzioni vanno in una revisione
+nuova.
 
-1. Il 230 V non entra nel case del Pi: i due circuiti del giardino stanno in una scatola a muro
-   separata, comandata da un cavo di segnale a bassa tensione.
-2. Relè elettromeccanici saldati sulla scheda, pilotati da un TBD62083APG (pin-compatibile ULN2803A).
-3. Scheda in formato HAT impilata sul Pi con un connettore 2×20 femmina, nessun jumper.
-4. Case stampato in PETG per Pi e scheda, scatola commerciale da guida DIN per il 230 V.
-5. JLCPCB per la revisione 1.
-6. Quattro relè sempre montati. La caldaia usa K4 sul suo ingresso OpenTherm a bassa tensione
-   (X1M 3-4, variante A) oppure, se non lo accetta, un relè nella scatola a muro comandato da K4,
-   perché l'ingresso termostato X2M 5-6 è a 260 V in continua (variante B, ADR-006).
-7. Sonda DS18B20 alimentata a 3,3 V con pull-up a 3,3 V, cavo 60 cm.
+| Cartella | Stato | Cosa la distingue |
+|---|---|---|
+| `rev-a/` | superata | 4 relè Finder 32.21, 65 × 56 mm, 2 strati |
+| `rev-b/` | superata | 6 relè Finder 34.51 (8,7 € l'uno), 65 × 56 mm, 4 strati |
+| `rev-c/` | superata | 6 relè Finder 32.21, 80 × 60 mm, 2 strati; la revisione indipendente ha trovato morsetti di destra girati verso i relè, un piedino sopra l'header PoE del Pi e R13 saltata nella BOM |
+| `rev-d/` | **attuale, da ordinare** | la rev C corretta, serigrafia generica, case più largo e più alto |
 
-Il dettaglio e il perché di ognuna stanno in `docs/decisions.md`.
+I README delle revisioni B e C citano la rev A con i vecchi percorsi (`hardware/kicad`,
+`hardware/fab`, `hardware/case`): oggi sono `rev-a/kicad`, `rev-a/fab`, `rev-a/case`.
 
-## Struttura
+## Cartelle
 
 ```
 hardware/
-  docs/                 documentazione di progetto
-  docs/diagrams/        diagrammi a blocchi (sorgente .dot e .svg generato)
-  kicad/                progetto KiCad 10 (schema, layout, librerie, datasheet)
-  fab/                  BOM, Gerber, drill, CPL, note di fabbricazione
-  case/                 case.scad e i suoi export
-  scripts/              generazione diagrammi e export KiCad
+  README.md        questo indice
+  docs/            documenti comuni a tutte le revisioni
+  scripts/         strumenti comuni: diagramma a blocchi, controllo degli STL
+  rev-a/ … rev-d/  una cartella per revisione della scheda
+  sensore-esp32/   case del nodo sonda ESP32 (in lavorazione)
+  datasheets/      datasheet e manuali (non in git)
 ```
 
-## Documenti
+## Documenti comuni
 
 | File | Contenuto |
 |------|-----------|
-| `docs/as-built.md` | com'è adesso l'impianto, misure e punti dolenti |
+| `docs/as-built.md` | com'è l'impianto oggi, misure e punti dolenti |
 | `docs/architecture.md` | architettura di destinazione, domini di tensione, flusso dei segnali |
-| `docs/pinout.md` | Raspberry, scheda, morsetti, colori dei fili |
-| `docs/netlist.md` | net per net, i piedini collegati: verifica del progetto senza leggere lo schema |
-| `docs/power-budget.md` | correnti, dissipazioni, sezioni delle piste |
 | `docs/safety.md` | 230 V, separazione, norme, cosa fa chi |
-| `docs/decisions.md` | decisioni di progetto con motivazione |
-| `docs/assembly-and-test.md` | ordine di saldatura e collaudo canale per canale |
-| `docs/enclosure.md` | vincoli e misure per il case |
+| `docs/decisions.md` | decisioni di progetto con motivazione (ADR) |
+| `docs/enclosure.md` | contenitori: case del Pi, nodo sonda, scatola a muro |
+| `docs/diagrams/system.svg` | diagramma a blocchi del sistema |
 
-## Come si usa
+Mappa dei pin, netlist, bilancio di potenza e collaudo dipendono dalla revisione e stanno nella sua
+cartella.
 
-Aprire il progetto con KiCad 10 (`hardware/kicad/`), che è l'unico modo per modificare schema e
-layout. Layout e piste però sono generati da due script deterministici, con la Python che KiCad
-porta con sé: `kicad/layout.py` posiziona i componenti e stende il piano di massa, `kicad/route.py`
-cancella le piste esistenti e le ritraccia tutte. Se serve spostare qualcosa, si cambia `layout.py`
-e si rilancia la catena, non si edita il PCB a mano.
+## Decisioni ferme
+
+1. Il 230 V non entra nel case del Pi: i circuiti del giardino stanno in una scatola a muro
+   separata, comandata da un cavo a bassa tensione. La scheda è solo SELV.
+2. Relè elettromeccanici saldati sulla scheda, pilotati da un TBD62083APG (pin-compatibile ULN2803A).
+3. Scheda in formato HAT impilata sul Pi con un connettore 2×20 femmina, nessun jumper.
+4. Case stampato per Pi e scheda; scatola commerciale da guida DIN per il 230 V.
+5. JLCPCB per il PCB, JLC3DP per i case.
+6. La caldaia usa K4 sul suo ingresso OpenTherm a bassa tensione (X1M 3-4, modalità A), oppure un relè
+   nella scatola a muro comandato da K4 (modalità B), oppure un modulo esterno su J10 (modalità C):
+   l'ingresso termostato X2M 5-6 è a 260 V in continua e non arriva mai alla scheda (ADR-006).
+7. Sonda DS18B20 alimentata a 3,3 V con pull-up a 3,3 V.
+
+Il dettaglio e il perché di ognuna stanno in `docs/decisions.md`.
+
+## Come si lavora su una revisione
+
+Schema e PCB si generano con script deterministici, con la Python che KiCad porta con sé: il PCB è il
+risultato, non la fonte. Se serve spostare qualcosa si cambia `layout.py` e si rilancia la catena,
+non si edita il PCB a mano. I comandi esatti sono nel README di ogni revisione; per la D:
 
 ```powershell
 $py = 'C:\Users\matteo\AppData\Local\Programs\KiCad\10.0\bin\python.exe'
-& $py hardware\kicad\layout.py
-& $py hardware\kicad\route.py
+pwsh hardware/rev-d/scripts/build.ps1 -Erc -Netlist
+& $py hardware/rev-d/kicad/layout.py
+& $py hardware/rev-d/kicad/route.py
+pwsh hardware/rev-d/scripts/build.ps1 -Drc -Gerbers -Svg -Step -Bom
 ```
 
-Gli export si rigenerano da riga di comando:
-
-```powershell
-pwsh hardware/scripts/build.ps1 -All
-```
-
-Il diagramma a blocchi si rigenera dal sorgente Graphviz:
-
-```powershell
-pwsh hardware/scripts/diagrams.ps1
-```
-
-Gli artefatti generati (SVG dello schema, Gerber, render) sono in `docs/diagrams/` e `fab/` e si
-possono committare: sono piccoli e servono a chi non ha KiCad installato.
+Il diagramma a blocchi si rigenera dal sorgente Graphviz con `pwsh hardware/scripts/diagrams.ps1`.

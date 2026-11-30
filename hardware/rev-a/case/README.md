@@ -13,11 +13,11 @@ $o = "C:\Program Files\OpenSCAD\openscad.exe"
 & $o -o lid.stl  -D 'part="lid"'  case.scad
 ```
 
-Lo STEP della scheda si rigenera con `pwsh hardware/scripts/build.ps1 -Step`.
+Lo STEP della scheda si rigenera con `pwsh hardware/rev-a/scripts/build.ps1 -Step`.
 
 ## Montaggio
 
-Dal basso verso l'alto, la minuteria è in `fab/bom.md`:
+Dal basso verso l'alto, la minuteria è in `hardware/rev-a/fab/bom.md`:
 
 1. Quattro viti M2,5 × 10 dal fondo del corpo, attraverso i fori del Pi.
 2. Sopra il Pi, quattro distanziali femmina-femmina da 11 mm avvitati sulle viti.

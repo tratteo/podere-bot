@@ -131,7 +131,7 @@ Conseguenza: se un domani serve un contatto normalmente chiuso, si cambia relè 
 
 ## ADR-011: la revisione A dello schema è generata, non disegnata a mano
 
-`hardware/kicad/generate.py` scrive `poderebot-io.kicad_sch` con una libreria Python: i componenti
+`hardware/rev-a/kicad/generate.py` scrive `poderebot-io.kicad_sch` con una libreria Python: i componenti
 sono in una tabella e la connettività è un dizionario piedino-net, quindi si verifica leggendo il
 codice e l'ERC invece di guardare i fili.
 

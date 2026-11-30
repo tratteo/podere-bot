@@ -4,14 +4,14 @@
 
 .DESCRIPTION
     Wrapper attorno a kicad-cli. Senza parametri non fa niente: dire cosa serve.
-    I report finiscono in hardware/build, gli artefatti da guardare in hardware/docs/diagrams,
-    i file per la fabbrica in hardware/fab e il modello 3D in hardware/case.
+    I report finiscono in hardware/rev-a/build, gli artefatti da guardare in hardware/rev-a/diagrams,
+    i file per la fabbrica in hardware/rev-a/fab e il modello 3D in hardware/rev-a/case.
 
 .EXAMPLE
-    pwsh hardware/scripts/build.ps1 -All
+    pwsh hardware/rev-a/scripts/build.ps1 -All
 
 .EXAMPLE
-    pwsh hardware/scripts/build.ps1 -Gerbers -Bom
+    pwsh hardware/rev-a/scripts/build.ps1 -Gerbers -Bom
 #>
 [CmdletBinding()]
 param(
@@ -30,7 +30,7 @@ $hardware = Split-Path $PSScriptRoot -Parent
 $kicadDir = Join-Path $hardware 'kicad'
 $schematic = Join-Path $kicadDir 'poderebot-io.kicad_sch'
 $board = Join-Path $kicadDir 'poderebot-io.kicad_pcb'
-$diagrams = Join-Path $hardware 'docs\diagrams'
+$diagrams = Join-Path $hardware 'diagrams'
 $buildDir = Join-Path $hardware 'build'
 $fabDir = Join-Path $hardware 'fab'
 $caseDir = Join-Path $hardware 'case'

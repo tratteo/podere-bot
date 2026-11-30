@@ -9,7 +9,7 @@ Si esegue con la Python che KiCad porta con se', perche' serve il modulo pcbnew:
 
     "C:\\Users\\matteo\\AppData\\Local\\Programs\\KiCad\\10.0\\bin\\python.exe" layout.py
 
-Richiede hardware/build/netlist.net aggiornato (lo esporta build.ps1).
+Richiede hardware/rev-a/build/netlist.net aggiornato (lo esporta build.ps1).
 """
 
 from __future__ import annotations

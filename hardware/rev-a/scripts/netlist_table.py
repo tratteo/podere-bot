@@ -5,7 +5,7 @@ net, quali piedini sono collegati fra loro ed e' il modo piu' veloce per control
 progetto elettrico sia quello che si voleva.
 
 Uso:
-    python hardware/scripts/netlist_table.py <netlist.net> <output.md>
+    python hardware/rev-a/scripts/netlist_table.py <netlist.net> <output.md>
 """
 from __future__ import annotations
 
@@ -84,7 +84,7 @@ def main() -> None:
     lines = [
         "# Netlist",
         "",
-        "Generato da `hardware/scripts/netlist_table.py`. Ogni riga elenca i piedini che stanno",
+        "Generato da `hardware/rev-a/scripts/netlist_table.py`. Ogni riga elenca i piedini che stanno",
         "sullo stesso net: e' la verifica del progetto elettrico, indipendente da come e' disegnato",
         "lo schema.",
         "",

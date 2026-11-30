@@ -4,7 +4,7 @@
 - `gerber/` con i file di rame, serigrafia, maschera, contorno e fori.
 - `cpl.csv` con le posizioni, serve solo se un giorno si fa assemblare la scheda.
 
-Si rigenerano con `pwsh hardware/scripts/build.ps1 -Gerbers -Bom`.
+Si rigenerano con `pwsh hardware/rev-a/scripts/build.ps1 -Gerbers -Bom`.
 
 ## Ordine su JLCPCB, revisione 1
 
@@ -28,7 +28,7 @@ quantità tengono conto di qualche pezzo di scorta per i componenti da due cente
 
 ## Cosa verificare prima di pagare
 
-- Nessun errore nel DRC (`hardware/build/drc.rpt`).
+- Nessun errore nel DRC (`hardware/rev-a/build/drc.rpt`).
 - Ogni riga della BOM ha un MPN, nessuna riga con `MPN` vuoto.
 - Il connettore 2×20 ha il foro di riferimento al pin 1 in serigrafia.
 - I morsetti sono nella posizione che il case si aspetta.

@@ -65,7 +65,7 @@ P_ssr      = V_drop × I = 1,5 V × 4,35 A = 6,5 W per canale a pieno carico
 Due SSR a pieno carico sono 13 W dentro la scatola. Con un dissipatore da 2 °C/W la giunzione sale
 di ~13 °C sopra la piastra, ma i 13 W scaldano anche l'aria interna: serve un contenitore con piastra
 metallica o una membrana di ventilazione, altrimenti dentro sali di 15-25 °C sopra l'ambiente. Il
-dimensionamento della scatola è in `enclosure.md`.
+dimensionamento della scatola è in `hardware/docs/enclosure.md`.
 
 Se il carico è alogeno, lo spunto a freddo è circa 10 volte la corrente nominale per pochi
 millisecondi: lo zero-cross dell'SSR aiuta, e il fusibile ritardato non salta. Se è LED, lo spunto

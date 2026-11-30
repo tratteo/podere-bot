@@ -1,6 +1,6 @@
 # Netlist
 
-Generato da `hardware/scripts/netlist_table.py`. Ogni riga elenca i piedini che stanno
+Generato da `hardware/rev-a/scripts/netlist_table.py`. Ogni riga elenca i piedini che stanno
 sullo stesso net: e' la verifica del progetto elettrico, indipendente da come e' disegnato
 lo schema.
 

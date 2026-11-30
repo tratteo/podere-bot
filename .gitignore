@@ -38,7 +38,7 @@ hardware/**/fp-info-cache
 hardware/**/*-bak
 hardware/**/*.lck
 hardware/**/_autosave-*
-hardware/build/
+hardware/rev-a/build/
 
 # User-specific files
 *.suo
