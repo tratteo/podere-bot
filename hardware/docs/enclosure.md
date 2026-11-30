@@ -16,7 +16,7 @@ Due contenitori separati, per la ragione in `decisions.md` ADR-001 e ADR-004.
 | Pi → HAT | distanziali da 11 mm: 2,5 mm di base dei pin del Pi + 8,5 mm di connettore femmina |
 | HAT → coperchio | distanziali da 15 mm |
 | Componente più alto sulla HAT | elettrolitico C1, 11-12 mm; relè Finder ~10,7 mm; morsetti ~10 mm |
-| Morsetti J2-J4 (J5 non montato) | lato lungo dei connettori del Pi, sopra micro-USB, HDMI e audio |
+| Morsetti J2-J5 | lato lungo dei connettori del Pi, sopra micro-USB, HDMI e audio |
 | J6 sonda / J7 comando | bordo destro della HAT (sopra il Pi) / bordo sinistro |
 
 Le quote delle porte vengono dalla scheda prodotto del Raspberry Pi 3 B+ (micro-USB 10,6, HDMI 32,
@@ -54,7 +54,7 @@ contenitore industriale.
 - Due SSR da 15 A con dissipatore montato sulla guida.
 - Due portafusibili con fusibile ritardato da 6,3 A, uno per uscita.
 - Un MOV da 275 V.
-- Un relè d'interfaccia DIN con bobina 5 V DC per la caldaia (ADR-006).
+- Solo in variante B: un relè d'interfaccia DIN con bobina 5 V DC per la caldaia (ADR-006).
 - Morsetti da 2,5 mm² per fase, neutro, terra e uscite.
 - Quattro passacavi: alimentazione, uscite verso il giardino, fili della caldaia, cavo di comando a
   5 V.

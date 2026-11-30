@@ -16,10 +16,10 @@ si lascia leggere da script, quindi qui non ci sono prezzi.
 | Rif. | Qtà | Componente | MPN | Verifica |
 |------|----:|------------|-----|----------|
 | U1 | 1 | Driver 8 canali DMOS, DIP-18, pin-compatibile ULN2803A | Toshiba `TBD62083APG` | datasheet: R_on max 3,25 Ω, ingresso acceso a 2,5 V max, diodi di ricircolo verso COMMON |
-| K1-K3 | 3 | Relè 1 NO 6 A, bobina 5 V sensibile | Finder `32.21.7.005.4300` | datasheet (XII-2025): 125 Ω, 40 mA, aggancio 3,9 V, max 7,5 V, carico minimo 10 V / 5 mA. **K4 non si monta** (ADR-006) |
+| K1-K4 | 4 | Relè 1 NO 6 A, bobina 5 V sensibile | Finder `32.21.7.005.4300` | datasheet (XII-2025): 125 Ω, 40 mA, aggancio 3,9 V, max 7,5 V, carico minimo 10 V / 5 mA |
 | F1 | 1 | Polifusibile radiale 1,1 A | Bourns `MF-R110` | 30 V, 1,1 A hold, 2,2 A trip, 0,10-0,18 Ω, passo 5,1 mm |
 | D6 | 1 | Diodo ESD bidirezionale 3,3 V, SOD-323 | Nexperia `PESD3V3L1BA,115` | V_RWM 3,3 V, 101 pF tipici, 30 kV IEC 61000-4-2 |
-| J2-J4 | 3 | Morsetto a vite 2 vie, passo **5,0 mm** | DEGSON `DG301-5.0-02P-12-00A(H)` | 17,5 A, 250 V, 1,5 mm², passo 5,0. **J5 non si monta** (ADR-006) |
+| J2-J5 | 4 | Morsetto a vite 2 vie, passo **5,0 mm** | DEGSON `DG301-5.0-02P-12-00A(H)` | 17,5 A, 250 V, 1,5 mm², passo 5,0 |
 | J6 | 1 | Morsetto a vite 3 vie, passo 5,0 mm | DEGSON `DG301-5.0-03P-12-00A(H)` | come sopra; TME lo tiene anche in variante `-00Z(H)`, stessa meccanica |
 | J7 | 1 | Morsetto a vite 6 vie, passo 5,0 mm | DEGSON `DG301-5.0-06P-12-00A(H)` | come sopra, codice da confermare su TME |
 | J1 | 1 | Connettore femmina 2×20, passo 2,54, THT dritto, **corpo alto 8,5 mm**, contatti dorati per pin quadri da 0,64 mm | Sullins `PPPC202LFBN-RC` o equivalente | altezza 8,5 mm da confermare sulla pagina; niente "round machined", "stacking", "extra tall", "11 mm" |
@@ -55,13 +55,14 @@ valore, package e tensione va bene.
 | 4 | Vite M2,5 × 6, qualsiasi testa | dal coperchio nei distanziali da 15 |
 | 2 | Passacavo in gomma per foro da 8 mm | cavo della sonda (lato frontale) e cavo di comando J7 (lato sinistro) |
 | 2 | Tasselli e viti da 4 mm | alette di fissaggio a muro |
-| 10 cm | Filo isolato 0,25-0,5 mm² | dal foro A2 di K4 a J7.5 (comando caldaia) |
-| 1 | Puntalino doppio per 2 × 0,5 mm² | J7.5: filo da K4 più conduttore bianco del cavo |
+| 1 conf. | Puntalini isolati per 0,25-0,5 mm² e qualche puntalino doppio | estremità dei fili nei morsetti J2-J7 |
+| 20 cm | Filo isolato 0,5 mm² | solo variante B: ponticelli J7.1 → J5.2 e J5.1 → J7.5 |
 
-## Scatola a muro, parte caldaia
+## Scatola a muro, parte caldaia (solo variante B)
 
-La caldaia ha 260 V in continua sul termostato (ADR-006): il suo relè sta nella scatola a muro, che
-la collega e certifica l'elettricista. Va installata prima o insieme alla scheda.
+Serve solo se la caldaia non accetta il comando sui morsetti OpenTherm X1M 3-4 e resta su X2M 5-6 a
+260 V in continua (ADR-006). In quel caso il relè sta nella scatola a muro, che la collega e
+certifica l'elettricista, e va installata prima o insieme alla scheda.
 
 | Qtà | Pezzo | Criterio |
 |----:|-------|----------|
@@ -76,4 +77,5 @@ termostato: la misura l'elettricista.
 | Circuito | Misura | Conseguenza |
 |----------|--------|-------------|
 | Ingressi dei cancelli | 14 V in alternata | dentro la bassa tensione, sopra i 10 V minimi del relè; corrente ancora da misurare (ADR-016) |
-| Termostato caldaia | 260 V in continua, 0 V in alternata | fuori dalla scheda, relè nella scatola a muro (ADR-006) |
+| Termostato caldaia, X2M 5-6 | 260 V in continua, 0 V in alternata | non va sulla scheda: prova su X1M 3-4 (variante A) o relè nella scatola a muro (variante B), ADR-006 |
+| Cavo caldaia | doppino, circa 30 m | dentro i 50 m ammessi da OpenTherm |

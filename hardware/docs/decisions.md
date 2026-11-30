@@ -55,46 +55,49 @@ CPL nel formato che accetta. La prima scheda serve per sbagliare.
 Conseguenza: dogana e attesa di un paio di settimane. Se in futuro serve fattura UE, PCB4EU o
 PCB Cart sono le alternative da valutare, non un cambio da fare adesso.
 
-## ADR-006: il relè della caldaia va nella scatola a muro
+## ADR-006: quattro relè sempre montati, la caldaia in due varianti
 
-La prima stesura teneva il relè della caldaia sulla scheda, assumendo un contatto pulito a bassa
-tensione. La misura sui fili del termostato (caldaia a condensazione Daikin) ha dato **260 V in
-continua** e 0 V in alternata: invertendo i puntali cambia il segno, quindi è una tensione continua
-ricavata dalla rete. Non è bassissima tensione, qualunque corrente porti.
+La misura sui fili del termostato ambiente (caldaia a condensazione Daikin D2CND028A1AB, morsetti
+X2M 5-6) ha dato **260 V in continua** e 0 V in alternata. Il manuale Daikin lo conferma: X2M è la
+morsettiera a 230 V e il termostato On-Off "must have volt-free dry contact (230 V AC)". La scheda
+legge il contatto con la rete raddrizzata attraverso resistenze di alto valore: quei fili non sono
+bassissima tensione e non vanno sulla scheda.
 
-Decisione: il circuito della caldaia esce dal dominio SELV e finisce nella scatola a muro delle luci
-del giardino, su un relè d'interfaccia da guida DIN con bobina a 5 V. La scheda lo comanda come gli
-SSR: il polo `+` della bobina prende il `+5V` del cavo (J7.1), il polo `-` va al canale 4 del driver,
-che lo chiude a massa.
+La stessa caldaia ha però un ingresso **OpenTherm a bassa tensione su X1M 3-4** (manuale d'uso
+3P469438-5R: "Daikin Opentherm room thermostat", errore U4-65), e la specifica OpenTherm v2.2 §3.5
+obbliga la caldaia ad accendersi quando quei due fili vengono chiusi fra loro.
 
-Realizzazione senza cambiare il PCB:
+Decisione: la scheda monta **sempre quattro relè** (K1-K4 e J5). Il quarto canale serve la caldaia
+in una delle due varianti, scelte con una prova sul posto:
 
-- K4 e J5 **non si montano** (DNP nello schema): senza morsetto nessuno può collegare i fili della
-  caldaia alla scheda.
-- Un filo saldato nel foro `A2` di K4 (net `K4`, cioè l'uscita U1.15 del driver) va al morsetto J7.5, che sul
-  PCB non è collegato e fa solo da punto di serraggio; da lì il quinto conduttore del cavo porta il
-  comando alla scatola.
-- Il diodo di ricircolo del driver protegge anche la bobina remota, come per gli SSR.
-- `Pins:Heating` (GPIO18) e il codice non cambiano.
+- **Variante A, OpenTherm (preferita).** I due fili che oggi arrivano a X2M 5-6 si spostano su X1M
+  3-4. Sul cavo restano circa 18 V; i fili vanno direttamente su J5 e K4 li chiude come un
+  termostato. Se in futuro si aggiunge un OpenTherm Gateway, si mette fra il cavo e J5 senza
+  cambiare la scheda.
+- **Variante B, relè nella scatola a muro.** Se la caldaia non accetta il contatto su X1M 3-4 (non
+  parte o mostra U4-65), i fili restano su X2M 5-6 e finiscono su un relè d'interfaccia DIN con
+  bobina a 5 V nella scatola a muro. K4 comanda quella bobina: un ponticello porta il `+5V` da J7.1 a
+  J5.2 (COM), un secondo ponticello porta J5.1 (NO) a J7.5, che sul PCB non è collegato e fa solo da
+  punto di serraggio, e da lì il quinto conduttore del cavo va al `+` della bobina; il `-` va al
+  `GND` del cavo.
 
-Motivo della scatola delle luci invece di un contenitore dedicato: un solo quadro con tutta la rete,
-collegato e certificato una volta dall'elettricista, e il cavo a 6 vie già previsto ha i conduttori di
-riserva.
+`Pins:Heating` (GPIO18) e il codice non cambiano in nessuna delle due.
 
 Conseguenze:
 
 - La scheda **non** è adatta alla rete su nessun canale: piste dei contatti da 0,25 mm a 0,3 mm dalle
-  altre. Il relè sulla scheda è isolato fra bobina e contatti, il PCB no.
-- La caldaia dipende dalla scatola a muro, e la scheda occupa il pin 12 del Pi che oggi comanda il
-  modulo relè: quindi la scatola, almeno con il relè della caldaia, si installa **prima o insieme**
-  alla scheda. Gli SSR delle luci possono arrivare dopo (F6). Il modulo attuale porta 260 V in una
-  scatola di derivazione accanto al Pi ed è fuori specifica (i moduli relè hobby sono garantiti a
-  30 V in continua sul contatto): fino alla sostituzione resta chiuso e non si tocca sotto tensione.
-- Un cavo di comando in corto verso massa sul quinto conduttore accende la caldaia, come per le luci;
-  `HeatingMonitorDaemon` segnala una caldaia accesa troppo a lungo.
-- Il contatto del relè DIN interrompe una continua a 260 V: il suo potere di interruzione in continua a
-  quella tensione va confrontato con la corrente del termostato, che misura l'elettricista (non con un
-  tester da hobby).
+  altre. Su J5 vanno solo i fili OpenTherm o i 5 V verso la scatola, mai i fili di X2M.
+- Un quarto relè libero c'è solo in variante A, perché in variante B K4 comanda la bobina remota. Un
+  relè davvero libero anche in variante B chiede una revisione B del PCB: i canali 7 e 8 del driver
+  sono già nel componente ma non arrivano a nessun morsetto.
+- In variante B K4 commuta 5 V e circa 40 mA, sotto il carico minimo dichiarato da Finder (10 V,
+  5 mA): funziona, ma su anni il contatto può diventare meno affidabile (ADR-016).
+- In variante B la caldaia dipende dalla scatola a muro e la scheda occupa il pin 12 del Pi che oggi
+  comanda il modulo relè: la scatola, almeno con il relè della caldaia, si installa prima o insieme
+  alla scheda. Il contatto del relè DIN apre una continua a 260 V: il potere di interruzione in
+  continua va confrontato con la corrente del termostato, che misura l'elettricista.
+- Il modulo relè di oggi porta 260 V in una scatola di derivazione accanto al Pi ed è fuori
+  specifica: fino alla prova o alla sostituzione resta chiuso e non si tocca sotto tensione.
 
 ## ADR-007: sonda alimentata a 3,3 V
 

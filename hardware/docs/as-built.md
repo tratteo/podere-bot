@@ -46,7 +46,8 @@ L'assorbimento non è mai stato misurato.
 | Dato | Perché serve | Come si misura |
 |------|--------------|----------------|
 | Modello e corrente dell'alimentatore del Pi | 4 bobine aggiungono ~300 mA | etichetta dell'alimentatore |
-| Tensione del contatto caldaia | **misurata: 260 V in continua, 0 V in alternata** (caldaia a condensazione Daikin). Il relè va nella scatola a muro, ADR-006 | fatto |
+| Tensione del contatto caldaia | **misurata: 260 V in continua, 0 V in alternata** (caldaia a condensazione Daikin, ingresso X2M 5-6). Da provare l'ingresso OpenTherm X1M 3-4, ADR-006 | fatto |
+| Cavo verso la caldaia | doppino, circa 30 m | fatto |
 | Tensione degli ingressi dei cancelli | **misurata: 14 V in alternata** | fatto |
 | Corrente nei contatti dei cancelli | carico minimo dei relè, ADR-016 | tester in mA fra i due fili, il cancello parte |
 | Distanza scheda - scatola a muro | lunghezza del cavo di comando | metro |

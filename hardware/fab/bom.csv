@@ -9,11 +9,10 @@ J1,1,2x20,PinSocket_2x20_P2.54mm_Vertical,,,,,,,"Femmina 2x20 passo 2,54, THT dr
 J2,1,LUCI CANCELLO,TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm,DG301-5.0-02P-12-00A(H),DEGSON,,,,,"Passo 5,0 mm come il footprint MX126. Non usare i Phoenix MKDS ...-5,08."
 J3,1,CANCELLO AUTO,TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm,DG301-5.0-02P-12-00A(H),DEGSON,,,,,
 J4,1,CANCELLO PED,TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm,DG301-5.0-02P-12-00A(H),DEGSON,,,,,
-J5,1,CALDAIA,TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm,DG301-5.0-02P-12-00A(H),DEGSON,,,,yes,NON MONTARE: senza morsetto nessuno puo' collegarci i fili a 260 V della caldaia (ADR-006).
+J5,1,CALDAIA,TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm,DG301-5.0-02P-12-00A(H),DEGSON,,,,,Solo bassa tensione: fili OpenTherm della caldaia o ponticelli verso J7. Mai i fili X2M 5-6 a 260 V (ADR-006).
 J6,1,SONDA 1WIRE,TerminalBlock_MaiXu_MX126-5.0-03P_1x03_P5.00mm,DG301-5.0-03P-12-00A(H),DEGSON,,,,,
 J7,1,COMANDO LUCI,TerminalBlock_MaiXu_MX126-5.0-06P_1x06_P5.00mm,DG301-5.0-06P-12-00A(H),DEGSON,,,,,
-"K1,K2,K3",3,32.21.7.005.4300,Relay_SPST_Finder_32.21-x300,32.21.7.005.4300,Finder,,https://cdn.findernet.com/app/uploads/S32EN.pdf,,,"Bobina 5 V sensibile, 125 ohm, 40 mA, aggancio 3,9 V. 1 NO, AgSnO2, carico minimo 10 V / 5 mA."
-K4,1,32.21.7.005.4300,Relay_SPST_Finder_32.21-x300,32.21.7.005.4300,Finder,,https://cdn.findernet.com/app/uploads/S32EN.pdf,,yes,NON MONTARE: la caldaia ha 260 V DC sul termostato. Dal foro A2 parte un filo verso J7.5; il rele' vero sta nella scatola a muro (ADR-006).
+"K1,K2,K3,K4",4,32.21.7.005.4300,Relay_SPST_Finder_32.21-x300,32.21.7.005.4300,Finder,,https://cdn.findernet.com/app/uploads/S32EN.pdf,,,"Bobina 5 V sensibile, 125 ohm, 40 mA, aggancio 3,9 V. 1 NO, AgSnO2, carico minimo 10 V / 5 mA.; Contatto SELV per la caldaia: su J5 vanno i fili OpenTherm X1M 3-4 oppure, se la caldaia resta su X2M 5-6 a 260 V, i 5 V verso la bobina del rele' nella scatola a muro. Mai i fili a 260 V (ADR-006)."
 "PWR1,PWR4,PWR2,PWR3",4,PWR_FLAG,,,,,,,,
 "R1,R4,R6,R5,R3,R2",6,10k,0805,RC0805FR-0710KL,Yageo,,,,,
 R11,1,1k,0805,RC0805FR-071KL,Yageo,,,,,

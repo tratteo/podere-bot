@@ -30,7 +30,7 @@
     "MPN": "32.21.7.005.4300",
     "Manufacturer": "Finder",
     "Datasheet": "https://cdn.findernet.com/app/uploads/S32EN.pdf",
-    "BOM Comments": "NON MONTARE: la caldaia ha 260 V DC sul termostato. Dal foro A2 parte un filo verso J7.5; il rele' vero sta nella scatola a muro (ADR-006)."
+    "BOM Comments": "Contatto SELV per la caldaia: su J5 vanno i fili OpenTherm X1M 3-4 oppure, se la caldaia resta su X2M 5-6 a 260 V, i 5 V verso la bobina del rele' nella scatola a muro. Mai i fili a 260 V (ADR-006)."
   },
   "F1": {
     "Value": "MF-R110",
@@ -57,7 +57,7 @@
   "J5": {
     "MPN": "DG301-5.0-02P-12-00A(H)",
     "Manufacturer": "DEGSON",
-    "BOM Comments": "NON MONTARE: senza morsetto nessuno puo' collegarci i fili a 260 V della caldaia (ADR-006)."
+    "BOM Comments": "Solo bassa tensione: fili OpenTherm della caldaia o ponticelli verso J7. Mai i fili X2M 5-6 a 260 V (ADR-006)."
   },
   "J6": { "MPN": "DG301-5.0-03P-12-00A(H)", "Manufacturer": "DEGSON" },
   "J7": { "MPN": "DG301-5.0-06P-12-00A(H)", "Manufacturer": "DEGSON" },
