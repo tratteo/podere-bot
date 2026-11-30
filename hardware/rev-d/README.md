@@ -198,11 +198,11 @@ net e cartiglio rinominati sul file, così UUID e campi d'acquisto restano quell
 ## Ordine dei componenti
 
 `fab/ordine.md` è il piano d'ordine: pezzi, prezzi, giacenze e link, letti sui cataloghi il 30
-novembre 2026. Servono **tre siti**: LCSC copre 13 voci su 15, i relè Finder li ha solo Cariati e
-il connettore femmina 2x20 da 8,5 mm solo DigiKey. Il conto dei componenti disponibili subito è
-**35,18 €**. `fab/ordine.xlsx` è lo stesso elenco con le colonne
+novembre 2026. Servono **tre siti**: LCSC copre 13 voci su 15, i relè Finder li ha Cariati, il
+connettore femmina 2x20 c'è su Amazon. Il conto dei componenti disponibili subito è **48,20 €**
+(comprende 5 connettori 2x20 al prezzo di uno). `fab/ordine.xlsx` è lo stesso elenco con le colonne
 dello stato (`da ordinare`, `ordinato`, `ricevuto`): la fonte è `fab/ordine.json`, e
-`python hardware/rev-d/fab/ordine.py` rigenera markdown e foglio insieme.
+`python hardware/rev-d/fab/ordine.py` rigenera markdown e foglio insieme. Per il montaggio da JLCPCB ci sono `fab/jlcpcb/bom-*.csv` e `fab/jlcpcb/cpl-*.csv`, con i codici LCSC già scritti.
 
 ## Collaudo sul prototipo
 

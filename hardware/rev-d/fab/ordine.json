@@ -173,16 +173,16 @@
       "note": "LCSC C20617915, 0,0337 USD. Bidirezionale, standoff 3,3 V, 100 pF (l'originale 101 pF), stesso SOD-323"
     },
     {
-      "gruppo": "DigiKey",
+      "gruppo": "Amazon",
       "rif": "J1",
       "nome": "Connettore femmina 2x20, passo 2,54, corpo 8,5 mm, contatti dorati",
       "qta": 1,
       "mpn": "PPPC202LFBN-RC",
-      "prezzo": 1.97,
-      "disponibilita": 1256,
-      "url": "https://www.digikey.it/it/products/detail/sullins-connector-solutions/PPPC202LFBN-RC/810259",
+      "prezzo": 14.99,
+      "disponibilita": 20,
+      "url": "https://www.amazon.it/dp/B0G1RWFBCJ",
       "stato": "da ordinare",
-      "note": "Su LCSC non c'è un 2x20 femmina con corpo 8,5 mm verificabile: quelli trovati sono pin header maschi. Su TME assente, su Farnell assente"
+      "note": "Confezione da 5 pezzi, se ne usa 1; consegna gratuita venerdì 4 dicembre. In alternativa il Sullins singolo su DigiKey costa 1,97 EUR più spedizione"
     }
   ],
   "esclusi": [

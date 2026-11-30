@@ -1,6 +1,6 @@
 # Piano d'ordine, Rev D (2026-11-30)
 
-Pezzi, prezzi, giacenze e link letti direttamente sui cataloghi il 30 novembre 2026. Totale dei componenti disponibili subito: **35,18 EUR**. Prezzi letti il 30 novembre 2026. DigiKey e TME in euro IVA esclusa, Cariati al pubblico IVA inclusa, LCSC in dollari convertiti a 0,92 EUR per USD (cambio indicativo; il prezzo in dollari è nella nota).
+Pezzi, prezzi, giacenze e link letti direttamente sui cataloghi il 30 novembre 2026. Totale dei componenti disponibili subito: **48,20 EUR**. Prezzi letti il 30 novembre 2026. DigiKey e TME in euro IVA esclusa, Cariati al pubblico IVA inclusa, LCSC in dollari convertiti a 0,92 EUR per USD (cambio indicativo; il prezzo in dollari è nella nota).
 
 ## Perché tre siti
 
@@ -61,15 +61,15 @@ LCSC copre tredici voci su quindici. Restano fuori solo i relè, che ha solo Car
 
 - **K1-K6**: Cariati: unica fonte con pezzi subito. TME 0 pezzi e 11 settimane, DigiKey non lo tratta, RS 22 pezzi dal 4/12, LCSC non lo ha
 
-## DigiKey
+## Amazon
 
 | Rif. | Componente | MPN | Qta | Prezzo | Totale | Pezzi disponibili | Stato | Link |
 |---|---|---|---:|---:|---:|---:|---|---|
-| J1 | Connettore femmina 2x20, passo 2,54, corpo 8,5 mm, contatti dorati | `PPPC202LFBN-RC` | 1 | 1,9700 | 1,97 | 1256 | da ordinare | [catalogo](https://www.digikey.it/it/products/detail/sullins-connector-solutions/PPPC202LFBN-RC/810259) |
+| J1 | Connettore femmina 2x20, passo 2,54, corpo 8,5 mm, contatti dorati | `PPPC202LFBN-RC` | 1 | 14,9900 | 14,99 | 20 | da ordinare | [catalogo](https://www.amazon.it/dp/B0G1RWFBCJ) |
 
-**Totale DigiKey: 1,97 EUR**
+**Totale Amazon: 14,99 EUR**
 
-- **J1**: Su LCSC non c'è un 2x20 femmina con corpo 8,5 mm verificabile: quelli trovati sono pin header maschi. Su TME assente, su Farnell assente
+- **J1**: Confezione da 5 pezzi, se ne usa 1; consegna gratuita venerdì 4 dicembre. In alternativa il Sullins singolo su DigiKey costa 1,97 EUR più spedizione
 
 ## Totale
 
@@ -77,8 +77,8 @@ LCSC copre tredici voci su quindici. Restano fuori solo i relè, che ha solo Car
 |---|---:|---:|
 | LCSC | 13 | 3,27 EUR |
 | Cariati | 1 | 29,94 EUR |
-| DigiKey | 1 | 1,97 EUR |
-| **Componenti** | **15** | **35,18 EUR** |
+| Amazon | 1 | 14,99 EUR |
+| **Componenti** | **15** | **48,20 EUR** |
 
 Spedizione: DigiKey è gratuita sopra i 75 EUR (visualizzato sul sito), RS sopra i 60 EUR (non usato in questo piano). TME e Cariati: costo da leggere al checkout, sopra i 30-40 EUR di solito resta sotto i 10 EUR.
 
