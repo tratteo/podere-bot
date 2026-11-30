@@ -5,7 +5,7 @@ net, quali piedini sono collegati fra loro ed e' il modo piu' veloce per control
 progetto elettrico sia quello che si voleva.
 
 Uso:
-    python hardware/scripts/netlist_table.py <netlist.net> <output.md>
+    python hardware/rev-d/scripts/netlist_table.py <netlist.net> <output.md>
 """
 from __future__ import annotations
 
@@ -38,8 +38,9 @@ ORDER = [
     "K4",
     "K5",
     "K6",
-    "CTL1",
-    "CTL2",
+    "OC1",
+    "OC2",
+    "SIG",
     "OW_DATA",
     "OW_PROT",
 ]

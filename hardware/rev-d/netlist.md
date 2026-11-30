@@ -24,6 +24,9 @@ lo schema.
 | `K4` | K4.A2, U1.15 |
 | `K5` | K5.A2, U1.12 |
 | `K6` | K6.A2, U1.11 |
+| `OC1` | J7.3, U1.14 |
+| `OC2` | J7.4, U1.13 |
+| `SIG` | J10.2, R9.2 |
 | `OW_DATA` | D6.1, J1.7, R12.2, R13.2 |
 | `OW_PROT` | J6.3, R13.1 |
 | `K1_COM` | J2.2, K1.11 |
@@ -39,9 +42,6 @@ lo schema.
 | `K6_COM` | J9.2, K6.11 |
 | `K6_NO` | J9.1, K6.14 |
 | `Net-(D5-A)` | D5.2, R11.2 |
-| `OC1` | J7.3, U1.14 |
-| `OC2` | J7.4, U1.13 |
-| `SIG` | J10.2, R9.2 |
 
 ## Piedini non collegati
 

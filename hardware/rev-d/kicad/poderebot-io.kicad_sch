@@ -5870,7 +5870,7 @@
 				(hide yes)
 			)
 		)
-		(property "BOM Comments" "Puntalini 1x3 passo 2,54, THT dritto, per cavetti Dupont. +5V, SIG, GND: alimenta e comanda un modulo rele' esterno (modalita' C della caldaia). HEATING segue GPIO18 tramite R9, non il contatto di K4." (at 0 0 0)
+		(property "BOM Comments" "Puntalini 1x3 passo 2,54, THT dritto, per cavetti Dupont. +5V, SIG, GND: alimenta e comanda un modulo rele' esterno (modalita' C della caldaia). SIG segue GPIO18 tramite R9, non il contatto di K4." (at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)

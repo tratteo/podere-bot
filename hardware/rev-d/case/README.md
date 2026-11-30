@@ -35,7 +35,7 @@ Gli STL in questa cartella sono quelli esportati da qui (OpenSCAD: `Simple: yes`
 | Vano interno | 117,0 × 66,2 mm, parete 2 mm, fondo 3 mm; coperchio 121,0 × 70,2 × 4,39 (piastra 2,4 + labbro) |
 | Piano della scheda | z 18,6 mm dal fondo (3 di fondo + 3 di pilastrini + 1,6 di Pi + 11 di distanziali) |
 | Coperchio | appoggia sui distanziali da 20 mm: z 40,2; il bordo del corpo resta 0,2 mm sotto |
-| Componente più alto | J10 con il Dupont, circa 16,5 mm sopra la scheda (z 36,7); C1 12 mm, relè 10,7 |
+| Componente più alto | J10 con il Dupont, circa 16,5 mm sopra la scheda (z 36,7); poi F1 14 mm (datasheet Bourns, altezza massima), C1 12 mm, relè 10,7 |
 | Fori M2,5 | passo 58 × 49, a 3,5 mm dai bordi del Pi, come le revisioni precedenti |
 
 ## Aperture
@@ -45,7 +45,7 @@ Gli STL in questa cartella sono quelli esportati da qui (OpenSCAD: `Simple: yes`
 | Fronte (y = 0) | micro-USB larga 12, HDMI larga 22, audio Ø 9 | a livello del Pi |
 | Fronte | finestra dei morsetti J2-J5, 52 × 11,6 mm | da z 19,6 a 31,2: ci passano i corpi alti 10 mm e i fili |
 | Destro (x = 121) | USB 2×2 (32 × 17), Ethernet (16 × 15) | a livello del Pi |
-| Destro | feritoia 41,5 × 6,5 mm da z 24,7 | da lì escono i cavi di J6, J8 e J9, che passano sopra le prese USB (alte 16 mm) |
+| Destro | feritoia 41,5 × 6,5 mm da z 26,1 a 32,6 | da lì escono i cavi di J6, J8 e J9, che passano sopra le prese USB (alte 16 mm); fra il taglio delle USB (fino a z 24,1) e la feritoia resta una costola di 2 mm |
 | Sinistro (x = 0) | sportello micro-SD 15 × 4,1 mm | a livello del Pi, ma ora 29 mm dal bordo del Pi (17,5 nella rev C): non ci si arriva più, la micro-SD si cambia aprendo il coperchio e sfilando la scheda |
 | Sinistro | due fori Ø 8 con passacavo | cavo di J7 (y 43,1) e cavetto Dupont di J10 (y 18,6) |
 | Dietro (y = 70,2) | 8 feritoie 3 × 8 mm | fra Pi e scheda, sopra il processore |
@@ -58,8 +58,8 @@ Gli STL in questa cartella sono quelli esportati da qui (OpenSCAD: `Simple: yes`
 | Ingombro | 109,5 × 70,2 × 35 mm | 121,0 × 70,2 × 40 mm |
 | Sinistro | 2,5 mm fra scheda e parete | 14 mm: i fili di J7 piegano verso il foro |
 | Distanziali alti | 15 mm | 20 mm, per J10 con il Dupont |
-| Destro | feritoia per cavi che uscivano dal lato dei relè | stessa feritoia (y 6,5..48), ora davanti all'ingresso dei fili di J6, J8 e J9 |
-| Modello di controllo | relè a x 24,5 e 47,6 | colonna destra dei relè a x 46,6, J6/J8/J9 a x 67,6..76,5 |
+| Destro | feritoia da z 24,7, con 0,6 mm di plastica sopra il taglio delle USB | feritoia da z 26,1 (costola di 2 mm), davanti all'ingresso dei fili di J6, J8 e J9 |
+| Modello di controllo | relè a x 24,5 e 47,6, F1 alto 4 mm e fuori posto | colonna destra dei relè a x 46,6, J6/J8/J9 a x 67,6..76,5, F1 sui suoi piedini e alto 14 mm |
 
 ## Da verificare
 

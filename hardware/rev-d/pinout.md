@@ -10,8 +10,8 @@ colonna "Nel podere" delle tabelle qui sotto.
 
 ## Raspberry Pi 3 B+, connettore 40 pin
 
-La scheda è un HAT completo (2×20), ma i pin usati sono sedici. Con l'eccezione del 22 e del 32, tutto
-sta nelle prime venti posizioni.
+La scheda è un HAT completo (2×20), ma i pin usati sono diciassette. Con l'eccezione del 22 e del 32,
+tutto sta nelle prime venti posizioni.
 
 | Pin fisico | BCM | Funzione sulla scheda | Nel podere | Chiave `appsettings.json` | Net scheda | Morsetto |
 |-----------:|----:|----------|------------|---------------------------|------------|----------|
@@ -55,7 +55,7 @@ scheda). L'ingresso dei fili di ogni morsetto guarda il bordo su cui sta.
 | Connettore | Bordo | Posizione (ingombro) | Ingresso dei fili |
 |---|---|---|---|
 | J1, 2×20 | sotto la scheda | pad 1 a (23,37 ; 4,77), fila lungo x 23,37..71,63 | - |
-| J2-J5, morsetti 2 vie | basso | x 21,93..33,51 / 33,93..45,51 / 45,93..57,51 / 57,93..69,51, y 47,72..56,62 | verso il basso |
+| J2-J5, morsetti 2 vie | basso | x 21,86..33,45 / 34,05..45,64 / 45,99..57,58 / 57,93..69,51, y 47,72..56,62 | verso il basso |
 | J6, 3 vie | destro | x 67,59..76,49, y 6,71..23,30; pad a x 72,14 | verso destra |
 | J8, 2 vie | destro | x 67,59..76,49, y 23,90..35,49 | verso destra |
 | J9, 2 vie | destro | x 67,59..76,49, y 35,84..47,43 | verso destra |

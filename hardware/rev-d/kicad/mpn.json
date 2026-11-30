@@ -101,7 +101,7 @@
     "MPN": "61300311121",
     "Manufacturer": "Wurth Elektronik",
     "Datasheet": "https://www.we-online.com/components/products/datasheet/61300311121.pdf",
-    "BOM Comments": "Puntalini 1x3 passo 2,54, THT dritto, per cavetti Dupont. +5V, SIG, GND: alimenta e comanda un modulo rele' esterno (modalita' C della caldaia). HEATING segue GPIO18 tramite R9, non il contatto di K4."
+    "BOM Comments": "Puntalini 1x3 passo 2,54, THT dritto, per cavetti Dupont. +5V, SIG, GND: alimenta e comanda un modulo rele' esterno (modalita' C della caldaia). SIG segue GPIO18 tramite R9, non il contatto di K4."
   },
   "R1": {
     "MPN": "RC0805FR-0710KL",

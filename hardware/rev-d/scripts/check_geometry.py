@@ -10,6 +10,7 @@ Controlla, con i numeri e non a occhio:
   presa Ethernet (65,6 mm; le USB cominciano a 70); il bordo inferiore cade 4 mm oltre il lato
   del Pi con micro-USB e HDMI;
 - nessun pad passante sopra l'header PoE del Pi, le cui code toccherebbero i suoi piedini;
+- nessuna pista o via entro 3 mm dal centro dei fori di fissaggio, dove poggiano i distanziali;
 - l'aria fra due corpi di relè, in orizzontale e in verticale;
 - gli ingombri (courtyard) stanno dentro il contorno.
 
@@ -35,6 +36,15 @@ PI_DEPTH = 56.0
 ETH_START = 65.6    # la presa Ethernet del Pi comincia 65,6 mm dal suo bordo sinistro (85 - 21,5 + 2,1)
 # header PoE del Pi (template HAT di KiCad): x 59..64, y 7,14..12,14 nel riferimento del Pi
 POE = (59.0, 7.14, 64.0, 12.14)
+# distanziale esagonale da 5 mm: 2,89 mm dal centro allo spigolo (vedi STANDOFF_KEEPOUT in route.py)
+STANDOFF_KEEPOUT = 3.0
+
+
+def point_segment(px: float, py: float, ax: float, ay: float, bx: float, by: float) -> float:
+    dx, dy = bx - ax, by - ay
+    length2 = dx * dx + dy * dy
+    t = 0.0 if length2 == 0.0 else max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / length2))
+    return ((px - ax - t * dx) ** 2 + (py - ay - t * dy) ** 2) ** 0.5
 
 # revisione B: pad 1 di J1 in (8,37; 4,77), fori sul passo 58 x 49
 REV_B_PAD1 = (8.37, 4.77)
@@ -100,6 +110,26 @@ def main() -> None:
             if x + r > px0 and x - r < px1 and y + r > py0 and y - r < py1:
                 over.append(f"{fp.GetReference()}.{pad.GetNumber()} ({x:.2f};{y:.2f})")
     print(f"pad passanti sopra l'header PoE (x {px0:.1f}..{px1:.1f}, y {py0:.2f}..{py1:.2f}): " + ("nessuno" if not over else ", ".join(over)))
+
+    # rame tracciato sotto i distanziali: bordo di piste e vie ad almeno STANDOFF_KEEPOUT dal centro
+    # dei fori. Sulle vie GetWidth() vuole lo strato, senza apre un dialogo modale.
+    near = []
+    for track in board.GetTracks():
+        if track.Type() == pcbnew.PCB_VIA_T:
+            pos = track.GetPosition()
+            pts = [(pos.x / NM - x0, pos.y / NM - y0)] * 2
+            half = track.GetWidth(pcbnew.F_Cu) / NM / 2.0
+        else:
+            s, e = track.GetStart(), track.GetEnd()
+            pts = [(s.x / NM - x0, s.y / NM - y0), (e.x / NM - x0, e.y / NM - y0)]
+            half = track.GetWidth() / NM / 2.0
+        for hx, hy in holes:
+            d = point_segment(hx, hy, *pts[0], *pts[1]) - half
+            near.append((d, track.GetNetname(), hx, hy))
+    worst = min(near)
+    verdict = "ok" if worst[0] >= STANDOFF_KEEPOUT - 0.01 else "TROPPO VICINO"
+    print(f"rame tracciato piu' vicino a un foro di fissaggio: {worst[0]:.2f} mm ({worst[1]}, foro ({worst[2]:.1f};{worst[3]:.1f})), "
+          f"minimo {STANDOFF_KEEPOUT:.1f} -> {verdict}")
 
     # aria fra i rele'
     relays = {}

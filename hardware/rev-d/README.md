@@ -29,6 +29,8 @@ scrivono solo in `hardware/rev-d`.
 | case: 2,7 mm fra J7 e la parete, i fili con puntalino non piegavano | 11,5 mm in più a sinistra: 14 mm fra la faccia di J7 e la parete |
 | case: con un Dupont su J10 (circa 16,5 mm) il coperchio a 15 mm non chiudeva | distanziali alti da 20 mm invece di 15: il coperchio sale di 5 mm |
 | README: 5 mm di margine dalle prese del Pi, i 4 mm in più "dalla parte opposta a micro-USB/HDMI", GPIO12 = `PCM_CLK` | 0,6 mm dalla presa Ethernet; i 4 mm in più sono dal lato di micro-USB e HDMI; `PCM_CLK` è GPIO18 (vedi D7) |
+| una pista (GPIO18 nella rev C) passava a 1,82 mm dal centro del foro in alto a sinistra, sotto il distanziale metallico: la separava solo la vernice | `route.py` non posa piste né vie entro 3 mm dal centro dei quattro fori, su tutti e due gli strati (D11); `check_geometry.py` lo controlla |
+| case: 0,6 mm di plastica fra il taglio delle USB e la feritoia dei cavi | costola di 2 mm |
 
 Anche i net dello schema hanno nomi generici: `K1_NO`/`K1_COM` … `K6_NO`/`K6_COM` al posto di
 `GATE_LIGHT_*`, `AUTO_GATE_*`, `PED_GATE_*`, `BOILER_*`, `AUX1_*`, `AUX2_*`; `OC1`/`OC2` al posto di
@@ -163,6 +165,7 @@ net e cartiglio rinominati sul file, così UUID e campi d'acquisto restano quell
 | Angoli delle piste | `scripts/check_board.py` | solo 0, 45, 90, 135 gradi, 0 fuori regola |
 | Uscite dai pad | `check_board.py` | 129 uscite, tutte perpendicolari, tratto diritto minimo oltre il pad 0,600 mm |
 | Header PoE | `scripts/check_geometry.py` | nessun pad passante sopra l'area PoE (sulla rev C trova J6.1) |
+| Distanziali | `check_geometry.py` | rame tracciato più vicino a un foro di fissaggio: 3,10 mm dal centro (minimo 3,0; sulla rev C 1,82) |
 | Ingombri | `check_geometry.py` | 80,00 × 60,00 mm, fori 58 × 49, 1,23 mm d'aria minima fra i relè, nessun ingombro fuori contorno |
 | BOM | `build.ps1 -Bom` | R9 su una riga sua con `DNP`, R13 fra i pezzi da montare |
 | Gerber e drill | `build.ps1 -Gerbers`, `scripts/check_gerber.py` | contorno 80 × 60, 4 fori NPTH da 2,7; zip `fab/poderebot-io-revD.zip` |
@@ -179,16 +182,17 @@ net e cartiglio rinominati sul file, così UUID e campi d'acquisto restano quell
 | Scheda oltre il Pi | 15 mm a sinistra, 4 mm davanti (lato micro-USB/HDMI) |
 | Colonna destra dei morsetti | pad a x 72,14; J6 y 6,71..23,30, J8 23,90..35,49, J9 35,84..47,43 (ingombri) |
 | Aria fra i corpi dei relè | **2,11 mm** in verticale, **1,23 mm** fra le due colonne; il corpo è 20,87 × 10,59 |
-| Piste | 323 segmenti: 0 gradi ×98, 45 ×66, 90 ×80, 135 ×79. Angoli fuori da 0/45/90/135: **0** |
+| Piste | 319 segmenti: 0 gradi ×92, 45 ×60, 90 ×90, 135 ×77. Angoli fuori da 0/45/90/135: **0** |
 | Angolo minimo fra due tratti che si toccano | 90,0 gradi (nessuno sotto i 90) |
 | Uscite dai pad | 129, tutte perpendicolari, tratto diritto minimo oltre il pad **0,600 mm** |
-| Distanza minima pista-piazzola | **0,333 mm** (`/GPIO22` verso U1.16) |
-| Distanza minima pista-piazzola verso il 2×20 | **0,283 mm** (`/+3V3` verso J1.20), sotto i 0,3 solo qui come in rev B e C |
-| Distanza minima pista-pista | **0,344 mm** (`/+5V_PI` e `/+3V3`) |
-| Distanza minima via-rame | **0,334 mm** (via `/GPIO18` e pista `/+5V`) |
-| Larghezze | 0,25 mm ×265, 0,5 mm ×58 |
-| Vie | 0,6 mm di diametro, 0,3 mm di foro, ×65 |
-| Piste su B.Cu | 91 tratti, 229,4 mm |
+| Distanza minima pista-piazzola | **0,333 mm** (`/GPIO18` verso U1.3) |
+| Distanza minima pista-piazzola verso il 2×20 | **0,283 mm** (`/+3V3` verso J1.11), sotto i 0,3 solo qui come in rev B e C |
+| Distanza minima pista-pista | **0,344 mm** (`/+3V3` e `/+5V_PI`) |
+| Distanza minima via-rame | **0,334 mm** (via `/GPIO17` e pista `/+5V`) |
+| Rame tracciato e fori di fissaggio | **3,10 mm** dal centro del foro (`/GPIO18`, foro in alto a sinistra) |
+| Larghezze | 0,25 mm ×260, 0,5 mm ×59 |
+| Vie | 0,6 mm di diametro, 0,3 mm di foro, ×68 |
+| Piste su B.Cu | 83 tratti, 231,7 mm |
 | Net aperti dopo il routing | 0 |
 
 ## Collaudo sul prototipo
@@ -244,7 +248,7 @@ micro-SD, perché la scheda non deve sporgere sopra prese alte 16 e 13,5 mm ment
 più stanno oltre il lato del Pi con micro-USB e HDMI e servono alla fila dei morsetti J2-J5 e alla loro
 serigrafia. Fori e connettore 2×20 restano sulle stesse quote relative della rev B.
 
-**D3, due colonne da tre.** Passo verticale 12,8 mm (2,11 mm d'aria), colonne a 22,10 mm (1,23 mm
+**D3, due colonne da tre.** Passo verticale 12,70 e 12,96 mm (2,11 e 2,37 mm d'aria: `layout.py` chiede 12,8 e porta ogni relè sulla griglia da 0,254), colonne a 22,10 mm (1,23 mm
 d'aria). La colonna destra si è spostata di 1,0 mm rispetto alla rev C per fare posto alla colonna dei
 morsetti girati: 1,23 mm bastano per la pista del +5V che scende fra le colonne: fra i pad dei due relè affacciati
 restano 2,3 mm di vetronite.
@@ -274,3 +278,9 @@ i fili verso i relè.
 sinistra la colonna toccherebbe i relè. In verticale la colonna sta fra il foro in alto a destra
 (ingombro fino a y 6,5) e J5 (da y 47,72): J6, J8 e J9 occupano 6,71..47,43 con 0,35-0,60 mm fra
 un morsetto e l'altro.
+
+**D11, niente rame tracciato sotto i distanziali.** I distanziali M2,5 sono esagoni metallici da 5 mm,
+2,89 mm dal centro allo spigolo, sopra e sotto la scheda. `route.py` tiene il bordo di ogni pista e
+di ogni via ad almeno 3,0 mm dal centro dei quattro fori, su F.Cu e su B.Cu. Il piano di massa può
+arrivare più vicino: i fori di fissaggio del Pi hanno l'anello collegato a massa (a memoria, da
+guardare sul Pi), quindi un contatto fra piano e distanziale non fa danni.

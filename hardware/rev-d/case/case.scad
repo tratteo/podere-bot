@@ -41,7 +41,7 @@ board_t = 1.6;
 // --- distanziali e viti
 standoff_low = 11;    // F-F fra Pi e scheda: 2,5 mm di base dei pin + 8,5 mm di connettore femmina
 standoff_high = 20;   // M-F fra scheda e coperchio: J10 con il Dupont infilato arriva a circa 16,5 mm,
-                      // C1 a 12, i rele' a 10,7; restano 3,5 mm per la piega del cavetto
+                      // F1 a 14, C1 a 12, i rele' a 10,7; restano 3,5 mm per la piega del cavetto
 screw_clear = 2.8;    // passaggio M2,5
 lid_hole = 3.0;       // foro vite nel coperchio: 3,0 invece di 2,8, cosi' la mesh resta chiusa
 head_d = 5.5;         // sede della testa delle viti dal fondo
@@ -124,11 +124,13 @@ module front_cuts() {
 // lato x = 100 del Pi: 2 x 2 USB (y 2,5..15,5 e 20,5..33,5) ed Ethernet (y 37,75..53,75).
 // Sopra le prese, a livello scheda, escono i cavi di J6 (1-Wire), J8 (K5) e J9 (K6), che dalla
 // revisione D hanno l'ingresso dei fili rivolto proprio verso questa parete:
-// le prese arrivano a z_pi_top + 16, quindi la feritoia parte da z_hat_top + 4,5.
+// il taglio delle USB arriva a z_pi_top + 16,5: la feritoia parte 2 mm piu' su, cosi' fra le due
+// aperture resta una costola di 2 mm (nella rev C erano 0,6 mm, troppo fragili da stampare).
 module right_cuts() {
     translate([ext_x - wall - 1, by(33.5) - 0.5, z_pi_top - 0.5]) cube([wall + 2, by(2.5) - by(33.5) + 1, 17]);
     translate([ext_x - wall - 1, by(53.75), z_pi_top - 0.5]) cube([wall + 2, by(37.75) - by(53.75), 15]);
-    translate([ext_x - wall - 1, by(48), z_hat_top + 4.5]) cube([wall + 2, by(6.5) - by(48), 6.5]);
+    usb_top = z_pi_top - 0.5 + 17;
+    translate([ext_x - wall - 1, by(48), usb_top + 2]) cube([wall + 2, by(6.5) - by(48), 6.5]);
 }
 
 // lato x = 0 della scheda: la micro-SD del Pi (sotto la sporgenza della scheda), il cavo di
@@ -210,7 +212,7 @@ module assembly() {
     color("orange", 0.8) {
         for (col = [0, 1])
             for (row = [0, 1, 2])
-                hat_box(24.47 + col * 22.10, 45.34 + col * 22.10, 10.15 + row * 12.7, 20.74 + row * 12.7,
+                hat_box(24.47 + col * 22.10, 45.34 + col * 22.10, [10.15, 22.85, 35.81][row], [20.74, 33.44, 46.40][row],
                         z_hat_top, z_hat_top + 10.7);
     }
     color("royalblue", 0.8) {
@@ -226,7 +228,7 @@ module assembly() {
     color("black") {
         hat_box(13.7, 23.51, 10.44, 33.87, z_hat_top, z_hat_top + 4.5);                    // U1
         translate([bx(9.6), by(54.5), z_hat_top]) cylinder(d = 6.3, h = 12);               // C1
-        hat_box(22.86, 32.35, 6.63, 10.23, z_hat_top, z_hat_top + 4);                      // F1
+        hat_box(26.55, 35.45, 6.83, 9.83, z_hat_top, z_hat_top + 14);                      // F1, il pezzo piu' alto senza J10
     }
 }
 

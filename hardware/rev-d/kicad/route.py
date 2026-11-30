@@ -26,7 +26,8 @@ cucitura dei pad SMD); i segnali stanno su F.Cu, B.Cu serve solo agli incroci e 
 perche' ogni pista taglia il piano di massa; +5V e +5V_PI si tracciano, perche' su due strati non
 c'e' un piano libero da dedicargli (240 mA, 0,5 mm bastano); piste 0,25 mm (0,5 mm per +5V e
 +5V_PI); vie 0,6/0,3 mm; spaziatura 0,3 mm, che scende a 0,2 mm solo verso i pad del 2x20 (nei
-canali da 0,84 mm fra i pad 0,3 non entra con una pista da 0,25); 0,5 mm dal bordo scheda.
+canali da 0,84 mm fra i pad 0,3 non entra con una pista da 0,25); 0,5 mm dal bordo scheda; nessuna
+pista e nessuna via entro 3 mm dal centro dei fori di fissaggio, dove poggiano i distanziali.
 
 Si esegue con la Python che KiCad porta con se', perche' serve il modulo pcbnew:
 
@@ -75,6 +76,10 @@ EDGE_CLEAR = 0.5
 VIA_DIAM = 0.6
 VIA_DRILL = 0.3
 STUB = 0.5  # tratto diritto minimo oltre il bordo del pad
+# Attorno ai fori di fissaggio poggiano i distanziali metallici, sopra (M-F) e sotto (F-F) la scheda:
+# esagono da 5 mm, cioe' 2,89 mm dal centro allo spigolo. Nessuna pista e nessuna via entro 3,0 mm dal
+# centro del foro, su nessuno dei due strati: altrimenti fra pista e distanziale resta solo la vernice.
+STANDOFF_KEEPOUT = 3.0
 EPS = 0.03  # margine contro la discretizzazione della griglia
 TOL = 1e-6
 MAX_GAP = 1.0  # oltre questa distanza un nodo e' libero per qualsiasi pista
@@ -976,6 +981,15 @@ def main() -> None:
     for pad in pads:
         # verso i pad del 2x20 basta 0,2 mm: il campo li vede piu' piccoli di 0,1
         base.pad(pad, CLEARANCE - HEADER_CLEARANCE if pad.header else 0.0)
+    # zona vietata dei distanziali: il campo misura la distanza dal rame e il router chiede almeno
+    # CLEARANCE, quindi un cerchio di raggio STANDOFF_KEEPOUT - CLEARANCE tiene il bordo di ogni pista
+    # e di ogni via a STANDOFF_KEEPOUT dal centro
+    for fp in board.GetFootprints():
+        if not fp.GetReference().startswith("MH"):
+            continue
+        pos = fp.GetPosition()
+        for layer in (F, B):
+            base.circle(layer, pcbnew.ToMM(pos.x) - ORIGIN_X, pcbnew.ToMM(pos.y) - ORIGIN_Y, STANDOFF_KEEPOUT - CLEARANCE)
 
     nets: dict[str, list[Pad]] = {}
     for pad in pads:
