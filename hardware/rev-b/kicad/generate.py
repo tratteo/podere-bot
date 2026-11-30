@@ -22,6 +22,7 @@ dopo un rilancio si riapplicano con edit_properties.py della skill bom (vedi rev
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
 
 KICAD_SYMBOLS = Path(r"C:\Users\matteo\AppData\Local\Programs\KiCad\10.0\share\kicad\symbols")
@@ -224,6 +225,17 @@ def main() -> None:
             sch.no_connects.add((round(position.x, 2), round(position.y, 2)))
 
     sch.save(OUT)
+
+    # I PWR_FLAG servono solo all'ERC: fuori dal PCB e dalla BOM, altrimenti il controllo di
+    # parita' del DRC li cerca sulla scheda.
+    text = OUT.read_text(encoding="utf-8")
+    text = re.sub(
+        r'(\(lib_id "power:PWR_FLAG"\)(?:(?!\(lib_id ).)*?)\(in_bom yes\)(\s*)\(on_board yes\)',
+        r"\1(in_bom no)\2(on_board no)",
+        text,
+        flags=re.S,
+    )
+    OUT.write_text(text, encoding="utf-8")
     print(f"scritto {OUT}")
 
 

@@ -46,7 +46,7 @@ HEADER_POS = (8.37, 4.77, -90)
 # Rele' impilati a passo 6,35 mm (25 nodi della griglia di instradamento): 1,35 mm d'aria fra i
 # corpi da 5 mm. Finder monta gli stessi 34.51 a passo 6,2 nelle basi 93.xx affiancate.
 RELAY_A1_X = 28.5
-RELAY_Y0 = 9.1
+RELAY_Y0 = 8.85
 RELAY_PITCH = 6.35
 
 TERMINAL_Y = 51.5  # riga dei morsetti in basso
@@ -70,16 +70,16 @@ PLACEMENT: dict[str, tuple[float, float, float, str, str]] = {
     "J8": (RIGHT_X, 32.54, 90, "1", "F"),
     "J9": (RIGHT_X, 45.14, 90, "1", "F"),
     # alimentazione
-    "F1": (11.6, 8.6, 0, "1", "F"),
+    "F1": (11.6, 8.07, 0, "1", "F"),
     "C1": (3.4, 43.6, 0, "1", "F"),
     "C2": (13.3, 40.6, 0, "1", "F"),
     "C3": (17.4, 40.6, 0, "1", "F"),
     "R11": (13.3, 38.0, 0, "1", "F"),
     "D5": (19.0, 38.0, 0, "2", "F"),
     # 1-Wire: pull-up e protezione vicino al pin 7 del connettore
-    "R12": (10.4, 11.8, 0, "1", "F"),
-    "R13": (14.1, 11.8, 0, "1", "F"),
-    "D6": (17.75, 11.8, 0, "1", "F"),
+    "R12": (12.0, 11.8, 0, "1", "F"),
+    "R13": (15.6, 11.8, 0, "1", "F"),
+    "D6": (19.1, 11.8, 0, "1", "F"),
     "C4": (21.0, 9.9, 90, "1", "F"),
     **{f"K{n}": (RELAY_A1_X, RELAY_Y0 + (n - 1) * RELAY_PITCH, 0, "A1", "F") for n in range(1, 7)},
 }
@@ -96,6 +96,9 @@ COMP = re.compile(r'\(comp\s*\(ref "([^"]+)"\)\s*\(value "[^"]*"\)\s*\(footprint
 # Passo della griglia di instradamento di route.py (10 mil), allineata al pad 1 di J1: ogni
 # footprint viene spostato di meno di 0,13 mm perche' il suo pad di riferimento ci cada sopra.
 ROUTE_GRID_NM = 254_000
+
+# le etichette dello schema sono locali: KiCad prefissa i net con il foglio
+GND = "/GND"
 
 # KiCad 9+ vuole la direzione del ribaltamento, le versioni precedenti un booleano
 FLIP = getattr(pcbnew, "FLIP_DIRECTION_LEFT_RIGHT", True)
@@ -122,7 +125,7 @@ def read_netlist(path: Path):
         if name is None:
             match = NET_NAME.search(line)
             if match:
-                name = match.group(1).lstrip("/")
+                name = match.group(1)
                 nodes.setdefault(name, [])
             continue
         match = REF.search(line)
@@ -133,6 +136,32 @@ def read_netlist(path: Path):
         if match and ref and name:
             nodes[name].append((ref, match.group(1)))
     return nodes, footprints
+
+
+COMP_BLOCK = re.compile(r'\(comp\s*\(ref "([^"]+)"\)\s*\(value "([^"]*)"\)(.*?)\(tstamps "([0-9a-f-]{36})"\)', re.S)
+FIELD = re.compile(r'\(field\s*\(name "([^"]+)"\)\s*"([^"]*)"\)')
+
+
+def read_symbols(path: Path) -> dict[str, tuple[str, str, dict[str, str]]]:
+    """Valore, UUID e campi di ogni simbolo: servono a legare ogni footprint al suo simbolo,
+    cosi' il controllo di parita' fra schema e PCB del DRC ha senso."""
+    text = path.read_text(encoding="utf-8")
+    out = {}
+    for ref, value, body, uuid in COMP_BLOCK.findall(text):
+        fields = {name: val for name, val in FIELD.findall(body) if name != "Footprint"}
+        out[ref] = (value, uuid, fields)
+    return out
+
+
+def link(fp, symbol: tuple[str, str, dict[str, str]]) -> None:
+    value, uuid, fields = symbol
+    fp.SetValue(value)
+    fp.SetPath(pcbnew.KIID_PATH("/" + uuid))
+    for name, val in fields.items():
+        fp.SetField(name, val)
+    for field in fp.GetFields():
+        if field.GetName() not in ("Reference", "Value"):
+            field.SetVisible(False)
 
 
 def load_footprint(lib_id: str):
@@ -198,6 +227,7 @@ def main() -> None:
         raise SystemExit(f"netlist mancante: {NETLIST}")
 
     nodes, footprints = read_netlist(NETLIST)
+    symbols = read_symbols(NETLIST)
     pin_net = {(ref, pin): net for net, pins in nodes.items() for ref, pin in pins}
 
     board = pcbnew.BOARD()
@@ -207,8 +237,7 @@ def main() -> None:
 
     nets: dict[str, pcbnew.NETINFO_ITEM] = {}
     for name in sorted(nodes):
-        if name.startswith("unconnected-"):
-            continue
+        # anche i piedini liberi hanno il loro net "unconnected-...": lo schema li assegna cosi'
         net = pcbnew.NETINFO_ITEM(board, name)
         board.Add(net)
         nets[name] = net
@@ -221,6 +250,7 @@ def main() -> None:
     # 1. J1 dal template HAT, montato sotto: flip prima della rotazione
     header = load_footprint(parts["J1"])
     header.SetReference("J1")
+    link(header, symbols["J1"])
     board.Add(header)
     hx, hy, hrot = HEADER_POS
     header.SetPosition(vec(hx, hy))
@@ -231,6 +261,7 @@ def main() -> None:
     for ref, (x, y, rot, anchor, side) in PLACEMENT.items():
         fp = load_footprint(parts[ref])
         fp.SetReference(ref)
+        link(fp, symbols[ref])
         board.Add(fp)
         place(fp, x, y, rot, anchor, side)
 
@@ -245,7 +276,7 @@ def main() -> None:
         ref = fp.GetReference()
         for pad in fp.Pads():
             net = pin_net.get((ref, pad.GetNumber()))
-            if net and not net.startswith("unconnected-"):
+            if net:
                 pad.SetNet(nets[net])
 
     # 3b. I pad di massa dei footprint fitti (2x20 a passo 2,54, resistenze, DIP) non hanno
@@ -254,7 +285,7 @@ def main() -> None:
     for fp in board.GetFootprints():
         pads = list(fp.Pads())
         for pad in pads:
-            if pad.GetNetname() != "GND" or len(pads) < 2:
+            if pad.GetNetname() != GND or len(pads) < 2:
                 continue
             closest = min(
                 (pad.GetPosition() - other.GetPosition()).SquaredEuclideanNorm()
@@ -268,7 +299,7 @@ def main() -> None:
     silkscreen(board)
 
     # 5. piano di massa sul lato B: collega da solo tutti i piedini GND
-    gnd = nets.get("GND")
+    gnd = nets.get(GND)
     if gnd is not None:
         zone = pcbnew.ZONE(board)
         zone.SetLayer(pcbnew.B_Cu)
@@ -351,15 +382,21 @@ def silkscreen(board) -> None:
             if item.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS) and item.Type() == pcbnew.PCB_SHAPE_T:
                 if item.GetWidth() < pcbnew.FromMM(SILK_MIN_LINE):
                     item.SetWidth(pcbnew.FromMM(SILK_MIN_LINE))
+        # il triangolino del pin 1 dei morsetti sta sul lato dei fili, contro il bordo: lo
+        # sostituiscono le sigle dei piedini
+        if fp.GetReference().startswith("J") and fp.GetReference() != "J1":
+            for item in list(fp.GraphicalItems()):
+                if item.GetLayer() == pcbnew.F_SilkS and item.Type() == pcbnew.PCB_SHAPE_T and item.GetShape() == pcbnew.SHAPE_T_POLY:
+                    fp.Remove(item)
 
     # morsetti in basso: nome sopra, NO/COM sopra ciascun foro
     bottom = {"J2": "J2 LUCI CANC.", "J3": "J3 CANC. AUTO", "J4": "J4 CANC. PED.", "J5": "J5 CALDAIA"}
     for ref, title in bottom.items():
         x1, y1 = pad_xy(board, ref, "1")
         x2, _ = pad_xy(board, ref, "2")
-        text(board, title, (x1 + x2) / 2.0, y1 - 6.05)
-        text(board, "NO", x1, y1 - 4.85)
-        text(board, "COM", x2, y1 - 4.85)
+        text(board, title, (x1 + x2) / 2.0, y1 - 6.2)
+        text(board, "NO", x1, y1 - 4.95)
+        text(board, "COM", x2, y1 - 4.95)
 
     # morsetti a destra: due righe verticali nel canale fra rele' e morsetti
     right = {"J6": ("J6 SONDA", {"1": "3V3", "2": "GND", "3": "DATA"}),
@@ -390,7 +427,7 @@ def silkscreen(board) -> None:
     x, y = pad_xy(board, "U1", "1")
     text(board, "U1", x + 3.81, y + 10.16, angle=90)
     x, y = pad_xy(board, "J1", "1")
-    text(board, "PIN 1", x - 0.77, y + 1.83)
+    text(board, "PIN 1", x - 1.07, y + 1.83)
     x, y = pad_xy(board, "F1", "1")
     text(board, "F1", x + 2.55, y)
     x, y = pad_xy(board, "D5", "2")
@@ -444,6 +481,8 @@ def add_holes(board: pcbnew.BOARD) -> None:
     for index, (hx, hy) in enumerate(HOLES, start=1):
         fp = pcbnew.FootprintLoad(str(FOOTPRINTS / "MountingHole.pretty"), "MountingHole_2.7mm_M2.5")
         fp.SetReference(f"MH{index}")
+        # solo meccanica: non ha un simbolo nello schema
+        fp.SetBoardOnly(True)
         fp.SetPosition(vec(hx, hy))
         board.Add(fp)
 

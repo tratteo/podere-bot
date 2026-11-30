@@ -1,21 +1,29 @@
 <#
 .SYNOPSIS
-    Export del progetto KiCad della scheda PodereBot.
+    Export del progetto KiCad della scheda PodereBot IO, revisione B.
 
 .DESCRIPTION
     Wrapper attorno a kicad-cli. Senza parametri non fa niente: dire cosa serve.
-    I report finiscono in hardware/build, gli artefatti da guardare in hardware/docs/diagrams,
-    i file per la fabbrica in hardware/fab e il modello 3D in hardware/case.
+    Scrive solo dentro hardware/rev-b: i report in rev-b/build (ignorato da git), i disegni in
+    rev-b/diagrams, i file per la fabbrica in rev-b/fab e il modello 3D in rev-b/case.
+    La revisione A (hardware/kicad, hardware/fab, hardware/case) non viene toccata.
+
+    Ordine completo, un passo pesante alla volta:
+      -Erc -Netlist   schema verificato e netlist per layout.py
+      layout.py       posizionamento (Python di KiCad)
+      route.py        piste (Python di KiCad)
+      -Drc -Gerbers -Svg -Step -Bom
 
 .EXAMPLE
-    pwsh hardware/scripts/build.ps1 -All
+    pwsh hardware/rev-b/scripts/build.ps1 -Erc -Netlist
 
 .EXAMPLE
-    pwsh hardware/scripts/build.ps1 -Gerbers -Bom
+    pwsh hardware/rev-b/scripts/build.ps1 -Drc -Gerbers
 #>
 [CmdletBinding()]
 param(
     [switch]$Erc,
+    [switch]$Netlist,
     [switch]$Drc,
     [switch]$Svg,
     [switch]$Gerbers,
@@ -26,14 +34,14 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$hardware = Split-Path $PSScriptRoot -Parent
-$kicadDir = Join-Path $hardware 'kicad'
+$revB = Split-Path $PSScriptRoot -Parent
+$kicadDir = Join-Path $revB 'kicad'
 $schematic = Join-Path $kicadDir 'poderebot-io.kicad_sch'
 $board = Join-Path $kicadDir 'poderebot-io.kicad_pcb'
-$diagrams = Join-Path $hardware 'docs\diagrams'
-$buildDir = Join-Path $hardware 'build'
-$fabDir = Join-Path $hardware 'fab'
-$caseDir = Join-Path $hardware 'case'
+$diagrams = Join-Path $revB 'diagrams'
+$buildDir = Join-Path $revB 'build'
+$fabDir = Join-Path $revB 'fab'
+$caseDir = Join-Path $revB 'case'
 
 function Find-KicadCli {
     $onPath = Get-Command kicad-cli -ErrorAction SilentlyContinue
@@ -81,15 +89,15 @@ function Assert-File {
 }
 
 if ($All) {
-    $Erc = $Drc = $Svg = $Gerbers = $Step = $Bom = $true
+    $Erc = $Netlist = $Drc = $Svg = $Gerbers = $Step = $Bom = $true
 }
 
-if (-not ($Erc -or $Drc -or $Svg -or $Gerbers -or $Step -or $Bom)) {
-    Write-Host 'Nessuna azione richiesta. Usare -All oppure -Erc, -Drc, -Svg, -Gerbers, -Step, -Bom.' -ForegroundColor Yellow
+if (-not ($Erc -or $Netlist -or $Drc -or $Svg -or $Gerbers -or $Step -or $Bom)) {
+    Write-Host 'Nessuna azione richiesta. Usare -All oppure -Erc, -Netlist, -Drc, -Svg, -Gerbers, -Step, -Bom.' -ForegroundColor Yellow
     exit 0
 }
 
-if ($Erc -or $Svg -or $Bom) { Assert-File $schematic }
+if ($Erc -or $Netlist -or $Svg -or $Bom) { Assert-File $schematic }
 if ($Drc -or $Svg -or $Gerbers -or $Step) { Assert-File $board }
 
 if ($Erc) {
@@ -97,31 +105,45 @@ if ($Erc) {
         '--output', (Join-Path $buildDir 'erc.rpt'), $schematic)
 }
 
+if ($Netlist) {
+    Invoke-KicadCli @('sch', 'export', 'netlist', '--output', (Join-Path $buildDir 'netlist.net'), $schematic)
+    & python (Join-Path $PSScriptRoot 'netlist_table.py') (Join-Path $buildDir 'netlist.net') (Join-Path $revB 'netlist.md')
+}
+
 if ($Drc) {
-    Invoke-KicadCli @('pcb', 'drc', '--severity-all', '--schematic-parity', '--exit-code-violations',
+    # solo gli errori fermano lo script; il rapporto completo (con gli avvisi) resta in build/
+    Invoke-KicadCli @('pcb', 'drc', '--severity-all', '--schematic-parity',
         '--output', (Join-Path $buildDir 'drc.rpt'), $board)
+    Invoke-KicadCli @('pcb', 'drc', '--severity-error', '--schematic-parity', '--exit-code-violations',
+        '--output', (Join-Path $buildDir 'drc-errors.rpt'), $board)
 }
 
 if ($Svg) {
     Invoke-KicadCli @('sch', 'export', 'svg', '--output', (Join-Path $diagrams 'schematic'), $schematic)
-    Invoke-KicadCli @('pcb', 'export', 'svg', '--fit-page-to-board', '--black-and-white',
+    Invoke-KicadCli @('pcb', 'export', 'svg', '--mode-single', '--fit-page-to-board', '--black-and-white',
         '--layers', 'F.Cu,F.Silkscreen,Edge.Cuts',
         '--output', (Join-Path $diagrams 'board.svg'), $board)
-    Invoke-KicadCli @('pcb', 'export', 'svg', '--fit-page-to-board', '--black-and-white',
+    Invoke-KicadCli @('pcb', 'export', 'svg', '--mode-single', '--fit-page-to-board', '--black-and-white',
         '--layers', 'B.Cu,B.Silkscreen,Edge.Cuts',
         '--output', (Join-Path $diagrams 'board-bottom.svg'), $board)
 }
 
 if ($Gerbers) {
     $gerberDir = Join-Path $fabDir 'gerber'
+    if (Test-Path $gerberDir) { Remove-Item -Recurse -Force $gerberDir }
     New-Item -ItemType Directory -Force -Path $gerberDir | Out-Null
-    Invoke-KicadCli @('pcb', 'export', 'gerbers',
+    Invoke-KicadCli @('pcb', 'export', 'gerbers', '--subtract-soldermask',
         '--layers', 'F.Cu,B.Cu,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts',
         '--output', $gerberDir, $board)
     Invoke-KicadCli @('pcb', 'export', 'drill', '--excellon-separate-th',
+        '--generate-map', '--map-format', 'gerberx2',
         '--output', $gerberDir, $board)
-    Invoke-KicadCli @('pcb', 'export', 'pos', '--format', 'csv', '--units', 'mm',
+    Invoke-KicadCli @('pcb', 'export', 'pos', '--format', 'csv', '--units', 'mm', '--side', 'both',
         '--output', (Join-Path $fabDir 'cpl.csv'), $board)
+    $zip = Join-Path $fabDir 'poderebot-io-revB.zip'
+    if (Test-Path $zip) { Remove-Item -Force $zip }
+    Compress-Archive -Path (Join-Path $gerberDir '*') -DestinationPath $zip
+    Write-Host "zip: $zip" -ForegroundColor DarkGray
 }
 
 if ($Step) {
@@ -131,8 +153,9 @@ if ($Step) {
 
 if ($Bom) {
     Invoke-KicadCli @('sch', 'export', 'bom',
-        '--fields', 'Reference,Value,Footprint,MPN,LCSC,QUANTITY,DNP',
-        '--labels', 'Refs,Value,Footprint,MPN,LCSC,Qty,DNP',
+        '--fields', 'Reference,Value,Footprint,MPN,Manufacturer,QUANTITY,DNP',
+        '--labels', 'Refs,Value,Footprint,MPN,Manufacturer,Qty,DNP',
+        '--group-by', 'Value,Footprint,MPN',
         '--output', (Join-Path $fabDir 'bom.csv'), $schematic)
 }
 

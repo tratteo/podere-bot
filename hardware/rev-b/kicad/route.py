@@ -61,7 +61,9 @@ B = 1
 
 TRACK_W = 0.25
 POWER_W = 0.5
-POWER_NETS = {"+5V", "+5V_PI"}
+# le etichette dello schema sono locali: KiCad prefissa i net con il foglio
+POWER_NETS = {"/+5V", "/+5V_PI"}
+GND = "/GND"
 CLEARANCE = 0.3
 HEADER_CLEARANCE = 0.2  # solo verso i pad del 2x20
 EDGE_CLEAR = 0.5
@@ -769,7 +771,7 @@ class Router:
     def stitch(self, pad: Pad) -> bool:
         """Un pad SMD di massa scende al piano con un tratto diritto e una via; se lungo una delle
         sue uscite c'e' gia' una via di massa a distanza giusta, usa quella."""
-        net = "GND"
+        net = GND
         half = TRACK_W / 2.0
         best = None
         for d in pad.exit_dirs():
@@ -940,15 +942,18 @@ def main() -> None:
     signal = []
     power = []
     for net in sorted(nets):
-        if net == "GND" or len(nets[net]) < 2:
+        if net == GND or len(nets[net]) < 2:
             continue
         for a, b in candidate_pairs(nets[net]):
             (power if net in POWER_NETS else signal).append((net, a, b))
     signal.sort(key=lambda c: (octile(c[1], c[2]), c[0]))
     power.sort(key=lambda c: (octile(c[1], c[2]), c[0]))
-    order = signal + power
+    # Prima l'alimentazione: con sei rele' i pad A1 stanno in colonna e il +5V li unisce con una
+    # pista dritta su F.Cu. Tracciato per ultimo trovava la colonna gia' attraversata dai segnali e
+    # scendeva su B.Cu, tagliando in due il piano di massa per 32 mm.
+    order = power + signal
 
-    ground = [p for p in nets.get("GND", []) if F in p.copper and B not in p.copper]
+    ground = [p for p in nets.get(GND, []) if F in p.copper and B not in p.copper]
     ground.sort(key=lambda p: (p.y, p.x))
 
     def attempt(order):
@@ -971,7 +976,7 @@ def main() -> None:
                 continue
             router.commit(route, a, b)
             parent[find(a.index)] = find(b.index)
-        failed = sorted({net for net, group in nets.items() if net != "GND" and len({find(p.index) for p in group}) > 1})
+        failed = sorted({net for net, group in nets.items() if net != GND and len({find(p.index) for p in group}) > 1})
         return router, failed, missing
 
     best = None

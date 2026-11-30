@@ -30,10 +30,14 @@ ORDER = [
     "GPIO18",
     "GPIO23",
     "GPIO24",
+    "GPIO25",
+    "GPIO12",
     "K1",
     "K2",
     "K3",
     "K4",
+    "K5",
+    "K6",
     "CTL1",
     "CTL2",
     "OW_DATA",
@@ -84,7 +88,7 @@ def main() -> None:
     lines = [
         "# Netlist",
         "",
-        "Generato da `hardware/scripts/netlist_table.py`. Ogni riga elenca i piedini che stanno",
+        "Generato da `hardware/rev-b/scripts/netlist_table.py` (revisione B). Ogni riga elenca i piedini che stanno",
         "sullo stesso net: e' la verifica del progetto elettrico, indipendente da come e' disegnato",
         "lo schema.",
         "",
@@ -103,8 +107,8 @@ def main() -> None:
             "",
             f"{pins}.",
             "",
-            "Sul connettore del Raspberry sono i pin oltre il ventesimo e i collegamenti di",
-            "servizio (SDA, SCL, UART, SPI); sull'ULN sono i due canali di riserva.",
+            "Sul connettore del Raspberry sono i pin non usati (SDA, SCL, UART, SPI e quelli oltre il",
+            "ventesimo tranne 22 e 32); sui rele' e' il contatto NC (12), che la scheda non usa (ADR-010).",
         ]
 
     out = Path(sys.argv[2])
