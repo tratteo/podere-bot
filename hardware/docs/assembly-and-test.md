@@ -18,9 +18,15 @@ Dal componente più basso al più alto, così la scheda appoggia sempre piatta.
 4. Condensatore elettrolitico da 470 µF, attenzione alla polarità.
 5. Polifusibile.
 6. LED di alimentazione D5, attenzione al verso: il catodo verso massa, l'anodo verso R11.
-7. Morsetti J2-J7.
-8. Relè: sono i più alti, vanno per ultimi perché dopo non si appoggia più niente.
-9. Connettore 2×20 femmina, saldato dal lato componenti ma montato sul lato saldature: è l'unico
+7. Morsetti J2, J3, J4, J6, J7. **J5 non si monta** (ADR-006).
+8. Relè K1, K2, K3: sono i più alti, vanno per ultimi perché dopo non si appoggia più niente.
+   **K4 non si monta.**
+9. Filo della caldaia: un filo rigido o flessibile da 0,25-0,5 mm², isolato, lungo circa 5 cm. Un capo
+   si salda nel foro `A2` di K4, cioè il più piccolo dei due fori di bobina, quello più vicino al
+   connettore 2×20 (net `K4`, va al piedino 15 dell'U1). L'altro capo, spellato 6 mm, va nel morsetto
+   J7.5 insieme al conduttore bianco del cavo, con un puntalino doppio. Fissare il filo alla scheda
+   con una goccia di colla a caldo.
+10. Connettore 2×20 femmina, saldato dal lato componenti ma montato sul lato saldature: è l'unico
    pezzo che sta sotto la scheda. Prima di saldare, infilare il connettore su un Raspberry spento o
    su un pettine maschio 2×20, così i pin restano allineati mentre si scalda la plastica.
 
@@ -53,7 +59,8 @@ Se supera i 30 mA senza carichi, c'è un corto o l'U1 è montato al contrario. S
 ### 3. Canale per canale, con il multimetro
 
 Con l'alimentatore collegato, collegare a `+3V3` (pin 1 del connettore) un ingresso dell'U1 alla
-volta, pin 1-4 per i relè e 5-6 per i comandi luci, e verificare:
+volta, pin 1-3 per i relè K1-K3 (il pin 4 è la caldaia, al punto 4) e 5-6 per i comandi luci, e
+verificare:
 
 | Prova | Atteso |
 |-------|--------|
@@ -69,8 +76,8 @@ pull-down: se con l'ingresso libero il relè resta eccitato, il pull-down manca 
 ### 4. Connettore di comando
 
 Con il multimetro fra `+5V` e `CTL1` del morsetto J7: 5 V quando l'ingresso dell'U1 è collegato a
-`+3V3`, 0 V quando è libero. Lo stesso su `CTL2`. Verificare che `+5V` del J7 non abbia continuità verso
-`GND`.
+`+3V3`, 0 V quando è libero. Lo stesso su `CTL2` (ingresso 6) e su J7.5, la caldaia (ingresso 4,
+attraverso il filo saldato in K4). Verificare che `+5V` del J7 non abbia continuità verso `GND`.
 
 ### 5. Sonda
 
@@ -93,7 +100,8 @@ gpioset gpiochip0 17=1   # il relè delle luci deve scattare
 gpioset gpiochip0 17=0
 ```
 
-Poi avviare il bot e provare `/openauto`, `/openped`, il pulsante caldaia dal pannello, e controllare
+Poi avviare il bot e provare `/openauto`, `/openped`, il pulsante caldaia dal pannello (con il
+multimetro su J7.5 finché la scatola a muro non c'è), e controllare
 che `Sistema › Sensori` veda la sonda. Attenzione: il bot all'avvio apre tutti i pin come uscite, e
 questo è il motivo per cui la scheda deve avere i pull-down.
 
@@ -102,13 +110,13 @@ questo è il motivo per cui la scheda deve avere i pull-down.
 In ordine di rischio crescente, e un passo alla volta:
 
 1. Luci cancello e cancelli: sono impulsi, se qualcosa va storto il cancello si muove una volta.
-2. Caldaia: verificare che il contatto pulito sia veramente pulito misurando la tensione sui fili
-   prima di collegarli alla scheda. Oltre i 24 V non si collega: la scheda non è isolata per la
-   rete (ADR-006).
-
-Prima dei cancelli e della caldaia, misurare anche la corrente che passa nel contatto chiuso (tester
-in mA fra i due fili). Sotto i 5 mA il relè funziona ma il contatto può ossidarsi negli anni
-(ADR-016): annotare il valore.
+   Prima di collegarli, misurare la corrente che passa nel contatto chiuso (tester in mA fra i due
+   fili, il cancello parte). Sotto i 5 mA il relè funziona ma il contatto può ossidarsi negli anni
+   (ADR-016): annotare il valore. La tensione misurata è 14 V in alternata.
+2. Caldaia: i fili del termostato sono a 260 V in continua e **non** vanno sulla scheda né nel case.
+   Li collega l'elettricista al relè DIN nella scatola a muro (ADR-006). La scheda prende il posto dei
+   moduli solo quando quel relè è installato: prima la caldaia resta sul modulo attuale, con la
+   scatola chiusa.
 3. Luci del giardino: prima con le luci scollegate e il multimetro sull'uscita dell'SSR, poi con il
    carico, e con l'elettricista presente.
 

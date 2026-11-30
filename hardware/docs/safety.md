@@ -5,20 +5,24 @@ Documento breve ma non negoziabile. Riguarda due mondi separati, e la separazion
 ## Cosa costruiamo noi (SELV)
 
 La scheda HAT e il case del Raspberry stanno interamente in bassissima tensione: 5 V, 3,3 V, e
-contatti asciutti verso centrali dei cancelli e caldaia. La tensione più alta presente è quella del
-circuito del termostato, che era di un termostato analogico a muro ed è quindi a bassa tensione.
+contatti asciutti verso le centrali dei cancelli (14 V in alternata, misurati). Il circuito della
+caldaia **non** ci sta: il termostato è a 260 V in continua (misurati), e il suo relè è nella scatola
+a muro (ADR-006).
 
 Regole che la scheda deve rispettare:
 
 - Nessun conduttore a 230 V sul PCB, in nessuna revisione.
-- Nemmeno il canale della caldaia regge la rete: piste da 0,25 mm a 0,3 mm dalle altre. Prima di
-  collegarlo si misura la tensione del termostato, che deve essere bassa tensione (ADR-006).
+- Nessun canale regge la rete: piste da 0,25 mm a 0,3 mm dalle altre. K4 e J5 non si montano, così i
+  fili della caldaia non hanno dove attaccarsi alla scheda.
+- Oggi i 260 V della caldaia passano su un modulo relè hobby nella scatola di derivazione accanto al
+  Pi, fuori specifica. Fino alla sostituzione la scatola resta chiusa e non si mettono le mani dentro
+  con la caldaia alimentata.
 - Il cavo di comando verso la scatola a muro porta solo 5 V.
 
 ## Cosa non costruiamo noi (230 V)
 
-I due circuiti delle luci del giardino stanno in una scatola a muro con componenti commerciali da
-guida DIN, alimentata da un circuito già protetto. Il collegamento alla rete e la dichiarazione di
+I due circuiti delle luci del giardino e il relè della caldaia stanno in una scatola a muro con
+componenti commerciali da guida DIN, alimentata da un circuito già protetto. Il collegamento alla rete e la dichiarazione di
 conformità dell'impianto sono di un elettricista abilitato: in Italia il DM 37/08 le lega
 all'impianto, non all'apparecchio. Noi prepariamo una scatola cablata e certificata nei componenti,
 lui la alimenta e firma.
@@ -31,6 +35,10 @@ Requisiti della scatola:
 - Fusibile ritardato da 6,3 A per ogni uscita, dentro la scatola.
 - MOV da 275 V fra fase e neutro.
 - Morsetti da 2,5 mm² e passacavi per alimentazione, uscite e cavo di comando.
+- Relè d'interfaccia DIN per la caldaia, bobina 5 V DC, isolamento rinforzato fra bobina e contatto.
+  Il contatto apre una continua a 260 V: l'elettricista misura la corrente del termostato e verifica
+  che stia dentro il potere di interruzione in continua del relè. I fili della caldaia entrano da un
+  passacavo loro.
 - Il cavo di comando a 5 V entra da un passacavo suo, separato dai cavi di rete. Se deve correre
   nello stesso tubo, il cavo va scelto per la tensione più alta.
 - Etichetta `230 V` sull'esterno e schema elettrico incollato dentro lo sportello.

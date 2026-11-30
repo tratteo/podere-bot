@@ -16,7 +16,7 @@ usa comunque un 2×20 completo: un 2×10 si infilerebbe anche girato o spostato 
 | 6, 9, 14, 20 | - | GND | - | `GND` | J1 |
 | 7 | 4 | 1-Wire data | `OneWire:DevicesRoot` | `OW_DATA` | J6.3 |
 | 11 | 17 | Luci cancello | `Pins:GatesLight` | `GPIO17` → U1.IN1 → RL1 | J2 |
-| 12 | 18 | Caldaia | `Pins:Heating` | `GPIO18` → U1.IN4 → RL4 | J5 |
+| 12 | 18 | Caldaia | `Pins:Heating` | `GPIO18` → U1.IN4 → foro A2 di K4 (non montato) → filo | J7.5 → relè DIN nella scatola a muro |
 | 13 | 27 | Cancello pedonale | `Pins:PedestrianGate` | `GPIO27` → U1.IN3 → RL3 | J4 |
 | 15 | 22 | Cancello automatico | `Pins:AutomaticGate` | `GPIO22` → U1.IN2 → RL2 | J3 |
 | 16 | 23 | Luci giardino A | `Pins:GardenLightA` (da aggiungere) | `GPIO23` → U1.IN5 → `CTL1` | J7.3 |
@@ -44,15 +44,12 @@ Serigrafia `PIN 1` sul pin 1 e foro di riferimento. Con la base da 2,5 mm dei pi
 Contatti asciutti, nessuna tensione presente sulla scheda. Il morsetto regge 250 V, la scheda no:
 solo bassa tensione (ADR-006).
 
-### J5, morsetto 2 vie, caldaia
+### J5 e K4, caldaia: non montati
 
-| Pin | Net | Colore filo |
-|-----|-----|-------------|
-| 1 | `RL4.NO` | nero |
-| 2 | `RL4.COM` | grigio |
-
-Contatto pulito, il circuito del termostato a muro è a bassa tensione (era un termostato analogico).
-Va misurato prima di collegare: se ci sono 230 V, questo canale non si usa (ADR-006).
+Il circuito del termostato è a 260 V in continua (ADR-006): né il morsetto J5 né il relè K4 si
+montano, così sulla scheda non c'è un posto dove collegare quei fili. Il comando esce da un filo
+saldato nel foro `A2` di K4 (il foro più vicino al bordo superiore della scheda dei due fori di
+bobina, net `K4`) e serrato in J7.5.
 
 ### J6, morsetto 3 vie, sonda
 
@@ -72,15 +69,19 @@ rumore non è un problema.
 
 | Pin | Net | Funzione | Colore proposto |
 |-----|-----|----------|-----------------|
-| 1 | `+5V` | alimentazione degli ingressi SSR | rosso |
+| 1 | `+5V` | alimentazione degli ingressi SSR e della bobina del relè caldaia | rosso |
 | 2 | `GND` | riferimento | nero |
-| 3 | `CTL1` | luce giardino A, chiusa a massa dall'ULN | giallo |
-| 4 | `CTL2` | luce giardino B, chiusa a massa dall'ULN | verde |
-| 5 | riserva | futuro terzo circuito | bianco |
-| 6 | riserva | futuro terzo circuito | marrone |
+| 3 | `CTL1` | luce giardino A, chiusa a massa dal driver | giallo |
+| 4 | `CTL2` | luce giardino B, chiusa a massa dal driver | verde |
+| 5 | (filo da K4.A2) | caldaia, chiusa a massa dal driver | bianco |
+| 6 | riserva | futuro circuito | marrone |
 
-Nella scatola a muro: `+5V` va a `IN+` di entrambi gli SSR, `CTL1` e `CTL2` ai rispettivi `IN-`. La
-massa del comando non è connessa in nessun modo alla rete: l'SSR è già isolato per costruzione.
+J7.5 e J7.6 sul PCB non sono collegati a niente: J7.5 serve solo a serrare il filo che arriva dal
+foro `A2` di K4 insieme al conduttore del cavo.
+
+Nella scatola a muro: `+5V` va a `IN+` di entrambi gli SSR e al `+` (A1) della bobina del relè caldaia;
+`CTL1`, `CTL2` e il bianco ai rispettivi `IN-` e al `-` (A2) della bobina. La massa del comando non è
+connessa in nessun modo alla rete: SSR e relè d'interfaccia sono isolati per costruzione.
 
 ## Serigrafia minima
 

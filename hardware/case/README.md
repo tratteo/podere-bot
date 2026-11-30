@@ -42,5 +42,7 @@ aperture nelle pareti hanno il lato superiore dritto, che la stampante fa a pont
 
 ## Prova di accoppiamento prima di stampare tutto
 
-Stampare solo i primi 8 mm del corpo verifica fori delle viti, appoggi del Pi, fessura della micro-SD
-e altezza delle prese micro-USB e HDMI con pochi grammi di filamento.
+Stampare solo i primi 20 mm del corpo (taglio del modello nello slicer) verifica fori delle viti,
+appoggi del Pi, fessura della micro-SD e aperture di micro-USB, HDMI e audio con pochi grammi di
+filamento. Ha senso solo stampando in proprio: con un servizio come JLC3DP conviene ordinare i pezzi
+interi.

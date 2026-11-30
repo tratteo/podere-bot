@@ -9,16 +9,16 @@ flowchart LR
     ULN --- RL["4 rele 5 V"]
     HAT --- OW["1-Wire, pull-up 3,3 V"]
     OW --- S["DS18B20, 60 cm"]
-    RL --- M["Morsetti cancelli e caldaia"]
+    RL --- M["Morsetti cancelli"]
     ULN --- CTL["Connettore comando 6 vie"]
   end
-  M --> GC["Centrali dei cancelli"]
-  M --> CL["Caldaia, contatto pulito"]
+  M --> GC["Centrali dei cancelli, 14 V AC"]
   CTL -->|"cavo 5 V"| BOX
-  subgraph BOX["Scatola a muro, dominio 230 V"]
+  subgraph BOX["Scatola a muro, dominio rete"]
     SSR["2 SSR 15 A zero-cross"] --> F["2 fusibili 6,3 A"]
     F --> OUT["Luci giardino, 1 kW max"]
     MOV["MOV 275 V"] --- SSR
+    RC["Relè DIN caldaia, bobina 5 V"] --> CL["Termostato caldaia, 260 V DC"]
   end
   NET["Rete 230 V protetta"] --> SSR
 ```
@@ -27,16 +27,17 @@ Il sorgente è `docs/diagrams/system.dot`, l'SVG si rigenera con `scripts/diagra
 
 ## Due domini, un confine
 
-**SELV, dentro il case.** 5 V, 3,3 V e i contatti verso i cancelli e la caldaia. Niente 230 V, quindi
-nessun vincolo di distanze di sicurezza sul PCB e nessun obbligo di materiale autoestinguente per il
-case.
+**SELV, dentro il case.** 5 V, 3,3 V e i contatti verso i cancelli (14 V in alternata). Niente rete,
+quindi nessun vincolo di distanze di sicurezza sul PCB e nessun obbligo di materiale autoestinguente
+per il case.
 
-**230 V, nella scatola a muro.** Solo i due circuiti delle luci del giardino. Tutto quello che sta
+**Rete, nella scatola a muro.** I due circuiti delle luci del giardino e il relè della caldaia, il cui
+termostato è a 260 V in continua (ADR-006). Tutto quello che sta
 qui è roba commerciale da guida DIN più un cavo di comando a bassa tensione che entra da un
 passacavo. La separazione non è una scelta estetica: è quello che tiene l'impianto fuori dal DM 37/08
 per la parte che costruiamo noi.
 
-**Il confine è il connettore a 6 vie.** Porta 5 V, GND e due linee di comando che il driver U1 chiude a
+**Il confine è il connettore a 6 vie.** Porta 5 V, GND e tre linee di comando che il driver U1 chiude a
 massa. Nel senso opposto non passa nulla, quindi un guasto nella scatola a muro non può portare rete
 sulla scheda.
 
@@ -47,8 +48,10 @@ contatto `COM`-`NO` si chiude verso il morsetto J3, la centrale del cancello ric
 Dopo 600 ms il pin torna basso, la bobina si scarica sul diodo interno del driver, il contatto si
 riapre.
 
-Caldaia: identico, ma il pin resta alto finché la caldaia deve andare e usa `Pins:Heating`. Il
-contatto è pulito, il circuito del termostato a muro è a bassa tensione.
+Caldaia: `GPIO18` (`Pins:Heating`) resta alto finché la caldaia deve andare. Il canale 4 del driver
+chiude a massa il quinto conduttore del cavo, la bobina del relè DIN nella scatola a muro si eccita e
+il suo contatto chiude il circuito del termostato, che è a 260 V in continua e quindi non tocca mai la
+scheda (ADR-006).
 
 Luce del giardino: `GPIO23` alto, il driver porta a massa `CTL1`, l'SSR nella scatola a muro vede i 5 V
 del cavo sul suo ingresso e accende la linea. Con `GPIO23` basso l'SSR si spegne all'attraversamento
@@ -69,7 +72,9 @@ pull-down da 10 kΩ: a Pi spento o in boot i relè restano aperti per costruzion
 | Si interrompe il cavo di comando | luci spente | l'SSR si spegne senza segnale |
 | Bobina in corto | canale sempre acceso | relè a contatto pulito, il carico non è alimentato dalla scheda |
 | Driver in corto su un canale | relè permanentemente eccitato | l'impulso è momentaneo, il rischio vero è la caldaia, che `HeatingMonitorDaemon` segnala dopo 4 ore |
-| Perdita di rete | luci spente, cancelli e caldaia continuano a funzionare | il 230 V è confinato |
+| Si interrompe il quinto conduttore del cavo | caldaia spenta | il relè DIN si apre senza comando; `HeatingMonitorDaemon` vede la temperatura scendere |
+| Quinto conduttore in corto verso massa | caldaia sempre accesa | `HeatingMonitorDaemon` segnala la caldaia accesa troppo a lungo |
+| Perdita di rete | luci spente, cancelli continuano a funzionare | il 230 V è confinato |
 | Sonda scollegata | nessuna temperatura locale | il bot la segnala già in `Sistema › Sensori` |
 
 ## Perché non una scheda unica con il 230 V

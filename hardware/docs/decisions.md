@@ -55,17 +55,46 @@ CPL nel formato che accetta. La prima scheda serve per sbagliare.
 Conseguenza: dogana e attesa di un paio di settimane. Se in futuro serve fattura UE, PCB4EU o
 PCB Cart sono le alternative da valutare, non un cambio da fare adesso.
 
-## ADR-006: il relè della caldaia resta sulla scheda
+## ADR-006: il relè della caldaia va nella scatola a muro
 
-Motivo: il contatto della caldaia arrivava da un termostato analogico a muro, quindi è un contatto
-pulito a bassa tensione (verificare col multimetro, atteso 0-24 V). Non c'è rete, quindi non c'è
-motivo di portarlo altrove.
+La prima stesura teneva il relè della caldaia sulla scheda, assumendo un contatto pulito a bassa
+tensione. La misura sui fili del termostato (caldaia a condensazione Daikin) ha dato **260 V in
+continua** e 0 V in alternata: invertendo i puntali cambia il segno, quindi è una tensione continua
+ricavata dalla rete. Non è bassissima tensione, qualunque corrente porti.
 
-Conseguenza: la scheda **non** è adatta al 230 V, nemmeno sul canale della caldaia. Le piste dei
-contatti sono da 0,25 mm e distano 0,3 mm dalle altre (misura sul layout routato); il relè è isolato
-per la rete fra bobina e contatti, il PCB no. La prima stesura diceva il contrario: era sbagliata.
-La tensione del termostato va misurata prima di collegare. Se la misura desse 230 V: relè Finder
-40.31.7.005 nel locale caldaia e cavo esistente riusato come comando a 5 V.
+Decisione: il circuito della caldaia esce dal dominio SELV e finisce nella scatola a muro delle luci
+del giardino, su un relè d'interfaccia da guida DIN con bobina a 5 V. La scheda lo comanda come gli
+SSR: il polo `+` della bobina prende il `+5V` del cavo (J7.1), il polo `-` va al canale 4 del driver,
+che lo chiude a massa.
+
+Realizzazione senza cambiare il PCB:
+
+- K4 e J5 **non si montano** (DNP nello schema): senza morsetto nessuno può collegare i fili della
+  caldaia alla scheda.
+- Un filo saldato nel foro `A2` di K4 (net `K4`, cioè l'uscita U1.15 del driver) va al morsetto J7.5, che sul
+  PCB non è collegato e fa solo da punto di serraggio; da lì il quinto conduttore del cavo porta il
+  comando alla scatola.
+- Il diodo di ricircolo del driver protegge anche la bobina remota, come per gli SSR.
+- `Pins:Heating` (GPIO18) e il codice non cambiano.
+
+Motivo della scatola delle luci invece di un contenitore dedicato: un solo quadro con tutta la rete,
+collegato e certificato una volta dall'elettricista, e il cavo a 6 vie già previsto ha i conduttori di
+riserva.
+
+Conseguenze:
+
+- La scheda **non** è adatta alla rete su nessun canale: piste dei contatti da 0,25 mm a 0,3 mm dalle
+  altre. Il relè sulla scheda è isolato fra bobina e contatti, il PCB no.
+- La caldaia dipende dalla scatola a muro, e la scheda occupa il pin 12 del Pi che oggi comanda il
+  modulo relè: quindi la scatola, almeno con il relè della caldaia, si installa **prima o insieme**
+  alla scheda. Gli SSR delle luci possono arrivare dopo (F6). Il modulo attuale porta 260 V in una
+  scatola di derivazione accanto al Pi ed è fuori specifica (i moduli relè hobby sono garantiti a
+  30 V in continua sul contatto): fino alla sostituzione resta chiuso e non si tocca sotto tensione.
+- Un cavo di comando in corto verso massa sul quinto conduttore accende la caldaia, come per le luci;
+  `HeatingMonitorDaemon` segnala una caldaia accesa troppo a lungo.
+- Il contatto del relè DIN interrompe una continua a 260 V: il suo potere di interruzione in continua a
+  quella tensione va confrontato con la corrente del termostato, che misura l'elettricista (non con un
+  tester da hobby).
 
 ## ADR-007: sonda alimentata a 3,3 V
 
@@ -182,4 +211,7 @@ esiste una variante dorata nello stesso footprint.
 Conseguenza: prima del montaggio si misura la corrente di ogni contatto. Se resta sotto i 5 mA e un
 canale diventa intermittente, la revisione B passa a un relè con contatti dorati sui canali di
 segnale.
+
+Misure: gli ingressi dei cancelli sono a 14 V in alternata, sopra i 10 V minimi; la corrente è ancora
+da misurare. La caldaia non riguarda più questi relè (ADR-006).
 

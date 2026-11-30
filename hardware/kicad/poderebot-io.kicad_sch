@@ -6812,7 +6812,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "8683ba51-59db-426e-808a-ebd2ec1f0911")
 		(property "Reference" "J5"
 			(at 255.27 167.64 0)
@@ -6876,6 +6876,14 @@
 			)
 		)
 		(property "MPN" "DG301-5.0-02P-12-00A(H)" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM Comments" "NON MONTARE: senza morsetto nessuno puo' collegarci i fili a 260 V della caldaia (ADR-006)." (at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7856,7 +7864,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "d321076f-649e-4467-b717-576bb62e4161")
 		(property "Reference" "K4"
 			(at 226.06 168.91 0)
@@ -7920,6 +7928,14 @@
 			)
 		)
 		(property "MPN" "32.21.7.005.4300" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "BOM Comments" "NON MONTARE: la caldaia ha 260 V DC sul termostato. Dal foro A2 parte un filo verso J7.5; il rele' vero sta nella scatola a muro (ADR-006)." (at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)

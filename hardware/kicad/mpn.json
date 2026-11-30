@@ -29,7 +29,8 @@
     "Value": "32.21.7.005.4300",
     "MPN": "32.21.7.005.4300",
     "Manufacturer": "Finder",
-    "Datasheet": "https://cdn.findernet.com/app/uploads/S32EN.pdf"
+    "Datasheet": "https://cdn.findernet.com/app/uploads/S32EN.pdf",
+    "BOM Comments": "NON MONTARE: la caldaia ha 260 V DC sul termostato. Dal foro A2 parte un filo verso J7.5; il rele' vero sta nella scatola a muro (ADR-006)."
   },
   "F1": {
     "Value": "MF-R110",
@@ -53,7 +54,11 @@
   },
   "J3": { "MPN": "DG301-5.0-02P-12-00A(H)", "Manufacturer": "DEGSON" },
   "J4": { "MPN": "DG301-5.0-02P-12-00A(H)", "Manufacturer": "DEGSON" },
-  "J5": { "MPN": "DG301-5.0-02P-12-00A(H)", "Manufacturer": "DEGSON" },
+  "J5": {
+    "MPN": "DG301-5.0-02P-12-00A(H)",
+    "Manufacturer": "DEGSON",
+    "BOM Comments": "NON MONTARE: senza morsetto nessuno puo' collegarci i fili a 260 V della caldaia (ADR-006)."
+  },
   "J6": { "MPN": "DG301-5.0-03P-12-00A(H)", "Manufacturer": "DEGSON" },
   "J7": { "MPN": "DG301-5.0-06P-12-00A(H)", "Manufacturer": "DEGSON" },
   "R1": { "MPN": "RC0805FR-0710KL", "Manufacturer": "Yageo" },

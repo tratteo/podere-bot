@@ -26,7 +26,8 @@ la mappa dei pin è allineata a `appsettings.json` del bot.
 3. Scheda in formato HAT impilata sul Pi con un connettore 2×20 femmina, nessun jumper.
 4. Case stampato in PETG per Pi e scheda, scatola commerciale da guida DIN per il 230 V.
 5. JLCPCB per la revisione 1.
-6. Caldaia a contatto pulito, resta sulla scheda.
+6. Caldaia fuori dalla scheda: il termostato è a 260 V in continua, il suo relè sta nella scatola a
+   muro e la scheda lo comanda a 5 V (K4 e J5 non montati).
 7. Sonda DS18B20 alimentata a 3,3 V con pull-up a 3,3 V, cavo 60 cm.
 
 Il dettaglio e il perché di ognuna stanno in `docs/decisions.md`.

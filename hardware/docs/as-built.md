@@ -15,7 +15,7 @@ Raspberry, `GND` in comune con il Raspberry, e usa `COM` e `NO` per il carico.
 | Luci cancello | 17 | 11 | impulso 600 ms, toglie e rimette | ingresso del cancello |
 | Cancello automatico | 22 | 15 | impulso 600 ms | ingresso del cancello |
 | Cancello pedonale | 27 | 13 | impulso 600 ms | ingresso del cancello |
-| Caldaia | 18 | 12 | stato continuo, alto = acceso | contatto pulito del termostato |
+| Caldaia | 18 | 12 | stato continuo, alto = acceso | ingresso termostato della caldaia, **260 V in continua** |
 
 L'impulso di 600 ms è in `GateDriver.OPEN_IMPULSE_DURATION_MS`: i cancelli e le luci si comandano con
 un contatto momentaneo, la caldaia con un contatto mantenuto. Tutti i canali sono attivi alti, quindi
@@ -46,7 +46,9 @@ L'assorbimento non è mai stato misurato.
 | Dato | Perché serve | Come si misura |
 |------|--------------|----------------|
 | Modello e corrente dell'alimentatore del Pi | 4 bobine aggiungono ~300 mA | etichetta dell'alimentatore |
-| Tensione del contatto caldaia | oggi è un termostato a muro, quindi bassa tensione | multimetro in V AC sui due fili, con la caldaia in attesa |
+| Tensione del contatto caldaia | **misurata: 260 V in continua, 0 V in alternata** (caldaia a condensazione Daikin). Il relè va nella scatola a muro, ADR-006 | fatto |
+| Tensione degli ingressi dei cancelli | **misurata: 14 V in alternata** | fatto |
+| Corrente nei contatti dei cancelli | carico minimo dei relè, ADR-016 | tester in mA fra i due fili, il cancello parte |
 | Distanza scheda - scatola a muro | lunghezza del cavo di comando | metro |
 | Sezione e percorso dei cavi esistenti | riuso o sostituzione | ispezione |
 | Foto della scatola attuale e del quadro | ingombri e passaggi | foto |

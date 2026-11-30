@@ -16,13 +16,13 @@ si lascia leggere da script, quindi qui non ci sono prezzi.
 | Rif. | Qtà | Componente | MPN | Verifica |
 |------|----:|------------|-----|----------|
 | U1 | 1 | Driver 8 canali DMOS, DIP-18, pin-compatibile ULN2803A | Toshiba `TBD62083APG` | datasheet: R_on max 3,25 Ω, ingresso acceso a 2,5 V max, diodi di ricircolo verso COMMON |
-| K1-K4 | 4 | Relè 1 NO 6 A, bobina 5 V sensibile | Finder `32.21.7.005.4300` | datasheet (XII-2025): 125 Ω, 40 mA, aggancio 3,9 V, max 7,5 V, carico minimo 10 V / 5 mA |
+| K1-K3 | 3 | Relè 1 NO 6 A, bobina 5 V sensibile | Finder `32.21.7.005.4300` | datasheet (XII-2025): 125 Ω, 40 mA, aggancio 3,9 V, max 7,5 V, carico minimo 10 V / 5 mA. **K4 non si monta** (ADR-006) |
 | F1 | 1 | Polifusibile radiale 1,1 A | Bourns `MF-R110` | 30 V, 1,1 A hold, 2,2 A trip, 0,10-0,18 Ω, passo 5,1 mm |
 | D6 | 1 | Diodo ESD bidirezionale 3,3 V, SOD-323 | Nexperia `PESD3V3L1BA,115` | V_RWM 3,3 V, 101 pF tipici, 30 kV IEC 61000-4-2 |
-| J2-J5 | 4 | Morsetto a vite 2 vie, passo **5,0 mm** | DEGSON `DG301-5.0-02P-12-00A(H)` | 17,5 A, 250 V, 1,5 mm², passo 5,0 |
+| J2-J4 | 3 | Morsetto a vite 2 vie, passo **5,0 mm** | DEGSON `DG301-5.0-02P-12-00A(H)` | 17,5 A, 250 V, 1,5 mm², passo 5,0. **J5 non si monta** (ADR-006) |
 | J6 | 1 | Morsetto a vite 3 vie, passo 5,0 mm | DEGSON `DG301-5.0-03P-12-00A(H)` | come sopra; TME lo tiene anche in variante `-00Z(H)`, stessa meccanica |
 | J7 | 1 | Morsetto a vite 6 vie, passo 5,0 mm | DEGSON `DG301-5.0-06P-12-00A(H)` | come sopra, codice da confermare su TME |
-| J1 | 1 | Connettore femmina 2×20, passo 2,54, THT dritto, **corpo alto 8,5 mm** | da scegliere | criterio nello schema; quello "da 11 mm" sbaglia l'altezza dello stack |
+| J1 | 1 | Connettore femmina 2×20, passo 2,54, THT dritto, **corpo alto 8,5 mm**, contatti dorati per pin quadri da 0,64 mm | Sullins `PPPC202LFBN-RC` o equivalente | altezza 8,5 mm da confermare sulla pagina; niente "round machined", "stacking", "extra tall", "11 mm" |
 | R1-R6 | 6 | Resistenza 0805 10 kΩ 1% | Yageo `RC0805FR-0710KL` | |
 | R11 | 1 | Resistenza 0805 1 kΩ 1% | Yageo `RC0805FR-071KL` | |
 | R12 | 1 | Resistenza 0805 4,7 kΩ 1% | Yageo `RC0805FR-074K7L` | |
@@ -51,15 +51,29 @@ valore, package e tensione va bene.
 |----:|-------|---------|
 | 4 | Distanziale M2,5 femmina-femmina, 11 mm, ottone o nylon | fra Raspberry e scheda |
 | 4 | Distanziale M2,5 maschio-femmina, 15 mm, maschio da almeno 5 mm | sopra la scheda, regge il coperchio |
-| 4 | Vite M2,5 × 10, testa cilindrica | dal fondo del case, attraverso il Pi, nei distanziali da 11 |
-| 4 | Vite M2,5 × 6, testa cilindrica | dal coperchio nei distanziali da 15 |
+| 4 | Vite M2,5 × 10, testa bombata ISO 7380 o testa bassa DIN 7985 (**non** DIN 912) | dal fondo del case, attraverso il Pi, nei distanziali da 11; la sede è Ø 5,5 × 2 mm |
+| 4 | Vite M2,5 × 6, qualsiasi testa | dal coperchio nei distanziali da 15 |
 | 2 | Passacavo in gomma per foro da 8 mm | cavo della sonda (lato frontale) e cavo di comando J7 (lato sinistro) |
 | 2 | Tasselli e viti da 4 mm | alette di fissaggio a muro |
+| 10 cm | Filo isolato 0,25-0,5 mm² | dal foro A2 di K4 a J7.5 (comando caldaia) |
+| 1 | Puntalino doppio per 2 × 0,5 mm² | J7.5: filo da K4 più conduttore bianco del cavo |
 
-## Prima di ordinare
+## Scatola a muro, parte caldaia
 
-1. Misurare la tensione sui fili del termostato della caldaia: deve essere bassa tensione (≤ 24 V).
-   La scheda non è isolata per il 230 V (ADR-006).
-2. Misurare la corrente che passa nei contatti dei cancelli e della caldaia (tester in mA al posto del
-   relè, contatto chiuso). Il Finder chiede almeno 10 V e 5 mA per un contatto affidabile nel tempo;
-   sotto, il relè funziona ma i contatti possono ossidarsi in qualche anno (ADR-016).
+La caldaia ha 260 V in continua sul termostato (ADR-006): il suo relè sta nella scatola a muro, che
+la collega e certifica l'elettricista. Va installata prima o insieme alla scheda.
+
+| Qtà | Pezzo | Criterio |
+|----:|-------|----------|
+| 1 | Relè d'interfaccia da guida DIN | bobina **5 V DC**, 1 contatto 6 A 250 V AC, isolamento rinforzato bobina-contatto, LED e diodo integrati (Finder serie 38.51 o 34.51 su zoccolo con modulo, codice da confermare sul catalogo) |
+| 1 | Passacavo per i fili della caldaia | separato da quello del cavo a 5 V |
+
+Il potere di interruzione in continua a 260 V del relè scelto va confrontato con la corrente del
+termostato: la misura l'elettricista.
+
+## Misure fatte
+
+| Circuito | Misura | Conseguenza |
+|----------|--------|-------------|
+| Ingressi dei cancelli | 14 V in alternata | dentro la bassa tensione, sopra i 10 V minimi del relè; corrente ancora da misurare (ADR-016) |
+| Termostato caldaia | 260 V in continua, 0 V in alternata | fuori dalla scheda, relè nella scatola a muro (ADR-006) |
