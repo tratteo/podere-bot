@@ -114,13 +114,38 @@ qualcosa si cambia la tabella `PLACEMENT` in `layout.py`, non il PCB a mano.
 
 | Controllo | Esito |
 |---|---|
-| ERC (`kicad-cli sch erc --severity-all`) | 0 violazioni |
+| ERC (`kicad-cli sch erc --severity-all`) | 0 violazioni (0 errori, 0 avvisi) |
 | DRC (`--severity-error --schematic-parity`) | 0 errori, 0 collegamenti aperti, 0 problemi di parità |
-| Serigrafia sopra piazzole | 0 testi sovrapposti a un pad sullo stesso lato |
+| DRC completo (`--severity-all`) | 12 avvisi: 8 `lib_footprint_mismatch` sui morsetti MX126 (il footprint in scheda differisce dalla libreria per il triangolino del pin 1, che la serigrafia toglie) e 4 `silk_overlap` fra le sigle di J10 e il contorno di C1 |
+| Serigrafia sopra piazzole | 0 testi sovrapposti a un pad |
 | Angoli delle piste | solo 0, 45, 90, 135 gradi |
-| Gerber e drill | in `fab/gerber/`, zip `fab/poderebot-io-revB.zip` |
+| Gerber e drill | 14 file in `fab/gerber/`, zip `fab/poderebot-io-revB.zip` |
 
 I numeri misurati (angoli, distanze minime, piste e vie) stanno in fondo a questo file.
+
+## Numeri misurati
+
+Da `python hardware/rev-b/scripts/check_board.py`, sul PCB di questa revisione:
+
+| Misura | Valore |
+|---|---|
+| Strati di rame | 4 |
+| Contorno | 65,0 × 56,0 mm, fori M2,5 a (3,5;3,5), (61,5;3,5), (3,5;52,5), (61,5;52,5) |
+| Piste | 212 segmenti: 0 gradi ×65, 45 ×37, 90 ×52, 135 ×58. Angoli fuori da 0/45/90/135: **0** |
+| Angolo minimo fra due tratti che si toccano | 90,0 gradi (nessuno sotto i 90) |
+| Uscite dai pad | 114, tutte perpendicolari, tratto diritto minimo oltre il pad **0,600 mm**, fuori regola 0 |
+| Distanza minima pista-piazzola | **0,333 mm** (`/GPIO12` verso U1.11) |
+| Distanza minima pista-piazzola verso il 2×20 | **0,283 mm** (`/GPIO18` verso J1.7), sotto i 0,3 solo qui, come previsto |
+| Distanza minima pista-pista | **0,513 mm** (`/CTL2` e `/GPIO18`) |
+| Distanza minima via-rame | **0,338 mm** (via `/GND` e pista `/OW_DATA`) |
+| Larghezze | 0,25 mm ×207, 0,5 mm ×5 |
+| Vie | 0,6 mm di diametro, 0,3 mm di foro, ×27 |
+| Piste su B.Cu | 92 tratti, 444,7 mm |
+| Net aperti dopo il routing | 0 |
+
+Il routing arriva a zero net aperti al secondo o terzo tentativo: `route.py` riprova cambiando
+l'ordine dei net (una passata golosa non basta su una scheda così piena) e tiene il risultato
+migliore. È deterministico: rilanciato, rifà la stessa scheda.
 
 ## Cosa non è stato verificato
 

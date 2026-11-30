@@ -133,7 +133,7 @@ if ($Gerbers) {
     if (Test-Path $gerberDir) { Remove-Item -Recurse -Force $gerberDir }
     New-Item -ItemType Directory -Force -Path $gerberDir | Out-Null
     Invoke-KicadCli @('pcb', 'export', 'gerbers', '--subtract-soldermask',
-        '--layers', 'F.Cu,B.Cu,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts',
+        '--layers', 'F.Cu,In1.Cu,In2.Cu,B.Cu,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts',
         '--output', $gerberDir, $board)
     Invoke-KicadCli @('pcb', 'export', 'drill', '--excellon-separate-th',
         '--generate-map', '--map-format', 'gerberx2',

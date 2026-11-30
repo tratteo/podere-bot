@@ -62,6 +62,8 @@ PLACEMENT: dict[str, tuple[float, float, float, str, str]] = {
     **{f"R{n}": (15.65, 14.8 + (n - 1) * 2.54, 0, "1", "B") for n in range(1, 9)},
     # morsetti: J7 a sinistra con l'ingresso dei fili verso il bordo, J2-J5 in basso, J6/J8/J9 a destra
     "J7": (4.6, 10.6, 270, "1", "F"),
+    # J10 sotto J7, sul bordo sinistro: il modulo rele' esterno si infila dall'alto, il cavo esce dal lato
+    "J10": (2.5, 41.5, 0, "1", "F"),
     "J2": (TERMINAL_X0, TERMINAL_Y, 0, "1", "F"),
     "J3": (TERMINAL_X0 + TERMINAL_PITCH, TERMINAL_Y, 0, "1", "F"),
     "J4": (TERMINAL_X0 + 2 * TERMINAL_PITCH, TERMINAL_Y, 0, "1", "F"),
@@ -71,15 +73,19 @@ PLACEMENT: dict[str, tuple[float, float, float, str, str]] = {
     "J9": (RIGHT_X, 45.14, 90, "1", "F"),
     # alimentazione
     "F1": (11.6, 8.07, 0, "1", "F"),
-    "C1": (3.4, 43.6, 0, "1", "F"),
-    "C2": (13.3, 40.6, 0, "1", "F"),
-    "C3": (17.4, 40.6, 0, "1", "F"),
+    # C1 accanto a J10, non sopra: il connettore a tre piedini ha bisogno dei suoi 8,7 mm sul bordo
+    "C1": (7.2, 43.4, 0, "1", "F"),
+    "C2": (13.3, 40.1, 0, "1", "F"),
+    "C3": (17.4, 40.1, 0, "1", "F"),
     "R11": (13.3, 38.0, 0, "1", "F"),
     "D5": (19.0, 38.0, 0, "2", "F"),
-    # 1-Wire: pull-up e protezione vicino al pin 7 del connettore
-    "R12": (12.0, 11.8, 0, "1", "F"),
-    "R13": (15.6, 11.8, 0, "1", "F"),
-    "D6": (19.1, 11.8, 0, "1", "F"),
+    # serie del segnale HEATING: primo pad sul net GPIO18 a sinistra, secondo verso J10
+    "R9": (13.2, 43.6, 0, "1", "F"),
+    # 1-Wire: pull-up e protezione vicino al pin 7 del connettore, spostati a destra per lasciare
+    # libere le sigle di J7 che arrivano fino a x 9,2
+    "R12": (12.6, 11.8, 0, "1", "F"),
+    "R13": (16.2, 11.8, 0, "1", "F"),
+    "D6": (19.7, 11.8, 0, "1", "F"),
     "C4": (21.0, 9.9, 90, "1", "F"),
     **{f"K{n}": (RELAY_A1_X, RELAY_Y0 + (n - 1) * RELAY_PITCH, 0, "A1", "F") for n in range(1, 7)},
 }
@@ -99,6 +105,7 @@ ROUTE_GRID_NM = 254_000
 
 # le etichette dello schema sono locali: KiCad prefissa i net con il foglio
 GND = "/GND"
+PLUS5 = "/+5V"
 
 # KiCad 9+ vuole la direzione del ribaltamento, le versioni precedenti un booleano
 FLIP = getattr(pcbnew, "FLIP_DIRECTION_LEFT_RIGHT", True)
@@ -231,7 +238,10 @@ def main() -> None:
     pin_net = {(ref, pin): net for net, pins in nodes.items() for ref, pin in pins}
 
     board = pcbnew.BOARD()
-    board.SetCopperLayerCount(2)
+    # Quattro strati: GND su In1.Cu e +5V su In2.Cu. Con sei rele' e otto segnali dal 2x20 a U1
+    # due strati non bastano: la corsia fra J7 e U1 e' larga 3,5 mm e otto piste da 0,25 con 0,3
+    # di spaziatura ne chiedono 4,4, quindi il router lasciava sempre un net aperto.
+    board.SetCopperLayerCount(4)
     add_edge(board)
     add_holes(board)
 
@@ -298,12 +308,15 @@ def main() -> None:
     # 4. serigrafia
     silkscreen(board)
 
-    # 5. piano di massa sul lato B: collega da solo tutti i piedini GND
-    gnd = nets.get(GND)
-    if gnd is not None:
+    # 5. piani interni: GND su In1.Cu, +5V su In2.Cu. I net di potenza non si tracciano, li
+    # porta il piano; i pad SMD che ci devono scendere prendono una via in route.py.
+    for layer, net_name in ((pcbnew.In1_Cu, GND), (pcbnew.In2_Cu, PLUS5)):
+        plane = nets.get(net_name)
+        if plane is None:
+            continue
         zone = pcbnew.ZONE(board)
-        zone.SetLayer(pcbnew.B_Cu)
-        zone.SetNet(gnd)
+        zone.SetLayer(layer)
+        zone.SetNet(plane)
         zone.SetLocalClearance(pcbnew.FromMM(0.3))
         # 0,20 invece di 0,25: fra i pad del 2x20 (passo 2,54, pad 1,7) restano 0,24 mm di rame,
         # e con 0,25 il piano si spezza in tasche isolate attorno ai piedini di massa.
@@ -390,7 +403,7 @@ def silkscreen(board) -> None:
                     fp.Remove(item)
 
     # morsetti in basso: nome sopra, NO/COM sopra ciascun foro
-    bottom = {"J2": "J2 LUCI CANC.", "J3": "J3 CANC. AUTO", "J4": "J4 CANC. PED.", "J5": "J5 CALDAIA"}
+    bottom = {"J2": "J2 LUCI", "J3": "J3 CANC. AUTO", "J4": "J4 CANC. PED.", "J5": "J5 CALDAIA"}
     for ref, title in bottom.items():
         x1, y1 = pad_xy(board, ref, "1")
         x2, _ = pad_xy(board, ref, "2")
@@ -414,9 +427,21 @@ def silkscreen(board) -> None:
     labels = {"1": "+5V", "2": "GND", "3": "L1", "4": "L2", "5": "CALD", "6": "RIS"}
     for number, label in labels.items():
         x, y = pad_xy(board, "J7", number)
-        text(board, label, x + 4.6, y, justify="left")
+        text(board, label, x + 4.7, y, justify="left")
     x6, y6 = pad_xy(board, "J7", "6")
-    text(board, "J7 COMANDO", 4.6, y6 + 4.0)
+    text(board, "J7 COMANDO", 4.6, y6 + 3.65)
+
+    # J10: tre piedini in colonna sul bordo sinistro, sigla ruotata accanto a ciascuno. Le sigle
+    # stanno nella striscia fra i pad e C1, larga abbastanza per un testo da 1 mm ma non per uno
+    # orizzontale di quattro caratteri.
+    for number, label in {"1": "+5V", "2": "CALD", "3": "GND"}.items():
+        x, y = pad_xy(board, "J10", number)
+        text(board, label, x + 2.37, y, angle=90)
+    text(board, "J10 RELE EST", 4.6, 44.1, angle=90, layer=pcbnew.B_SilkS)
+
+    # R9, la resistenza in serie del segnale del modulo rele'
+    x, y = pad_xy(board, "R9", "1")
+    text(board, "R9 100", x + 0.95, y - 1.65)
 
     # rele': sigla e canale del driver dentro il contorno (si leggono al montaggio)
     for ref, channel in CHANNELS.items():
@@ -433,8 +458,7 @@ def silkscreen(board) -> None:
     x, y = pad_xy(board, "D5", "2")
     text(board, "PWR", x + 1.6, y, justify="left")
 
-    text(board, "SELV", 18.0, 42.75)
-    text(board, "NIENTE 230 V", 18.0, 43.95)
+    text(board, "SELV", 20.0, 45.4)
 
     # sul lato inferiore: titolo, data e avvertenza (al rovescio, si legge girando la scheda)
     text(board, f"PODEREBOT IO {REVISION}", 34.0, 44.0, layer=pcbnew.B_SilkS)

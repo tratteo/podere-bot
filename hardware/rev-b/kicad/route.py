@@ -21,11 +21,11 @@ il costo delle curve e il divieto delle curve strette sono esatti. I pad rimasti
 proprie rette, senza cambiare gli angoli; alla fine ogni pista e ogni via vengono verificate con
 la geometria esatta prima di essere accettate.
 
-Regole: due strati, GND resta il piano su B.Cu e non viene tracciato (solo le vie di cucitura dei
-pad SMD); segnali su F.Cu, B.Cu solo per gli incroci e con un costo maggiore; piste 0,25 mm
-(0,5 mm per +5V e +5V_PI); vie 0,6/0,3 mm; spaziatura 0,3 mm, che scende a 0,2 mm solo verso i
-pad del 2x20 (nei canali da 0,84 mm fra i pad 0,3 non entra con una pista da 0,25); 0,5 mm dal
-bordo scheda.
+Regole: quattro strati, GND e' la zona su In1.Cu e +5V quella su In2.Cu, quindi non si tracciano
+(restano solo le vie di cucitura dei pad SMD); i segnali stanno su F.Cu e B.Cu, con B.Cu piu'
+economica di F.Cu perche' non c'e' piu' un piano da rispettare; piste 0,25 mm (0,5 mm per +5V_PI);
+vie 0,6/0,3 mm; spaziatura 0,3 mm, che scende a 0,2 mm solo verso i pad del 2x20 (nei canali da
+0,84 mm fra i pad 0,3 non entra con una pista da 0,25); 0,5 mm dal bordo scheda.
 
 Si esegue con la Python che KiCad porta con se', perche' serve il modulo pcbnew:
 
@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import heapq
 import math
+import random
 from array import array
 from collections import Counter
 from pathlib import Path
@@ -62,8 +63,11 @@ B = 1
 TRACK_W = 0.25
 POWER_W = 0.5
 # le etichette dello schema sono locali: KiCad prefissa i net con il foglio
-POWER_NETS = {"/+5V", "/+5V_PI"}
+# il +5V non si traccia: e' la zona su In2.Cu. Restano piste solo per il tratto prima del fusibile.
+POWER_NETS = {"/+5V_PI"}
 GND = "/GND"
+PLUS5 = "/+5V"
+PLANE_NETS = {GND, PLUS5}
 CLEARANCE = 0.3
 HEADER_CLEARANCE = 0.2  # solo verso i pad del 2x20
 EDGE_CLEAR = 0.5
@@ -74,7 +78,7 @@ EPS = 0.03  # margine contro la discretizzazione della griglia
 TOL = 1e-6
 MAX_GAP = 1.0  # oltre questa distanza un nodo e' libero per qualsiasi pista
 
-B_CU_COST = 3.0  # il piano di massa costa: preferire F.Cu
+B_CU_COST = 1.2  # B.Cu e' libera: il piano di massa sta su In1.Cu
 VIA_COST = 4.0
 TURN_45 = 1.0
 TURN_90 = 2.6  # piu' di due curve a 45: gli spigoli escono smussati
@@ -768,11 +772,12 @@ class Router:
 
     # ---- cucitura dei pad SMD di massa ----------------------------------------------
 
-    def stitch(self, pad: Pad) -> bool:
-        """Un pad SMD di massa scende al piano con un tratto diritto e una via; se lungo una delle
-        sue uscite c'e' gia' una via di massa a distanza giusta, usa quella."""
-        net = GND
+    def stitch(self, pad: Pad, net: str) -> bool:
+        """Un pad SMD di un net di piano scende al piano con un tratto diritto e una via; se lungo
+        una delle sue uscite c'e' gia' una via dello stesso net a distanza giusta, usa quella.
+        Vale per i pad sul lato superiore e per quelli sul lato inferiore (le resistenze)."""
         half = TRACK_W / 2.0
+        layer = F if F in pad.copper else B
         best = None
         for d in pad.exit_dirs():
             ux, uy = UNIT[d]
@@ -782,7 +787,7 @@ class Router:
                 across = abs(-(vx - pad.x) * uy + (vy - pad.y) * ux)
                 if across > TOL or along < max(low, pad.extent(d) + 0.3 + VIA_DIAM / 2.0) - TOL or along > 3.0:
                     continue
-                if self.segment_clear(net, F, pad.x, pad.y, vx, vy, half, (pad,)):
+                if self.segment_clear(net, layer, pad.x, pad.y, vx, vy, half, (pad,)):
                     if best is None or (0, along) < best[0]:
                         best = ((0, along), d, vx, vy, False)
             start = max(low, pad.extent(d) + 0.3 + VIA_DIAM / 2.0)
@@ -799,8 +804,8 @@ class Router:
         if best is None:
             return False
         _, d, vx, vy, new = best
-        self.tracks.append((net, F, pad.x, pad.y, vx, vy, TRACK_W))
-        self.field.segment(F, pad.x, pad.y, vx, vy, TRACK_W / 2.0)
+        self.tracks.append((net, layer, pad.x, pad.y, vx, vy, TRACK_W))
+        self.field.segment(layer, pad.x, pad.y, vx, vy, TRACK_W / 2.0)
         if new:
             self.add_via(net, vx, vy)
         self.used.setdefault(pad.index, set()).add(d)
@@ -942,24 +947,29 @@ def main() -> None:
     signal = []
     power = []
     for net in sorted(nets):
-        if net == GND or len(nets[net]) < 2:
+        if net in PLANE_NETS or len(nets[net]) < 2:
             continue
         for a, b in candidate_pairs(nets[net]):
             (power if net in POWER_NETS else signal).append((net, a, b))
+    # Prima i net corti: trovano posto facilmente e lasciano ordine. L'ordine cambia a ogni
+    # tentativo (vedi il ciclo qui sotto).
     signal.sort(key=lambda c: (octile(c[1], c[2]), c[0]))
     power.sort(key=lambda c: (octile(c[1], c[2]), c[0]))
-    # Prima l'alimentazione: con sei rele' i pad A1 stanno in colonna e il +5V li unisce con una
-    # pista dritta su F.Cu. Tracciato per ultimo trovava la colonna gia' attraversata dai segnali e
-    # scendeva su B.Cu, tagliando in due il piano di massa per 32 mm.
-    order = power + signal
+    # L'alimentazione per prima: il +5V_PI va dal connettore al fusibile, e' corto e non deve
+    # trovare la zona gia' occupata.
+    candidates = power + signal
 
-    ground = [p for p in nets.get(GND, []) if F in p.copper and B not in p.copper]
-    ground.sort(key=lambda p: (p.y, p.x))
+    # i pad SMD delle due reti di piano devono scendere al piano interno con una via
+    stitch_pads = []
+    for plane in sorted(PLANE_NETS):
+        pads_plane = [p for p in nets.get(plane, []) if (F in p.copper) != (B in p.copper)]
+        pads_plane.sort(key=lambda p: (p.y, p.x))
+        stitch_pads.extend((p, plane) for p in pads_plane)
 
     def attempt(order):
         """Kruskal su tutte le coppie: una coppia gia' connessa si salta, una che non passa pure."""
         router = Router(board, grid, pads, base.copy())
-        missing = [pad for pad in ground if not router.stitch(pad)]
+        missing = [p for p, plane in stitch_pads if not router.stitch(p, plane)]
         parent = {pad.index: pad.index for pad in pads}
 
         def find(i):
@@ -976,19 +986,32 @@ def main() -> None:
                 continue
             router.commit(route, a, b)
             parent[find(a.index)] = find(b.index)
-        failed = sorted({net for net, group in nets.items() if net != GND and len({find(p.index) for p in group}) > 1})
+        failed = sorted({net for net, group in nets.items() if net not in PLANE_NETS and len({find(p.index) for p in group}) > 1})
         return router, failed, missing
 
     best = None
-    for index in range(5):
+    stuck = set()
+    # Ogni tentativo parte da una scheda vuota. L'ordine dei net usa la lunghezza piu' un
+    # rumore fisso per tentativo (seed costante, quindi deterministico): cambiando l'ordine
+    # cambia chi trova strada, e con una sola passata golosa questo e' l'unico modo di
+    # esplorare. I net rimasti aperti tornano davanti a tutti.
+    for index in range(8):
+        noise = random.Random(index)
+        order = sorted(
+            candidates,
+            key=lambda c: (
+                octile(c[1], c[2]) + (noise.uniform(0.0, 6.0) if index else 0.0) - (1000.0 if c[0] in stuck else 0.0),
+                c[0],
+            ),
+        )
         router, failed, missing = attempt(order)
         print(f"tentativo {index + 1}: {len(failed)} net aperti, {len(missing)} cuciture mancanti {' '.join(failed)}", flush=True)
         score = (len(failed) + len(missing), len(router.vias), sum(math.hypot(t[4] - t[2], t[5] - t[3]) for t in router.tracks))
         if best is None or score < best[0]:
             best = (score, router, failed, missing)
+        stuck = set(failed)
         if not failed and not missing:
             break
-        order = [c for c in order if c[0] in failed] + [c for c in order if c[0] not in failed]
 
     _, router, failed, missing = best
     print(f"piste {len(router.tracks)}, vie {len(router.vias)}")
