@@ -93,6 +93,12 @@
     "MPN": "DG301-5.0-06P-12-00A(H)",
     "Manufacturer": "DEGSON"
   },
+  "J10": {
+    "MPN": "61300311121",
+    "Manufacturer": "Wurth Elektronik",
+    "Datasheet": "https://www.we-online.com/components/products/datasheet/61300311121.pdf",
+    "BOM Comments": "Puntalini 1x3 passo 2,54, THT dritto, per cavetti Dupont. +5V, HEATING, GND: alimenta e comanda un modulo rele' esterno (modalita' C della caldaia). HEATING segue GPIO18 tramite R9, non il contatto di K4."
+  },
   "R1": {
     "MPN": "RC0805FR-0710KL",
     "Manufacturer": "Yageo"
@@ -124,6 +130,11 @@
   "R8": {
     "MPN": "RC0805FR-0710KL",
     "Manufacturer": "Yageo"
+  },
+  "R9": {
+    "MPN": "RC0805FR-07100RL",
+    "Manufacturer": "Yageo",
+    "BOM Comments": "100 ohm in serie su HEATING verso J10: limita la corrente se il cavetto va a massa o a +5V e smorza i rimbalzi sul cavo."
   },
   "R11": {
     "MPN": "RC0805FR-071KL",

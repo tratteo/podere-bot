@@ -13,7 +13,8 @@ KiCad, non rilanciarlo. Vale come generatore della revisione B, non come sincron
 
 Rispetto alla revisione A: sei rele' Finder 34.51 (K1-K6) al posto di quattro 32.21, i canali 7 e 8 del
 driver su GPIO25 e GPIO12 con i loro pull-down (R7, R8) e i morsetti J8 e J9, polifusibile con un
-footprint proprio (libs/PodereBot.pretty).
+footprint proprio (libs/PodereBot.pretty), e il connettore J10 a tre piedini per il modulo rele'
+esterno della caldaia (modalita' C), con la resistenza in serie R9 da 100 ohm sul segnale GPIO18.
 
 I campi d'acquisto (MPN, Manufacturer, Datasheet, BOM Comments) non stanno qui ma in mpn.json:
 dopo un rilancio si riapplicano con edit_properties.py della skill bom (vedi rev-b/README.md).
@@ -44,6 +45,7 @@ TB2 = "TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm"
 TB3 = "TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-03P_1x03_P5.00mm"
 TB6 = "TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-06P_1x06_P5.00mm"
 PI_HEADER = "Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical"
+PIN_HEADER_3 = "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
 RELAY = "Relay_THT:Relay_SPDT_Finder_34.51_Vertical"
 FUSE = "PodereBot:Fuse_Bourns_MF-R110"
 SOD323 = "Diode_SMD:D_SOD-323"
@@ -72,6 +74,8 @@ PLACEMENT = {
     # connettori di campo
     "J6": ("Connector:Screw_Terminal_01x03", "SONDA 1WIRE", TB3, (175, 230)),
     "J7": ("Connector:Screw_Terminal_01x06", "COMANDO LUCI", TB6, (255, 235)),
+    # modulo rele' esterno della caldaia (modalita' C): +5V, HEATING, GND su puntalini 2,54
+    "J10": ("Connector_Generic:Conn_01x03", "RELE ESTERNO", PIN_HEADER_3, (60, 230)),
     # pull-down sugli ingressi del driver, uno per canale
     "R1": ("Device:R", "10k", R_0805, (155, 40)),
     "R2": ("Device:R", "10k", R_0805, (155, 60)),
@@ -81,6 +85,8 @@ PLACEMENT = {
     "R6": ("Device:R", "10k", R_0805, (155, 140)),
     "R7": ("Device:R", "10k", R_0805, (155, 160)),
     "R8": ("Device:R", "10k", R_0805, (155, 180)),
+    # serie sul segnale verso il modulo rele' esterno della caldaia (modalita' C)
+    "R9": ("Device:R", "100", R_0805, (115, 230)),
     # LED di presenza alimentazione
     "R11": ("Device:R", "1k", R_0805, (100, 60)),
     "D5": ("Device:LED", "PWR", LED_0805, (100, 72)),
@@ -156,6 +162,8 @@ NETS: dict[str, dict[str, str]] = {
     "R6": {"1": "GPIO24", "2": "GND"},
     "R7": {"1": "GPIO25", "2": "GND"},
     "R8": {"1": "GPIO12", "2": "GND"},
+    # serie sul segnale del modulo rele' esterno: GPIO18 -> R9 -> HEATING -> J10.2
+    "R9": {"1": "GPIO18", "2": "HEATING"},
     # bobine e contatti dei sei canali. Finder 34.51: 11 comune, 14 NO, 12 NC (non usato, ADR-010)
     "K1": {"A1": "+5V", "A2": "K1", "14": "GATE_LIGHT_NO", "11": "GATE_LIGHT_COM"},
     "K2": {"A1": "+5V", "A2": "K2", "14": "AUTO_GATE_NO", "11": "AUTO_GATE_COM"},
@@ -179,6 +187,8 @@ NETS: dict[str, dict[str, str]] = {
     "J9": {"1": "AUX2_NO", "2": "AUX2_COM"},
     "J6": {"1": "+3V3", "2": "GND", "3": "OW_PROT"},
     "J7": {"1": "+5V", "2": "GND", "3": "CTL1", "4": "CTL2"},
+    # il segnale HEATING segue GPIO18, non il contatto di K4
+    "J10": {"1": "+5V", "2": "HEATING", "3": "GND"},
     "PWR1": {"1": "+5V_PI"},
     "PWR2": {"1": "+5V"},
     "PWR3": {"1": "+3V3"},
