@@ -66,7 +66,7 @@ LCSC = {
 }
 for _ref in ("J2", "J3", "J4", "J5", "J8", "J9"):
     LCSC[_ref] = "C474881"
-# J7 no: il footprint a 6 vie non può ospitare due blocchi da 3, che è come lo ordiniamo. Si salda a mano.
+# J7 no: il footprint a 6 vie non può ospitare due blocchi da 3, e il 6 vie 5,0 mm non è a catalogo.
 LCSC["J6"] = "C474882"
 
 # pezzi a foro passante: con questi JLCPCB può chiedere di più o rifiutarli, gli SMD no
@@ -82,6 +82,29 @@ def bom_value(fp) -> str:
     return MPN.get(LCSC[fp.GetReference()], fp.GetValue())
 
 
+def pad_center(fp) -> tuple[float, float]:
+    """Centro dell'ingombro dei pad saldati: è quello che JLCPCB vuole in Mid X / Mid Y.
+
+    L'origine del footprint (che KiCad dà con GetPosition) per i morsetti è il pin 1 e per il DIP è
+    il primo piedino: usarla lascia ogni pezzo spostato di 2-3 mm. I fori non metallizzati restano
+    fuori dal calcolo, come chiede JLCPCB.
+    """
+    x0 = y0 = float("inf")
+    x1 = y1 = float("-inf")
+    for pad in fp.Pads():
+        if pad.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH:
+            continue
+        box = pad.GetBoundingBox()
+        x0 = min(x0, box.GetX())
+        y0 = min(y0, box.GetY())
+        x1 = max(x1, box.GetRight())
+        y1 = max(y1, box.GetBottom())
+    if x0 == float("inf"):
+        pos = fp.GetPosition()
+        return pos.x / 1e6, pos.y / 1e6
+    return (x0 + x1) / 2e6, (y0 + y1) / 2e6
+
+
 def main() -> None:
     board = pcbnew.LoadBoard(str(BOARD))
     OUT.mkdir(exist_ok=True)
@@ -92,16 +115,17 @@ def main() -> None:
         if ref not in LCSC:
             continue
         pos = fp.GetPosition()
+        cx, cy = pad_center(fp)
         rows.append({
             "ref": ref,
             "value": bom_value(fp),
             "footprint": fp.GetFPID().GetUniStringLibItemName(),
             "lcsc": LCSC[ref],
-            "x": round(pos.x / 1e6 - ORIGIN_X, 3),
-            "y": round(BOARD_H - (pos.y / 1e6 - ORIGIN_Y), 3),
-            # stesse coordinate dei Gerber: assolute, con la Y negativa come la scrive KiCad
-            "xa": round(pos.x / 1e6, 3),
-            "ya": round(-pos.y / 1e6, 3),
+            # centro dei pad: relativo all'angolo della scheda e assoluto come nei Gerber
+            "x": round(cx - ORIGIN_X, 3),
+            "y": round(BOARD_H - (cy - ORIGIN_Y), 3),
+            "xa": round(cx, 3),
+            "ya": round(-cy, 3),
             "layer": side(fp),
             "rot": round(fp.GetOrientationDegrees(), 1),
             "tht": ref in THT,
