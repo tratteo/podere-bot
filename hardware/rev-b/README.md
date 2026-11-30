@@ -71,9 +71,10 @@ a transistor e pull-up proprio lavora bene con 3,3 V; un modulo con optoaccoppia
 verificato, perché molti vogliono almeno 3,5 V sul `IN` (in quel caso si alimenta il `IN` dal `+5V`
 del modulo e si usa il segnale come sink, oppure si mette un transistor).
 
-**HEATING segue GPIO18**, cioè lo stesso pin che comanda K4: nelle modalità A e B il segnale su J10.2
-c'è comunque, quindi J10 va lasciato libero quando si usa K4, altrimenti la caldaia riceve due
-comandi indipendenti. J5 va lasciato libero (o ponticellato come in B) quando si usa J10.
+**HEATING segue GPIO18**, cioè lo stesso pin che comanda K4, e per questo **R9 non si monta di
+default**: nelle modalità A e B si lascia vuota e J10 scollegato, così `GPIO18` comanda solo K4. Se si
+monta R9 e si collega un modulo attivo basso, la caldaia si accende quando il pin è basso, cioè
+all'avvio e a caldaia spenta: il modulo deve essere attivo alto. In modalità C J5 resta libero.
 
 ## Scheda
 
@@ -147,12 +148,33 @@ Il routing arriva a zero net aperti al secondo o terzo tentativo: `route.py` rip
 l'ordine dei net (una passata golosa non basta su una scheda così piena) e tiene il risultato
 migliore. È deterministico: rilanciato, rifà la stessa scheda.
 
+## Collaudo sul prototipo
+
+In ordine, con la scheda montata sul Pi e i carichi staccati:
+
+1. **Ingombri.** Il driver, i relè, il fusibile, i morsetti e il connettore 2×20 entrano nei fori. Il
+   connettore femmina si infila sul Pi con una spinta uniforme e non balla.
+2. **Accensione senza carichi.** 5 V e 3,3 V regolari, consumo di riposo intorno ai 4 mA (solo il LED).
+3. **Un canale alla volta.** Con un ponticello da `+3V3` all'ingresso del driver: il relè scatta,
+   `NO`-`COM` chiude, la bobina ha almeno 4,5 V. Poi, con l'ingresso libero, il relè resta a riposo.
+4. **Tutti e sei insieme.** Sei relè eccitati: il Pi resta su, il 5 V dopo F1 non scende sotto 4,8 V e
+   i relè restano tirati. **Misurare la tensione su una bobina** e, dopo un'ora, la temperatura con un
+   termometro a infrarossi.
+5. **Avvio, riavvio e spegnimento.** Con i moduli esterni collegati: cancelli, caldaia e relè esterni
+   restano nello stato sicuro in tutte e tre le fasi. In modalità C il relè del modulo deve essere
+   spento all'avvio.
+6. **J7 con i moduli.** `L1` e `L2` chiudono a massa: con l'SSR collegato, l'uscita si spegne.
+7. **J10.** Con R9 saldata e il modulo attivo alto: comando alto = relè acceso, comando basso = spento.
+8. **Sonda.** Con il cavo reale da 30 m e i relè che commutano, `/sys/bus/w1/devices/` resta stabile e
+   `t=` non salta.
+
 ## Cosa non è stato verificato
 
 - **Distanza fra i relè.** Finder raccomanda almeno 5 mm fra due relè montati sulla scheda, per il
-  calore delle bobine. Qui il passo è 6,35 mm con corpo da 5 mm, quindi 1,35 mm d'aria. Con 0,19 W
-  per bobina e la scheda dentro un case ventilato non dovrebbe essere un problema, ma la temperatura
-  delle bobine dopo un'ora di sei relè eccitati va misurata al collaudo (F6).
+  calore delle bobine. Qui il passo è 6,35 mm con corpo da 5,59 mm, quindi **0,76 mm d'aria** (misurata
+  sull'ingombro reale, non 1,35). Con 0,19 W per bobina e la scheda dentro un case ventilato non
+  dovrebbe essere un problema, ma la temperatura delle bobine dopo un'ora di sei relè eccitati va
+  misurata al collaudo (F6): sotto 60-65 °C va bene, sopra si passa a relè ruotati o a stato solido.
 - **Aggancio a freddo.** I 4,58 V calcolati sono a 25 °C con il Pi a 4,75 V. Sotto i 5 V di
   alimentazione o con la scheda a 60 °C il margine si riduce: da misurare sul banco.
 - **Corrente nei contatti dei cancelli.** Serve il multimetro sull'impianto (ADR-016): i contatti
@@ -194,10 +216,18 @@ di 2) e una pista di ritorno pulita per tutto ciò che sta sopra il piano. Il `+
 tracciato: lo porta la zona su In2, e i tre pad SMD che ci stanno sopra (C2, C3, R11) scendono con
 una via.
 
-**D6, R9 da 100 Ω su HEATING.** Costa un componente e toglie la possibilità di bruciare il GPIO se il
-cavetto Dupont va a massa o a 5 V, che è l'incidente più probabile su un connettore volante.
+**D6, R9 da 100 Ω su HEATING, non montata di default.** Costa un componente e toglie la possibilità di
+bruciare il GPIO se il cavetto Dupont va a massa o a 5 V, che è l'incidente più probabile su un
+connettore volante. Non si monta però di default: con R9 in sede, un modulo attivo basso accenderebbe
+la caldaia quando il Pi tiene il pin basso, cioè all'avvio e a caldaia spenta. Si salda solo per la
+modalità C, con un modulo attivo alto. Nelle modalità A e B R9 resta vuota, J10 scollegato e `GPIO18`
+comanda solo K4.
 
-**D7, serigrafia parlante.** Testo alto 1 mm, tratto 0,15 mm (limite JLCPCB), mai sopra una piazzola.
+**D8, J7.5 e J7.6 marcati `NC`.** Erano `CALD` e `RIS`, ma sul PCB non sono collegati a niente:
+servono solo come punto di serraggio per il ponticello della modalità B. La vecchia scritta faceva
+credere a un comando caldaia che lì non c'è. J10, che il segnale lo porta davvero, mantiene `CALD`.
+
+**D9, serigrafia parlante.** Testo alto 1 mm, tratto 0,15 mm (limite JLCPCB), mai sopra una piazzola.
 I nomi dei piedini stanno accanto al piedino, il nome del morsetto sopra o sotto, ogni relè porta
 `Kx OUTy`, cioè il canale del driver che lo comanda. J10 ha le sigle ruotate di 90 gradi perché la
 striscia fra i suoi pad e C1 è larga 1 mm.

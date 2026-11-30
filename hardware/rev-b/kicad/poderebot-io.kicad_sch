@@ -6489,7 +6489,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced no)
 		(uuid "c10b9651-6eef-4317-bdd2-ca5d9ea80983")
 		(property "Reference" "R9"
@@ -6519,7 +6519,7 @@
 				(hide yes)
 			)
 		)
-		(property "BOM Comments" "100 ohm in serie su HEATING verso J10: limita la corrente se il cavetto va a massa o a +5V e smorza i rimbalzi sul cavo." (at 0 0 0)
+		(property "BOM Comments" "NON MONTARE di default: si salda solo per la caldaia in modalita C, con un modulo rele esterno attivo alto e ingresso compatibile 3,3 V. In modalita A e B resta vuota e J10 scollegato, cosi GPIO18 comanda solo K4." (at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)

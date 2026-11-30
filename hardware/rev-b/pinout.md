@@ -92,13 +92,14 @@ La sonda resta a 3,3 V (ADR-007), pull-up 4,7 kΩ (R12), 100 Ω in serie (R13) e
 | 2 | `GND` | `GND` | riferimento | nero |
 | 3 | `CTL1` | `L1` | luce giardino A, chiusa a massa dal driver (OUT5) | giallo |
 | 4 | `CTL2` | `L2` | luce giardino B, chiusa a massa dal driver (OUT6) | verde |
-| 5 | libero sul PCB | `CALD` | modalità B: `+5V` commutato da K4 verso la bobina del relè caldaia | bianco |
-| 6 | libero sul PCB | `RIS` | riserva | marrone |
+| 5 | libero sul PCB | `NC` | modalità B: `+5V` commutato da K4 verso la bobina del relè caldaia | bianco |
+| 6 | libero sul PCB | `NC` | riserva | marrone |
 
 J7.5 e J7.6 sul PCB non sono collegati a niente: servono solo come punti di serraggio per un filo
-che arriva da un altro morsetto. Nella scatola a muro `+5V` va a `IN+` dei due SSR, `CTL1` e `CTL2`
-ai rispettivi `IN-`; in modalità B il bianco va al `+` (A1) della bobina del relè caldaia e il nero
-(`GND`) al `-` (A2).
+che arriva da un altro morsetto, ed è per questo che la serigrafia dice `NC` e non `CALD`. Nella
+scatola a muro `+5V` va a `IN+` dei due SSR, `CTL1` e `CTL2` ai rispettivi `IN-`; in modalità B il
+bianco va al `+` (A1) della bobina del relè caldaia e il nero (`GND`) al `-` (A2), passando per i
+ponticelli dentro il case.
 
 ### J10, puntalini 1×3 passo 2,54, modulo relè esterno della caldaia (modalità C)
 
@@ -113,13 +114,18 @@ in serie come protezione del pin e smorzamento sul cavetto. Un modulo relè a 5 
 optocomando) si collega con un cavetto Dupont a tre fili: il contatto del modulo va in serie ai due
 fili della caldaia, e in questa modalità J5 resta libero. Corrente tipica del modulo: 60-80 mA.
 
+**R9 non si monta di default.** Si salda solo se scegli questa modalità. Nelle modalità A e B R9 resta
+vuota e J10 scollegato, così `GPIO18` comanda solo K4: se fosse montata, un modulo attivo basso
+toglierebbe la caldaia al buio, cioè al contrario. Se monti R9, il modulo deve essere **attivo alto**
+(ponticello su H dove c'è) e con ingresso compatibile con 3,3 V.
+
 Il connettore è sul bordo sinistro, sotto J7, e il cavetto esce dal foro dedicato del case.
 
 ## Serigrafia
 
 `PODEREBOT IO rev B`, la data, `SELV` sul lato superiore e `SELV - NIENTE 230 V` sul lato
 inferiore, `PIN 1` sul connettore, il nome di ogni morsetto e dei singoli piedini (`NO`/`COM`,
-`3V3`/`GND`/`DATA`, `+5V`/`GND`/`L1`/`L2`/`CALD`/`RIS`, `+5V`/`CALD`/`GND`), la sigla e il canale
+`3V3`/`GND`/`DATA`, `+5V`/`GND`/`L1`/`L2`/`NC`/`NC`, `+5V`/`CALD`/`GND`), la sigla e il canale
 di ogni relè (`K1 OUT1` … `K6 OUT8`), `U1`, `F1`, `PWR`, `R9 100`, `R1-R8 10k`. Testo alto 1,0 mm
 con tratto 0,15 mm, niente serigrafia sopra le piazzole.
 

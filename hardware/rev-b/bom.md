@@ -23,7 +23,7 @@ Fornitore preferito: TME. Prezzi e giacenza si leggono al momento dell'ordine; q
 | J10 | 1 | Strip 1×3 passo 2,54, THT, per cavetti Dupont | Wurth `61300311121` (codice da confermare) | nessun datasheet letto: va bene qualunque strip 1×3 con pin da 0,64 mm e corpo sotto i 3 mm |
 | J1 | 1 | Connettore femmina 2×20, passo 2,54, THT dritto, **corpo alto 8,5 mm**, contatti dorati | Sullins `PPPC202LFBN-RC` o equivalente | altezza 8,5 mm da confermare sulla pagina; niente "round machined", "stacking", "extra tall", "11 mm" |
 | R1-R8 | 8 | Resistenza 0805 10 kΩ 1% | Yageo `RC0805FR-0710KL` | pull-down degli ingressi del driver, uno per canale |
-| R9 | 1 | Resistenza 0805 100 Ω 1% | Yageo `RC0805FR-07100RL` | serie su `HEATING` verso J10 |
+| R9 | 1 | Resistenza 0805 100 Ω 1% | Yageo `RC0805FR-07100RL` | serie su `HEATING` verso J10. **Non montata di default**: solo per la caldaia in modalità C, con modulo attivo alto |
 | R11 | 1 | Resistenza 0805 1 kΩ 1% | Yageo `RC0805FR-071KL` | LED di presenza |
 | R12 | 1 | Resistenza 0805 4,7 kΩ 1% | Yageo `RC0805FR-074K7L` | pull-up 1-Wire |
 | R13 | 1 | Resistenza 0805 100 Ω 1% | Yageo `RC0805FR-07100RL` | serie sul data 1-Wire |

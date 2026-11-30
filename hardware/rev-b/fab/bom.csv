@@ -1,23 +1,24 @@
-"Refs","Value","Footprint","MPN","Manufacturer","Qty","DNP"
-"C1","470uF","Capacitor_THT:CP_Radial_D6.3mm_P2.50mm","","","1",""
-"C2","10uF","Capacitor_SMD:C_0805_2012Metric","CL21A106KOQNNNE","Samsung","1",""
-"C3,C4","100nF","Capacitor_SMD:C_0805_2012Metric","CL21B104KBCNNNC","Samsung","2",""
-"D5","PWR","LED_SMD:LED_0805_2012Metric","KP-2012SURCK","Kingbright","1",""
-"D6","PESD3V3L1BA","Diode_SMD:D_SOD-323","PESD3V3L1BA,115","Nexperia","1",""
-"F1","MF-R110","PodereBot:Fuse_Bourns_MF-R110","MF-R110","Bourns","1",""
-"J1","2x20","Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical","","","1",""
-"J2","LUCI CANCELLO","TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm","DG301-5.0-02P-12-00A(H)","DEGSON","1",""
-"J3","CANCELLO AUTO","TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm","DG301-5.0-02P-12-00A(H)","DEGSON","1",""
-"J4","CANCELLO PED","TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm","DG301-5.0-02P-12-00A(H)","DEGSON","1",""
-"J5","CALDAIA","TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm","DG301-5.0-02P-12-00A(H)","DEGSON","1",""
-"J6","SONDA 1WIRE","TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-03P_1x03_P5.00mm","DG301-5.0-03P-12-00A(H)","DEGSON","1",""
-"J7","COMANDO LUCI","TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-06P_1x06_P5.00mm","DG301-5.0-06P-12-00A(H)","DEGSON","1",""
-"J8","AUX 1","TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm","DG301-5.0-02P-12-00A(H)","DEGSON","1",""
-"J9","AUX 2","TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm","DG301-5.0-02P-12-00A(H)","DEGSON","1",""
-"J10","RELE ESTERNO","Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical","61300311121","Wurth Elektronik","1",""
-"K1-K6","34.51.7.005.5010","Relay_THT:Relay_SPDT_Finder_34.51_Vertical","34.51.7.005.5010","Finder","6",""
-"R1-R8","10k","Resistor_SMD:R_0805_2012Metric","RC0805FR-0710KL","Yageo","8",""
-"R9,R13","100","Resistor_SMD:R_0805_2012Metric","RC0805FR-07100RL","Yageo","2",""
-"R11","1k","Resistor_SMD:R_0805_2012Metric","RC0805FR-071KL","Yageo","1",""
-"R12","4.7k","Resistor_SMD:R_0805_2012Metric","RC0805FR-074K7L","Yageo","1",""
-"U1","TBD62083APG","Package_DIP:DIP-18_W7.62mm","TBD62083APG","Toshiba","1",""
+Reference,Qty,Value,Footprint,MPN,Manufacturer,Chosen_Distributor,Datasheet,Validated,DNP,Notes
+C1,1,470uF,CP_Radial_D6.3mm_P2.50mm,,,,,,,"Elettrolitico 470 uF 10 V (o 16 V), radiale diametro 6,3 mm, passo 2,5 mm, 105 gradi, altezza massima 12 mm."
+C2,1,10uF,0805,CL21A106KOQNNNE,Samsung,,,,,
+"C3,C4",2,100nF,0805,CL21B104KBCNNNC,Samsung,,,,,
+D5,1,PWR,0805,KP-2012SURCK,Kingbright,,,,,
+D6,1,PESD3V3L1BA,SOD-323,"PESD3V3L1BA,115",Nexperia,,https://assets.nexperia.com/documents/data-sheet/PESD3V3L1BA.pdf,,,
+F1,1,MF-R110,Fuse_Bourns_MF-R110,MF-R110,Bourns,,https://www.bourns.com/docs/product-datasheets/mf-r.pdf,,,"1,1 A hold, 2,2 A trip, 30 V, reofori in linea a passo 5,1 mm (footprint PodereBot:Fuse_Bourns_MF-R110). Corpo alto 14 mm: montarlo appoggiato alla scheda."
+J1,1,2x20,PinSocket_2x20_P2.54mm_Vertical,,,,,,,"Femmina 2x20 passo 2,54, THT dritta, corpo alto 8,5 mm (non 11): con la base da 2,5 mm dei pin del Pi fa gli 11 mm dei distanziali."
+J2,1,LUCI CANCELLO,TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm,DG301-5.0-02P-12-00A(H),DEGSON,,,,,"Passo 5,0 mm come il footprint MX126. Non usare i Phoenix MKDS ...-5,08."
+J3,1,CANCELLO AUTO,TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm,DG301-5.0-02P-12-00A(H),DEGSON,,,,,
+J4,1,CANCELLO PED,TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm,DG301-5.0-02P-12-00A(H),DEGSON,,,,,
+J5,1,CALDAIA,TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm,DG301-5.0-02P-12-00A(H),DEGSON,,,,,Solo bassa tensione: fili OpenTherm della caldaia o ponticelli verso J7. Mai i fili X2M 5-6 a 260 V (ADR-006).
+J6,1,SONDA 1WIRE,TerminalBlock_MaiXu_MX126-5.0-03P_1x03_P5.00mm,DG301-5.0-03P-12-00A(H),DEGSON,,,,,
+J7,1,COMANDO LUCI,TerminalBlock_MaiXu_MX126-5.0-06P_1x06_P5.00mm,DG301-5.0-06P-12-00A(H),DEGSON,,,,,
+J8,1,AUX 1,TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm,DG301-5.0-02P-12-00A(H),DEGSON,,,,,
+J9,1,AUX 2,TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm,DG301-5.0-02P-12-00A(H),DEGSON,,,,,
+J10,1,RELE ESTERNO,PinHeader_1x03_P2.54mm_Vertical,61300311121,Wurth Elektronik,,https://www.we-online.com/components/products/datasheet/61300311121.pdf,,,"Puntalini 1x3 passo 2,54, THT dritto, per cavetti Dupont. +5V, HEATING, GND: alimenta e comanda un modulo rele' esterno (modalita' C della caldaia). HEATING segue GPIO18 tramite R9, non il contatto di K4."
+"K1,K2,K3,K4,K5,K6",6,34.51.7.005.5010,Relay_SPDT_Finder_34.51_Vertical,34.51.7.005.5010,Finder,,https://cdn.findernet.com/app/uploads/S34EN.pdf,,,"Bobina 5 V sensibile, 130 ohm, 38,4 mA, aggancio 3,5 V, max 7,5 V. 1 scambio (usati 11 e 14), AgNi + 5 um Au, carico minimo 50 mW (5 V / 2 mA). 28 x 5 x 15 mm. Datasheet Finder serie 34, II-2026.; Contatto SELV per la caldaia: su J5 vanno i fili OpenTherm X1M 3-4 oppure, se la caldaia resta su X2M 5-6 a 260 V, i 5 V verso la bobina del rele' nella scatola a muro. Mai i fili a 260 V (ADR-006)."
+"R1,R2,R3,R4,R5,R6,R7,R8",8,10k,0805,RC0805FR-0710KL,Yageo,,,,,
+R9,1,100,0805,RC0805FR-07100RL,Yageo,,,,yes,"NON MONTARE di default: si salda solo per la caldaia in modalita C, con un modulo rele esterno attivo alto e ingresso compatibile 3,3 V. In modalita A e B resta vuota e J10 scollegato, cosi GPIO18 comanda solo K4."
+R11,1,1k,0805,RC0805FR-071KL,Yageo,,,,,
+R12,1,4.7k,0805,RC0805FR-074K7L,Yageo,,,,,
+R13,1,100,0805,RC0805FR-07100RL,Yageo,,,,,
+U1,1,TBD62083APG,DIP-18_W7.62mm,TBD62083APG,Toshiba,,https://toshiba.semicon-storage.com/info/docget.jsp?did=29893,,,"DMOS pin-compatibile con ULN2803A (simbolo e footprint restano quelli). Non montare l'ULN2803A: cade 0,9-1,1 V e mangia il margine sopra l'aggancio dei rele' (ADR-014)."

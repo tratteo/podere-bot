@@ -424,7 +424,7 @@ def silkscreen(board) -> None:
         text(board, title, x - 6.6, (min(ys) + max(ys)) / 2.0, angle=90)
 
     # J7: una sigla accanto a ogni piedino, il nome sotto il morsetto
-    labels = {"1": "+5V", "2": "GND", "3": "L1", "4": "L2", "5": "CALD", "6": "RIS"}
+    labels = {"1": "+5V", "2": "GND", "3": "L1", "4": "L2", "5": "NC", "6": "NC"}
     for number, label in labels.items():
         x, y = pad_xy(board, "J7", number)
         text(board, label, x + 4.7, y, justify="left")

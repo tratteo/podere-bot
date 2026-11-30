@@ -12500,7 +12500,7 @@
 			(justify left)
 		)
 	)
-	(gr_text "CALD"
+	(gr_text "NC"
 		(at 109.26 74.611999 0)
 		(layer "F.SilkS")
 		(uuid "d7da7f39-e793-437a-9ef4-14c29af94373")
@@ -12512,7 +12512,7 @@
 			(justify left)
 		)
 	)
-	(gr_text "RIS"
+	(gr_text "NC"
 		(at 109.26 79.611999 0)
 		(layer "F.SilkS")
 		(uuid "b0e74367-cee4-460e-89fa-bcee6d97ee3e")
