@@ -59,19 +59,23 @@ def markdown(data: dict) -> str:
         + data["nota_iva"]
     )
     out.append("")
-    out.append("## Perché tre siti")
+    out.append("## Perché quattro siti")
     out.append("")
-    out.append("| Componente | TME | DigiKey | Farnell | RS | Cariati |")
-    out.append("|---|---|---|---|---|---|")
-    out.append("| U1, TBD62083APG | non disponibile | **6.504 pezzi, 2,44** | 1.245 pezzi, 3,64 | non trattato | non disponibile |")
-    out.append("| K1-K6, Finder 32.21.7.005.4300 | 0 pezzi, 11 settimane | non trattato | su ordinazione | 4,90 ma esaurito, 22 pezzi dal 4/12 | **10 pezzi, 4,99** |")
-    out.append("| J1, Sullins PPPC202LFBN-RC | non trattato | **1.256 pezzi, 1,97** | non trattato | solo equivalenti RS PRO | non disponibile |")
-    out.append("| J10, Würth 61300311121 | non trattato | **196.341 pezzi, 0,12** | 96.500 pezzi | non verificato | non disponibile |")
-    out.append("| Passivi Yageo e Samsung | **tutti in stock, prezzi più bassi** | solo sostituti (RC0805FR non a catalogo) | da verificare | non verificati | solo generici |")
+    out.append("| Componente | TME | DigiKey | Farnell | RS | Cariati | LCSC |")
+    out.append("|---|---|---|---|---|---|---|")
+    out.append("| U1, TBD62083APG | non disponibile | **6.504 pezzi, 2,44** | 1.245 pezzi, 3,64 | non trattato | non disponibile | 1.702 pezzi, 2,06 USD |")
+    out.append("| K1-K6, Finder 32.21.7.005.4300 | 0 pezzi, 11 settimane | non trattato | su ordinazione | 4,90 ma esaurito, 22 pezzi dal 4/12 | **10 pezzi, 4,99** | non trattato |")
+    out.append("| J1, Sullins PPPC202LFBN-RC | non trattato | **1.256 pezzi, 1,97** | non trattato | solo equivalenti RS PRO | non disponibile | solo equivalenti da verificare |")
+    out.append("| J10, Würth 61300311121 | non trattato | **196.341 pezzi, 0,12** | 96.500 pezzi | non verificato | non disponibile | equivalenti generici |")
+    out.append("| C1, 470 uF 10 V Ø6,3 x 11 | **0 pezzi** | **114.164 pezzi, 0,30** | da verificare | non verificato | non trattato | 46.819 pezzi, 0,07 USD |")
+    out.append("| D6, TVS ESD 3,3 V SOD-323 | esaurito | 3,3 V solo marketplace | solo bobina intera | esaurito | non trattato | **61.480 pezzi, 0,03 USD** |")
+    out.append("| Passivi Yageo e Samsung | **tutti in stock, prezzi più bassi** | solo sostituti (RC0805FR non a catalogo) | da verificare | non verificati | solo generici | equivalenti |")
     out.append("")
     out.append(
-        "Nessun sito copre tutto: il driver non c'è su TME e su Cariati, il relè Finder non è in stock "
-        "da nessun'altra parte, i passivi ai codici esatti ci sono solo su TME. Da qui i tre ordini."
+        "Nessuno copre tutto: il driver non c'è su TME, il relè Finder è in stock solo da Cariati, i "
+        "passivi ai codici esatti solo su TME, e il diodo TVS da 3,3 V è esaurito su TME, DigiKey, "
+        "Farnell e RS (su DigiKey esiste solo in versione marketplace, 4.180 pezzi non spediti da loro). "
+        "Da qui i quattro ordini."
     )
     out.append("")
     for site, rows in by_site.items():
@@ -123,6 +127,28 @@ def markdown(data: dict) -> str:
         "TME + Farnell: il driver e il relè si ordinano entrambi su Farnell (driver disponibile, relè "
         "su ordinazione senza data), i passivi su TME. Si risparmia un ordine, ma il relè non spedisce "
         "subito e servono sostituti per J1, J10 e il morsetto 6 vie."
+    )
+    out.append("")
+    out.append("## Scheda assemblata: cosa è possibile")
+    out.append("")
+    out.append(
+        "JLCPCB monta anche i componenti a foro passante (manodopera intorno a 3,58-7,88 USD per "
+        "ordine più circa 0,016 USD per punto di saldatura, secondo le loro pagine di aiuto), ma solo "
+        "con pezzi del loro catalogo LCSC. Nel nostro caso ci sono U1, i passivi, il fusibile, il LED "
+        "e C1. **Non ci sono**: i sei relè Finder, i sette morsetti DEGSON e il connettore 2x20 "
+        "Sullins. Quindi una scheda completamente montata da JLCPCB con i pezzi esatti non è possibile."
+    )
+    out.append("")
+    out.append("| Strada | Cosa si monta da solo | Costo indicativo |")
+    out.append("|---|---|---|")
+    out.append("| JLCPCB assieme a SMD e driver | 6 relè, 7 morsetti, connettore 2x20, fusibile, elettrolitico | 60-100 EUR per 5 schede, più i pezzi |")
+    out.append("| PCBWay o un assemblatore europeo turnkey | niente: comprano loro i pezzi e saldano tutto | da chiedere un preventivo, per 1-5 schede tipicamente 150-400 EUR |")
+    out.append("| Tutto a mano | tutto | i 38 EUR di pezzi, più saldatore e tempo |")
+    out.append("")
+    out.append(
+        "La via di mezzo con meno rischio è la prima: i pezzi che restano da saldare sono grandi, "
+        "hanno piazzole generose e non c'è nessun componente a 0,5 mm da centrare. Il driver DIP-18, "
+        "che è l'unico con i piedini ravvicinati, lo monta JLCPCB."
     )
     out.append("")
     out.append("## Come si tiene aggiornato")

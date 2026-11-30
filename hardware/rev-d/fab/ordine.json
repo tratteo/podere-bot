@@ -2,7 +2,7 @@
   "revisione": "Rev D",
   "data": "2026-11-30",
   "valuta": "EUR",
-  "nota_iva": "TME e DigiKey mostrano prezzi IVA esclusa; Cariati mostra il prezzo al pubblico, IVA inclusa.",
+  "nota_iva": "Prezzi letti il 30 novembre 2026. TME e DigiKey IVA esclusa, Cariati IVA inclusa, LCSC in dollari (0,034 USD = circa 0,03 EUR).",
   "righe": [
     {
       "gruppo": "TME",
@@ -161,6 +161,30 @@
       "note": "assente su TME; su Farnell 96.500 pezzi"
     },
     {
+      "gruppo": "DigiKey",
+      "rif": "C1",
+      "nome": "Elettrolitico 470 uF 10 V, Ø6,3 x 11 mm, 105 C",
+      "qta": 1,
+      "mpn": "10YXJ470M6.3X11",
+      "prezzo": 0.3,
+      "disponibilita": 114164,
+      "url": "https://www.digikey.it/it/products/detail/rubycon/10YXJ470M6-3X11/3134010",
+      "stato": "da ordinare",
+      "note": "Rubycon YXJ, 105 C, passo 2,5: entra esattamente nel footprint CP_Radial_D6.3"
+    },
+    {
+      "gruppo": "LCSC",
+      "rif": "D6",
+      "nome": "Diodo TVS ESD 3,3 V bidirezionale, SOD-323",
+      "qta": 1,
+      "mpn": "H3V3HD3B",
+      "prezzo": 0.03,
+      "disponibilita": 61480,
+      "url": "https://www.lcsc.com/product-detail/C20617915.html",
+      "stato": "da ordinare",
+      "note": "LCSC C20617915, USD 0,034. Stessa funzione del PESD3V3L1BA: standoff 3,3 V, bidirezionale, 100 pF (l'originale era 101 pF), SOD-323, IEC 61000-4-2"
+    },
+    {
       "gruppo": "Cariati",
       "rif": "K1-K6",
       "nome": "Relè 1 NA 6 A, bobina 5 V, serie 32",
@@ -175,32 +199,47 @@
   ],
   "esclusi": [
     {
-      "rif": "D6",
-      "nome": "Diodo TVS ESD 3,3 V bidirezionale, SOD-323",
-      "mpn": "PESD3V3L1BA,115",
-      "qta": 1,
-      "motivo": "esaurito su tutti e quattro i siti controllati",
-      "dettaglio": "TME 0 pezzi, DigiKey 0, Farnell 0 (solo bobina intera), RS 0. Da riordinare quando torna disponibile, oppure scegliere un equivalente dello stesso tipo (TVS ESD bidirezionale, tensione di standoff 3,3 V, SOD-323) e verificarlo sulla scheda.",
-      "url": "https://www.tme.eu/it/details/pesd3v3l1ba.115/diodi-tvs-smd-bidirezionali/nexperia/pesd3v3l1ba-115/"
-    },
-    {
-      "rif": "C1",
-      "nome": "Elettrolitico 470 uF 10 V, radiale, diametro 6,3 mm, passo 2,5, 105 C, alto max 12 mm",
+      "rif": "",
+      "nome": "Minuteria meccanica (8 voci)",
       "mpn": "",
-      "qta": 1,
-      "motivo": "nessun codice in BOM: da scegliere",
-      "dettaglio": "I 470 uF 10 V trovati (Panasonic FR/FC, Nichicon PW) sono tutti diametro 8 x 11,5 mm e a magazzino zero: il diametro 8 non entra nel footprint da 6,3. Serve un 6,3 x 11 con 105 C e bassa ESR.",
+      "qta": "",
+      "motivo": "fuori dai cataloghi in linea",
+      "dettaglio": "Distanziali M2,5 11 e 20 mm, viti M2,5 x 10 e x 6, passacavi Ø8, puntalini, cavo Dupont, tasselli: 15-25 EUR indicativi da ferramenta o reparto meccanico TME.",
       "url": ""
     }
   ],
   "meccanica": [
-    { "voce": "Distanziale M2,5 femmina-femmina 11 mm", "qta": 4 },
-    { "voce": "Distanziale M2,5 maschio-femmina 20 mm", "qta": 4 },
-    { "voce": "Vite M2,5 x 10, testa bombata", "qta": 4 },
-    { "voce": "Vite M2,5 x 6", "qta": 4 },
-    { "voce": "Passacavo in gomma per foro 8 mm", "qta": 2 },
-    { "voce": "Puntalini isolati 0,25-0,5 mm2 (conf.)", "qta": 1 },
-    { "voce": "Cavo Dupont femmina-femmina 3 fili 20 cm", "qta": 1 },
-    { "voce": "Tasselli e viti da 4 mm", "qta": 2 }
+    {
+      "voce": "Distanziale M2,5 femmina-femmina 11 mm",
+      "qta": 4
+    },
+    {
+      "voce": "Distanziale M2,5 maschio-femmina 20 mm",
+      "qta": 4
+    },
+    {
+      "voce": "Vite M2,5 x 10, testa bombata",
+      "qta": 4
+    },
+    {
+      "voce": "Vite M2,5 x 6",
+      "qta": 4
+    },
+    {
+      "voce": "Passacavo in gomma per foro 8 mm",
+      "qta": 2
+    },
+    {
+      "voce": "Puntalini isolati 0,25-0,5 mm2 (conf.)",
+      "qta": 1
+    },
+    {
+      "voce": "Cavo Dupont femmina-femmina 3 fili 20 cm",
+      "qta": 1
+    },
+    {
+      "voce": "Tasselli e viti da 4 mm",
+      "qta": 2
+    }
   ]
 }

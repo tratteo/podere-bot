@@ -1,18 +1,20 @@
 # Piano d'ordine, Rev D (2026-11-30)
 
-Pezzi, prezzi, giacenze e link letti direttamente sui cataloghi il 30 novembre 2026. Totale dei componenti disponibili subito: **37,60 EUR**. TME e DigiKey mostrano prezzi IVA esclusa; Cariati mostra il prezzo al pubblico, IVA inclusa.
+Pezzi, prezzi, giacenze e link letti direttamente sui cataloghi il 30 novembre 2026. Totale dei componenti disponibili subito: **37,93 EUR**. Prezzi letti il 30 novembre 2026. TME e DigiKey IVA esclusa, Cariati IVA inclusa, LCSC in dollari (0,034 USD = circa 0,03 EUR).
 
-## Perché tre siti
+## Perché quattro siti
 
-| Componente | TME | DigiKey | Farnell | RS | Cariati |
-|---|---|---|---|---|---|
-| U1, TBD62083APG | non disponibile | **6.504 pezzi, 2,44** | 1.245 pezzi, 3,64 | non trattato | non disponibile |
-| K1-K6, Finder 32.21.7.005.4300 | 0 pezzi, 11 settimane | non trattato | su ordinazione | 4,90 ma esaurito, 22 pezzi dal 4/12 | **10 pezzi, 4,99** |
-| J1, Sullins PPPC202LFBN-RC | non trattato | **1.256 pezzi, 1,97** | non trattato | solo equivalenti RS PRO | non disponibile |
-| J10, Würth 61300311121 | non trattato | **196.341 pezzi, 0,12** | 96.500 pezzi | non verificato | non disponibile |
-| Passivi Yageo e Samsung | **tutti in stock, prezzi più bassi** | solo sostituti (RC0805FR non a catalogo) | da verificare | non verificati | solo generici |
+| Componente | TME | DigiKey | Farnell | RS | Cariati | LCSC |
+|---|---|---|---|---|---|---|
+| U1, TBD62083APG | non disponibile | **6.504 pezzi, 2,44** | 1.245 pezzi, 3,64 | non trattato | non disponibile | 1.702 pezzi, 2,06 USD |
+| K1-K6, Finder 32.21.7.005.4300 | 0 pezzi, 11 settimane | non trattato | su ordinazione | 4,90 ma esaurito, 22 pezzi dal 4/12 | **10 pezzi, 4,99** | non trattato |
+| J1, Sullins PPPC202LFBN-RC | non trattato | **1.256 pezzi, 1,97** | non trattato | solo equivalenti RS PRO | non disponibile | solo equivalenti da verificare |
+| J10, Würth 61300311121 | non trattato | **196.341 pezzi, 0,12** | 96.500 pezzi | non verificato | non disponibile | equivalenti generici |
+| C1, 470 uF 10 V Ø6,3 x 11 | **0 pezzi** | **114.164 pezzi, 0,30** | da verificare | non verificato | non trattato | 46.819 pezzi, 0,07 USD |
+| D6, TVS ESD 3,3 V SOD-323 | esaurito | 3,3 V solo marketplace | solo bobina intera | esaurito | non trattato | **61.480 pezzi, 0,03 USD** |
+| Passivi Yageo e Samsung | **tutti in stock, prezzi più bassi** | solo sostituti (RC0805FR non a catalogo) | da verificare | non verificati | solo generici | equivalenti |
 
-Nessun sito copre tutto: il driver non c'è su TME e su Cariati, il relè Finder non è in stock da nessun'altra parte, i passivi ai codici esatti ci sono solo su TME. Da qui i tre ordini.
+Nessuno copre tutto: il driver non c'è su TME, il relè Finder è in stock solo da Cariati, i passivi ai codici esatti solo su TME, e il diodo TVS da 3,3 V è esaurito su TME, DigiKey, Farnell e RS (su DigiKey esiste solo in versione marketplace, 4.180 pezzi non spediti da loro). Da qui i quattro ordini.
 
 ## TME
 
@@ -42,12 +44,24 @@ Nessun sito copre tutto: il driver non c'è su TME e su Cariati, il relè Finder
 | U1 | Driver 8 canali DMOS, DIP-18 | `TBD62083APG` | 1 | 2,4400 | 2,44 | 6504 | da ordinare | [catalogo](https://www.digikey.it/it/products/detail/toshiba-semiconductor-and-storage/TBD62083APG/5514089) |
 | J1 | Connettore femmina 2x20, passo 2,54, corpo 8,5 mm | `PPPC202LFBN-RC` | 1 | 1,9700 | 1,97 | 1256 | da ordinare | [catalogo](https://www.digikey.it/it/products/detail/sullins-connector-solutions/PPPC202LFBN-RC/810259) |
 | J10 | Strip 1x3, passo 2,54, THT | `61300311121` | 1 | 0,1200 | 0,12 | 196341 | da ordinare | [catalogo](https://www.digikey.it/it/products/detail/w%C3%BCrth-elektronik/61300311121/4846825) |
+| C1 | Elettrolitico 470 uF 10 V, Ø6,3 x 11 mm, 105 C | `10YXJ470M6.3X11` | 1 | 0,3000 | 0,30 | 114164 | da ordinare | [catalogo](https://www.digikey.it/it/products/detail/rubycon/10YXJ470M6-3X11/3134010) |
 
-**Totale DigiKey: 4,53 EUR**
+**Totale DigiKey: 4,83 EUR**
 
 - **U1**: esaurito su TME e assente su Cariati; su Farnell 1.245 pezzi a 3,64
 - **J1**: assente su TME e su Farnell
 - **J10**: assente su TME; su Farnell 96.500 pezzi
+- **C1**: Rubycon YXJ, 105 C, passo 2,5: entra esattamente nel footprint CP_Radial_D6.3
+
+## LCSC
+
+| Rif. | Componente | MPN | Qta | Prezzo | Totale | Pezzi disponibili | Stato | Link |
+|---|---|---|---:|---:|---:|---:|---|---|
+| D6 | Diodo TVS ESD 3,3 V bidirezionale, SOD-323 | `H3V3HD3B` | 1 | 0,0300 | 0,03 | 61480 | da ordinare | [catalogo](https://www.lcsc.com/product-detail/C20617915.html) |
+
+**Totale LCSC: 0,03 EUR**
+
+- **D6**: LCSC C20617915, USD 0,034. Stessa funzione del PESD3V3L1BA: standoff 3,3 V, bidirezionale, 100 pF (l'originale era 101 pF), SOD-323, IEC 61000-4-2
 
 ## Cariati
 
@@ -64,9 +78,10 @@ Nessun sito copre tutto: il driver non c'è su TME e su Cariati, il relè Finder
 | Sito | Righe | Totale |
 |---|---:|---:|
 | TME | 10 | 3,13 EUR |
-| DigiKey | 3 | 4,53 EUR |
+| DigiKey | 4 | 4,83 EUR |
+| LCSC | 1 | 0,03 EUR |
 | Cariati | 1 | 29,94 EUR |
-| **Componenti** | **14** | **37,60 EUR** |
+| **Componenti** | **16** | **37,93 EUR** |
 
 Spedizione: DigiKey è gratuita sopra i 75 EUR (visualizzato sul sito), RS sopra i 60 EUR (non usato in questo piano). TME e Cariati: costo da leggere al checkout, sopra i 30-40 EUR di solito resta sotto i 10 EUR.
 
@@ -74,14 +89,25 @@ Spedizione: DigiKey è gratuita sopra i 75 EUR (visualizzato sul sito), RS sopra
 
 | Rif. | Componente | Perché | Cosa fare |
 |---|---|---|---|
-| D6 | Diodo TVS ESD 3,3 V bidirezionale, SOD-323 | esaurito su tutti e quattro i siti controllati | TME 0 pezzi, DigiKey 0, Farnell 0 (solo bobina intera), RS 0. Da riordinare quando torna disponibile, oppure scegliere un equivalente dello stesso tipo (TVS ESD bidirezionale, tensione di standoff 3,3 V, SOD-323) e verificarlo sulla scheda. |
-| C1 | Elettrolitico 470 uF 10 V, radiale, diametro 6,3 mm, passo 2,5, 105 C, alto max 12 mm | nessun codice in BOM: da scegliere | I 470 uF 10 V trovati (Panasonic FR/FC, Nichicon PW) sono tutti diametro 8 x 11,5 mm e a magazzino zero: il diametro 8 non entra nel footprint da 6,3. Serve un 6,3 x 11 con 105 C e bassa ESR. |
+|  | Minuteria meccanica (8 voci) | fuori dai cataloghi in linea | Distanziali M2,5 11 e 20 mm, viti M2,5 x 10 e x 6, passacavi Ø8, puntalini, cavo Dupont, tasselli: 15-25 EUR indicativi da ferramenta o reparto meccanico TME. |
 
 Minuteria meccanica (distanziali, viti, passacavi, puntalini, cavo Dupont, tasselli): 8 voci, da un negozio di ferramenta o dal reparto meccanico di TME, indicativamente 15-25 EUR. Non entra nel totale qui sopra.
 
 ## Alternative, se si vuole scendere a due siti
 
 TME + Farnell: il driver e il relè si ordinano entrambi su Farnell (driver disponibile, relè su ordinazione senza data), i passivi su TME. Si risparmia un ordine, ma il relè non spedisce subito e servono sostituti per J1, J10 e il morsetto 6 vie.
+
+## Scheda assemblata: cosa è possibile
+
+JLCPCB monta anche i componenti a foro passante (manodopera intorno a 3,58-7,88 USD per ordine più circa 0,016 USD per punto di saldatura, secondo le loro pagine di aiuto), ma solo con pezzi del loro catalogo LCSC. Nel nostro caso ci sono U1, i passivi, il fusibile, il LED e C1. **Non ci sono**: i sei relè Finder, i sette morsetti DEGSON e il connettore 2x20 Sullins. Quindi una scheda completamente montata da JLCPCB con i pezzi esatti non è possibile.
+
+| Strada | Cosa si monta da solo | Costo indicativo |
+|---|---|---|
+| JLCPCB assieme a SMD e driver | 6 relè, 7 morsetti, connettore 2x20, fusibile, elettrolitico | 60-100 EUR per 5 schede, più i pezzi |
+| PCBWay o un assemblatore europeo turnkey | niente: comprano loro i pezzi e saldano tutto | da chiedere un preventivo, per 1-5 schede tipicamente 150-400 EUR |
+| Tutto a mano | tutto | i 38 EUR di pezzi, più saldatore e tempo |
+
+La via di mezzo con meno rischio è la prima: i pezzi che restano da saldare sono grandi, hanno piazzole generose e non c'è nessun componente a 0,5 mm da centrare. Il driver DIP-18, che è l'unico con i piedini ravvicinati, lo monta JLCPCB.
 
 ## Come si tiene aggiornato
 
