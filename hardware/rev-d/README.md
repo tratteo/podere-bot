@@ -195,6 +195,14 @@ net e cartiglio rinominati sul file, così UUID e campi d'acquisto restano quell
 | Piste su B.Cu | 83 tratti, 231,7 mm |
 | Net aperti dopo il routing | 0 |
 
+## Ordine dei componenti
+
+`fab/ordine.md` è il piano d'ordine: pezzi, prezzi, giacenze e link, letti sui cataloghi il 30
+novembre 2026. Servono **tre siti** (TME, DigiKey, Cariati) perché nessuno li copre tutti; il conto
+dei componenti disponibili subito è **37,60 €**. `fab/ordine.xlsx` è lo stesso elenco con le colonne
+dello stato (`da ordinare`, `ordinato`, `ricevuto`): la fonte è `fab/ordine.json`, e
+`python hardware/rev-d/fab/ordine.py` rigenera markdown e foglio insieme.
+
 ## Collaudo sul prototipo
 
 In ordine, con la scheda montata sul Pi e i carichi staccati:

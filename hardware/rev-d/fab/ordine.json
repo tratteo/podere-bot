@@ -1,0 +1,206 @@
+{
+  "revisione": "Rev D",
+  "data": "2026-11-30",
+  "valuta": "EUR",
+  "nota_iva": "TME e DigiKey mostrano prezzi IVA esclusa; Cariati mostra il prezzo al pubblico, IVA inclusa.",
+  "righe": [
+    {
+      "gruppo": "TME",
+      "rif": "F1",
+      "nome": "Polifusibile radiale 1,1 A",
+      "qta": 1,
+      "mpn": "MF-R110",
+      "prezzo": 0.337,
+      "disponibilita": 3539,
+      "url": "https://www.tme.eu/it/details/mf-r110/fusibili-polimerici-tht/bourns/",
+      "stato": "da ordinare",
+      "note": ""
+    },
+    {
+      "gruppo": "TME",
+      "rif": "D5",
+      "nome": "LED rosso 0805",
+      "qta": 1,
+      "mpn": "KP-2012SURCK",
+      "prezzo": 0.0702,
+      "disponibilita": 84378,
+      "url": "https://www.tme.eu/it/details/kp-2012surck/diodi-led-smd-colorati/kingbright-electronic/",
+      "stato": "da ordinare",
+      "note": ""
+    },
+    {
+      "gruppo": "TME",
+      "rif": "J2 J3 J4 J5 J8 J9",
+      "nome": "Morsetto a vite 2 vie, passo 5,0 mm",
+      "qta": 6,
+      "mpn": "DG301-5.0-02P-12-00A(H)",
+      "prezzo": 0.138,
+      "disponibilita": 61238,
+      "url": "https://www.tme.eu/it/details/dg301-5.0-2p12/morsettiere-per-montaggio-su-scheda/degson-electronics/dg301-5-0-02p-12-00a-h/",
+      "stato": "da ordinare",
+      "note": "prezzo del gradino 5+"
+    },
+    {
+      "gruppo": "TME",
+      "rif": "J6 + J7",
+      "nome": "Morsetto a vite 3 vie, passo 5,0 mm",
+      "qta": 3,
+      "mpn": "DG301-5.0-03P-12-00A(H)",
+      "prezzo": 0.152,
+      "disponibilita": 10138,
+      "url": "https://www.tme.eu/it/details/dg301-5.0-3p12/morsettiere-per-montaggio-su-scheda/degson-electronics/dg301-5-0-03p-12-00z-h/",
+      "stato": "da ordinare",
+      "note": "1 per J6; 2 al posto del 6 vie di J7, esaurito: due corpi da 3 affiancati occupano gli stessi 6 pad a passo 5,0"
+    },
+    {
+      "gruppo": "TME",
+      "rif": "R1-R8",
+      "nome": "Resistenza 0805 10 kOhm 1%",
+      "qta": 8,
+      "mpn": "RC0805FR-0710KL",
+      "prezzo": 0.07751,
+      "disponibilita": 366279,
+      "url": "https://www.tme.eu/it/details/rc0805fr-0710k/resistori-smd/yageo/rc0805fr-0710kl/",
+      "stato": "da ordinare",
+      "note": ""
+    },
+    {
+      "gruppo": "TME",
+      "rif": "R13, R9",
+      "nome": "Resistenza 0805 100 Ohm 1%",
+      "qta": 2,
+      "mpn": "RC0805FR-07100RL",
+      "prezzo": 0.0521,
+      "disponibilita": 109781,
+      "url": "https://www.tme.eu/it/details/rc0805fr-07100r/resistori-smd/yageo/rc0805fr-07100rl/",
+      "stato": "da ordinare",
+      "note": "2 pezzi: R13 montata, R9 solo se si usa J10 (DNP)"
+    },
+    {
+      "gruppo": "TME",
+      "rif": "R11",
+      "nome": "Resistenza 0805 1 kOhm 1%",
+      "qta": 1,
+      "mpn": "RC0805FR-071KL",
+      "prezzo": 0.05087,
+      "disponibilita": 229392,
+      "url": "https://www.tme.eu/it/details/rc0805fr-071k/resistori-smd/yageo/rc0805fr-071kl/",
+      "stato": "da ordinare",
+      "note": ""
+    },
+    {
+      "gruppo": "TME",
+      "rif": "R12",
+      "nome": "Resistenza 0805 4,7 kOhm 1%",
+      "qta": 1,
+      "mpn": "RC0805FR-074K7L",
+      "prezzo": 0.04007,
+      "disponibilita": 111650,
+      "url": "https://www.tme.eu/it/details/rc0805fr-074k7/resistori-smd/yageo/rc0805fr-074k7l/",
+      "stato": "da ordinare",
+      "note": ""
+    },
+    {
+      "gruppo": "TME",
+      "rif": "C2",
+      "nome": "Condensatore 0805 10 uF 16 V X5R",
+      "qta": 1,
+      "mpn": "CL21A106KOQNNNE",
+      "prezzo": 0.298,
+      "disponibilita": 188948,
+      "url": "https://www.tme.eu/it/details/cl21a106koqnnne/condensatori-mlcc-smd/samsung/",
+      "stato": "da ordinare",
+      "note": ""
+    },
+    {
+      "gruppo": "TME",
+      "rif": "C3, C4",
+      "nome": "Condensatore 0805 100 nF 50 V X7R",
+      "qta": 2,
+      "mpn": "CL21B104KBCNNNC",
+      "prezzo": 0.158,
+      "disponibilita": 579210,
+      "url": "https://www.tme.eu/it/details/cl21b104kbcnnnc/condensatori-mlcc-smd/samsung/",
+      "stato": "da ordinare",
+      "note": ""
+    },
+    {
+      "gruppo": "DigiKey",
+      "rif": "U1",
+      "nome": "Driver 8 canali DMOS, DIP-18",
+      "qta": 1,
+      "mpn": "TBD62083APG",
+      "prezzo": 2.44,
+      "disponibilita": 6504,
+      "url": "https://www.digikey.it/it/products/detail/toshiba-semiconductor-and-storage/TBD62083APG/5514089",
+      "stato": "da ordinare",
+      "note": "esaurito su TME e assente su Cariati; su Farnell 1.245 pezzi a 3,64"
+    },
+    {
+      "gruppo": "DigiKey",
+      "rif": "J1",
+      "nome": "Connettore femmina 2x20, passo 2,54, corpo 8,5 mm",
+      "qta": 1,
+      "mpn": "PPPC202LFBN-RC",
+      "prezzo": 1.97,
+      "disponibilita": 1256,
+      "url": "https://www.digikey.it/it/products/detail/sullins-connector-solutions/PPPC202LFBN-RC/810259",
+      "stato": "da ordinare",
+      "note": "assente su TME e su Farnell"
+    },
+    {
+      "gruppo": "DigiKey",
+      "rif": "J10",
+      "nome": "Strip 1x3, passo 2,54, THT",
+      "qta": 1,
+      "mpn": "61300311121",
+      "prezzo": 0.12,
+      "disponibilita": 196341,
+      "url": "https://www.digikey.it/it/products/detail/w%C3%BCrth-elektronik/61300311121/4846825",
+      "stato": "da ordinare",
+      "note": "assente su TME; su Farnell 96.500 pezzi"
+    },
+    {
+      "gruppo": "Cariati",
+      "rif": "K1-K6",
+      "nome": "Relè 1 NA 6 A, bobina 5 V, serie 32",
+      "qta": 6,
+      "mpn": "32.21.7.005.4300",
+      "prezzo": 4.99,
+      "disponibilita": 10,
+      "url": "https://www.cariatielettronica.eu/it/5v/7784-rele-322170054300-bobina-5v-dc-spst-6a-30vdc-250vac-4-pin-finder-finder-7427066581251.html",
+      "stato": "da ordinare",
+      "note": "TME 0 pezzi e 11 settimane; RS 4,90 esclusa IVA ma esaurito (22 pezzi dal 4/12); Farnell su ordinazione"
+    }
+  ],
+  "esclusi": [
+    {
+      "rif": "D6",
+      "nome": "Diodo TVS ESD 3,3 V bidirezionale, SOD-323",
+      "mpn": "PESD3V3L1BA,115",
+      "qta": 1,
+      "motivo": "esaurito su tutti e quattro i siti controllati",
+      "dettaglio": "TME 0 pezzi, DigiKey 0, Farnell 0 (solo bobina intera), RS 0. Da riordinare quando torna disponibile, oppure scegliere un equivalente dello stesso tipo (TVS ESD bidirezionale, tensione di standoff 3,3 V, SOD-323) e verificarlo sulla scheda.",
+      "url": "https://www.tme.eu/it/details/pesd3v3l1ba.115/diodi-tvs-smd-bidirezionali/nexperia/pesd3v3l1ba-115/"
+    },
+    {
+      "rif": "C1",
+      "nome": "Elettrolitico 470 uF 10 V, radiale, diametro 6,3 mm, passo 2,5, 105 C, alto max 12 mm",
+      "mpn": "",
+      "qta": 1,
+      "motivo": "nessun codice in BOM: da scegliere",
+      "dettaglio": "I 470 uF 10 V trovati (Panasonic FR/FC, Nichicon PW) sono tutti diametro 8 x 11,5 mm e a magazzino zero: il diametro 8 non entra nel footprint da 6,3. Serve un 6,3 x 11 con 105 C e bassa ESR.",
+      "url": ""
+    }
+  ],
+  "meccanica": [
+    { "voce": "Distanziale M2,5 femmina-femmina 11 mm", "qta": 4 },
+    { "voce": "Distanziale M2,5 maschio-femmina 20 mm", "qta": 4 },
+    { "voce": "Vite M2,5 x 10, testa bombata", "qta": 4 },
+    { "voce": "Vite M2,5 x 6", "qta": 4 },
+    { "voce": "Passacavo in gomma per foro 8 mm", "qta": 2 },
+    { "voce": "Puntalini isolati 0,25-0,5 mm2 (conf.)", "qta": 1 },
+    { "voce": "Cavo Dupont femmina-femmina 3 fili 20 cm", "qta": 1 },
+    { "voce": "Tasselli e viti da 4 mm", "qta": 2 }
+  ]
+}
