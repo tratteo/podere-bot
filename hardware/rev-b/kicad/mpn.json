@@ -1,0 +1,159 @@
+{
+  "U1": {
+    "Value": "TBD62083APG",
+    "MPN": "TBD62083APG",
+    "Manufacturer": "Toshiba",
+    "Datasheet": "https://toshiba.semicon-storage.com/info/docget.jsp?did=29893",
+    "BOM Comments": "DMOS pin-compatibile con ULN2803A (simbolo e footprint restano quelli). Non montare l'ULN2803A: cade 0,9-1,1 V e mangia il margine sopra l'aggancio dei rele' (ADR-014)."
+  },
+  "K1": {
+    "Value": "34.51.7.005.5010",
+    "MPN": "34.51.7.005.5010",
+    "Manufacturer": "Finder",
+    "Datasheet": "https://cdn.findernet.com/app/uploads/S34EN.pdf",
+    "BOM Comments": "Bobina 5 V sensibile, 130 ohm, 38,4 mA, aggancio 3,5 V, max 7,5 V. 1 scambio (usati 11 e 14), AgNi + 5 um Au, carico minimo 50 mW (5 V / 2 mA). 28 x 5 x 15 mm. Datasheet Finder serie 34, II-2026."
+  },
+  "K2": {
+    "Value": "34.51.7.005.5010",
+    "MPN": "34.51.7.005.5010",
+    "Manufacturer": "Finder",
+    "Datasheet": "https://cdn.findernet.com/app/uploads/S34EN.pdf"
+  },
+  "K3": {
+    "Value": "34.51.7.005.5010",
+    "MPN": "34.51.7.005.5010",
+    "Manufacturer": "Finder",
+    "Datasheet": "https://cdn.findernet.com/app/uploads/S34EN.pdf"
+  },
+  "K4": {
+    "Value": "34.51.7.005.5010",
+    "MPN": "34.51.7.005.5010",
+    "Manufacturer": "Finder",
+    "Datasheet": "https://cdn.findernet.com/app/uploads/S34EN.pdf",
+    "BOM Comments": "Contatto SELV per la caldaia: su J5 vanno i fili OpenTherm X1M 3-4 oppure, se la caldaia resta su X2M 5-6 a 260 V, i 5 V verso la bobina del rele' nella scatola a muro. Mai i fili a 260 V (ADR-006)."
+  },
+  "K5": {
+    "Value": "34.51.7.005.5010",
+    "MPN": "34.51.7.005.5010",
+    "Manufacturer": "Finder",
+    "Datasheet": "https://cdn.findernet.com/app/uploads/S34EN.pdf"
+  },
+  "K6": {
+    "Value": "34.51.7.005.5010",
+    "MPN": "34.51.7.005.5010",
+    "Manufacturer": "Finder",
+    "Datasheet": "https://cdn.findernet.com/app/uploads/S34EN.pdf"
+  },
+  "F1": {
+    "Value": "MF-R110",
+    "MPN": "MF-R110",
+    "Manufacturer": "Bourns",
+    "Datasheet": "https://www.bourns.com/docs/product-datasheets/mf-r.pdf",
+    "BOM Comments": "1,1 A hold, 2,2 A trip, 30 V, reofori in linea a passo 5,1 mm (footprint PodereBot:Fuse_Bourns_MF-R110). Corpo alto 14 mm: montarlo appoggiato alla scheda."
+  },
+  "D6": {
+    "MPN": "PESD3V3L1BA,115",
+    "Manufacturer": "Nexperia",
+    "Datasheet": "https://assets.nexperia.com/documents/data-sheet/PESD3V3L1BA.pdf"
+  },
+  "J1": {
+    "BOM Comments": "Femmina 2x20 passo 2,54, THT dritta, corpo alto 8,5 mm (non 11): con la base da 2,5 mm dei pin del Pi fa gli 11 mm dei distanziali."
+  },
+  "J2": {
+    "MPN": "DG301-5.0-02P-12-00A(H)",
+    "Manufacturer": "DEGSON",
+    "BOM Comments": "Passo 5,0 mm come il footprint MX126. Non usare i Phoenix MKDS ...-5,08."
+  },
+  "J3": {
+    "MPN": "DG301-5.0-02P-12-00A(H)",
+    "Manufacturer": "DEGSON"
+  },
+  "J4": {
+    "MPN": "DG301-5.0-02P-12-00A(H)",
+    "Manufacturer": "DEGSON"
+  },
+  "J5": {
+    "MPN": "DG301-5.0-02P-12-00A(H)",
+    "Manufacturer": "DEGSON",
+    "BOM Comments": "Solo bassa tensione: fili OpenTherm della caldaia o ponticelli verso J7. Mai i fili X2M 5-6 a 260 V (ADR-006)."
+  },
+  "J8": {
+    "MPN": "DG301-5.0-02P-12-00A(H)",
+    "Manufacturer": "DEGSON"
+  },
+  "J9": {
+    "MPN": "DG301-5.0-02P-12-00A(H)",
+    "Manufacturer": "DEGSON"
+  },
+  "J6": {
+    "MPN": "DG301-5.0-03P-12-00A(H)",
+    "Manufacturer": "DEGSON"
+  },
+  "J7": {
+    "MPN": "DG301-5.0-06P-12-00A(H)",
+    "Manufacturer": "DEGSON"
+  },
+  "R1": {
+    "MPN": "RC0805FR-0710KL",
+    "Manufacturer": "Yageo"
+  },
+  "R2": {
+    "MPN": "RC0805FR-0710KL",
+    "Manufacturer": "Yageo"
+  },
+  "R3": {
+    "MPN": "RC0805FR-0710KL",
+    "Manufacturer": "Yageo"
+  },
+  "R4": {
+    "MPN": "RC0805FR-0710KL",
+    "Manufacturer": "Yageo"
+  },
+  "R5": {
+    "MPN": "RC0805FR-0710KL",
+    "Manufacturer": "Yageo"
+  },
+  "R6": {
+    "MPN": "RC0805FR-0710KL",
+    "Manufacturer": "Yageo"
+  },
+  "R7": {
+    "MPN": "RC0805FR-0710KL",
+    "Manufacturer": "Yageo"
+  },
+  "R8": {
+    "MPN": "RC0805FR-0710KL",
+    "Manufacturer": "Yageo"
+  },
+  "R11": {
+    "MPN": "RC0805FR-071KL",
+    "Manufacturer": "Yageo"
+  },
+  "R12": {
+    "MPN": "RC0805FR-074K7L",
+    "Manufacturer": "Yageo"
+  },
+  "R13": {
+    "MPN": "RC0805FR-07100RL",
+    "Manufacturer": "Yageo"
+  },
+  "C1": {
+    "BOM Comments": "Elettrolitico 470 uF 10 V (o 16 V), radiale diametro 6,3 mm, passo 2,5 mm, 105 gradi, altezza massima 12 mm."
+  },
+  "C2": {
+    "MPN": "CL21A106KOQNNNE",
+    "Manufacturer": "Samsung"
+  },
+  "C3": {
+    "MPN": "CL21B104KBCNNNC",
+    "Manufacturer": "Samsung"
+  },
+  "C4": {
+    "MPN": "CL21B104KBCNNNC",
+    "Manufacturer": "Samsung"
+  },
+  "D5": {
+    "MPN": "KP-2012SURCK",
+    "Manufacturer": "Kingbright"
+  }
+}
