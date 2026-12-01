@@ -43,16 +43,26 @@ SCHEDA = [
      "Confezione da 5 pezzi, se ne usa 1. Deve avere il corpo da 8,5 mm."),
 ]
 
-# minuteria per montare scheda e case: prezzi non verificati
+# minuteria per montare scheda e case. KIT è il kit di distanziali in nylon M2,5 già comprato
+# (F-F 6/10/15/20, M-F 6+6..20+6, viti 8/12/20, dadi, rondelle): copre tutto tranne le 11 mm,
+# che si fanno con una F-F da 10 più due rondelle da 0,5, e le viti in acciaio del case ESP
+KIT = "kit nylon M2,5 (già comprato)"
 CASE = [
-    ("4", "Distanziale M2,5 femmina-femmina, 11 mm", "fra Raspberry e scheda"),
-    ("4", "Distanziale M2,5 maschio-femmina, 20 mm, maschio da almeno 5 mm", "sopra la scheda, regge il coperchio"),
-    ("4", "Vite M2,5 x 10, testa bombata ISO 7380 o DIN 7985", "dal fondo del case"),
-    ("4", "Vite M2,5 x 6", "dal coperchio nei distanziali"),
-    ("2", "Passacavo in gomma per foro da 8 mm", "lato sinistro: cavo J7 e cavetto J10"),
-    ("1 conf.", "Puntalini isolati 0,25-0,5 mm2", "estremità dei fili nei morsetti"),
-    ("1", "Cavo Dupont femmina-femmina a 3 fili, 20 cm", "solo se si usa J10"),
-    ("2", "Tasselli e viti da 4 mm", "fissaggio a muro"),
+    ("4", "Distanziale F-F M2,5 x 10 + 2 rondelle M2,5 (al posto della F-F da 11)", "fra Raspberry e scheda, "
+     "rondelle sopra il distanziale: in tutto 11 mm, se le rondelle sono più sottili di 0,5 se ne mette una terza",
+     KIT, ""),
+    ("4", "Distanziale M-F M2,5 x 20+6", "sopra la scheda, il maschio passa nella scheda e regge il coperchio", KIT, ""),
+    ("4", "Vite M2,5 x 8", "dal fondo del case nella F-F da 10 (non la 12: toccherebbe il maschio di sopra)", KIT, ""),
+    ("4", "Vite M2,5 x 8", "dal coperchio nel distanziale da 20", KIT, ""),
+    ("2", "Passacavo in gomma, foro 8 mm, interno 6 mm", "lato sinistro: cavo J7 e cavetti di J10",
+     "Amazon, QUARKZMAN 44 pz", "https://www.amazon.it/dp/B0D9Y9NX7B"),
+    ("4 per sensore", "Vite M2,5 x 8 in acciaio inox", "coperchio del case ESP: le viti in nylon non filettano "
+     "la plastica", "Amazon, 20 pz", "https://www.amazon.it/dp/B08GJ9F65Q"),
+    ("4 per sensore", "Distanziale F-F M2,5 x 10, vite M2,5 x 8 e rondella", "modulo ESP sul fondo del suo case", KIT, ""),
+    ("1 conf.", "Puntalini isolati 0,25-0,5 mm2, con pinza", "fili a trefoli nei morsetti; non servono con filo rigido",
+     "Amazon, pinza + 1200 puntalini", "https://www.amazon.it/dp/B09C24PSM9"),
+    ("1 conf.", "Cavetti Dupont femmina-femmina 20 cm", "solo se si usa J10",
+     "Amazon, 120 cavetti misti", "https://www.amazon.it/dp/B08LMHNNH3"),
 ]
 
 
@@ -87,19 +97,21 @@ def main() -> None:
     ws.auto_filter.ref = f"A1:J{ws.max_row}"
 
     mech = wb.create_sheet("Minuteria case")
-    mech.append(["Qta", "Pezzo", "Dove va", "Comprato"])
-    for qta, pezzo, dove in CASE:
-        mech.append([qta, pezzo, dove, ""])
-    for c in range(1, 5):
+    mech.append(["Qta", "Pezzo", "Dove va", "Da dove", "Link", "Comprato"])
+    for i, (qta, pezzo, dove, fonte, url) in enumerate(CASE, start=2):
+        mech.append([qta, pezzo, dove, fonte, url, ""])
+        if url:
+            mech.cell(row=i, column=5).hyperlink = url
+    for c in range(1, 7):
         mech.cell(row=1, column=c).font = bold
         mech.cell(row=1, column=c).fill = head_fill
-    for col, w in zip("ABCD", [8, 58, 44, 12]):
+    for col, w in zip("ABCDEF", [14, 58, 70, 30, 42, 12]):
         mech.column_dimensions[col].width = w
 
     tot = wb.create_sheet("Totali")
     tot.append(["Voce", "Euro"])
     tot.append(["Pezzi della scheda da saldare", round(sum(q * p for _, _, _, q, p, _, _, _ in SCHEDA), 2)])
-    tot.append(["Minuteria del case", "da verificare"])
+    tot.append(["Minuteria del case", "kit già comprato + link Amazon, prezzi da verificare"])
     for c in range(1, 3):
         tot.cell(row=1, column=c).font = bold
         tot.cell(row=1, column=c).fill = head_fill

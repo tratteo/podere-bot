@@ -51,6 +51,20 @@ Il montaggio:
 -> 4 distanziali M-F da 20 mm -> coperchio -> 4 viti M2,5 x 6
 ```
 
+Con il kit di distanziali in nylon M2,5 (F-F 6/10/15/20, M-F 6+6..20+6, viti 8/12/20), che non ha
+la F-F da 11 né le viti da 6 e da 10:
+
+```
+4 viti M2,5 x 8 dal fondo -> Pi -> 4 distanziali F-F da 10 -> 2 rondelle da 0,5 -> scheda
+-> 4 distanziali M-F 20+6 -> coperchio -> 4 viti M2,5 x 8
+```
+
+Le due rondelle portano i 10 mm a 11: con meno, il 2x20 tocca il fondo dell'header del Pi prima
+che la scheda appoggi sui distanziali, e stringendo la scheda si piega; con fino a 1 mm in più il
+2x20 resta comunque innestato. Dal fondo va la vite da 8, che entra 2,7 mm nella F-F: quella da 12
+entrerebbe 6,7 mm e toccherebbe il maschio della M-F, che dall'alto entra 3,4 mm. Dal coperchio la
+vite da 8 entra 5,6 mm nella M-F.
+
 ```powershell
 & 'C:\Program Files\OpenSCAD\openscad.exe' -o tray.stl -D 'part="tray"' case.scad
 & 'C:\Program Files\OpenSCAD\openscad.exe' -o lid.stl  -D 'part="lid"'  case.scad
@@ -92,13 +106,13 @@ quegli ingombri valgono le scatole di `part="assembly"`.
 
 ## Stampa
 
-Dove va: il case sta **all'interno** (locale tecnico o casa), non al sole. Il materiale scelto è il
-**PA12 (MJF)**: non richiede supporti, non si imbarca e le viti tengono. In FDM l'alternativa è
-l'ABS (o l'ASA se un giorno finisce all'aperto); la resina no: a 121 × 70 mm con pareti da 2 mm e
-viti autofilettanti è troppo fragile.
+Dove va: il case sta **all'interno**, su un mobile, non al sole. Il materiale scelto è il nylon
+**SLS 3201PA-F** su JLC3DP, il più economico dei preventivi: è un PA12 come il MJF, non richiede
+supporti e non si imbarca. Nessuna vite filetta la plastica (lavorano tutte nei distanziali), quindi
+andrebbe bene anche la resina SLA 9600; in FDM l'alternativa è l'ABS.
 
-Il corpo si stampa sul fondo, il coperchio sulla faccia esterna con il labbro in alto. Con MJF non
-serve nessun supporto. Se lo stampi in FDM, servono supporti solo dentro tre aperture, dove il tetto
+Il corpo si stampa sul fondo, il coperchio sulla faccia esterna con il labbro in alto. Con SLS e MJF
+non serve nessun supporto. Se lo stampi in FDM, servono supporti solo dentro tre aperture, dove il tetto
 è un ponte lungo:
 
 - la finestra dei morsetti J2-J5, 52 mm, tetto a z 31,2;
