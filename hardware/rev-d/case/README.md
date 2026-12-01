@@ -92,6 +92,10 @@ quegli ingombri valgono le scatole di `part="assembly"`.
 
 ## Stampa
 
+Dove va: il case sta **all'interno** (locale tecnico o casa), non al sole. Per questo basta l'ABS;
+l'ASA serve solo se un giorno finisce all'aperto. La resina no: a 121 × 70 mm con pareti da 2 mm e
+viti autofilettanti è troppo fragile.
+
 PETG. Il corpo si stampa sul fondo, il coperchio sulla faccia esterna con il labbro in alto. Servono
 supporti solo dentro tre aperture, dove il tetto è un ponte lungo:
 
