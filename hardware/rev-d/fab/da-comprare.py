@@ -17,18 +17,30 @@ from openpyxl.utils import get_column_letter
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "da-comprare.xlsx"
 
-# pezzi della scheda che JLCPCB non monta
+# pezzi della scheda che JLCPCB non monta: con i soli file -smd restano fuori anche i dieci a foro
+# passante, che quindi si comprano a parte come i relè e il connettore
 SCHEDA = [
+    ("U1", "Driver 8 canali DMOS, DIP-18", "TBD62083APG", 1, 1.83, "LCSC",
+     "https://www.lcsc.com/product-detail/C114143.html",
+     "LCSC C114143, Toshiba, 1,99 USD. Con i file solo SMD non lo monta JLCPCB."),
+    ("F1", "Polifusibile radiale 1,1 A", "MF-R110", 1, 0.15, "LCSC",
+     "https://www.lcsc.com/product-detail/C208481.html",
+     "LCSC C208481, Bourns, 0,16 USD."),
+    ("C1", "Elettrolitico 470 uF 10 V, Ø6,3 x 11 mm, 105 C", "10YXJ470M6.3X11", 1, 0.07, "LCSC",
+     "https://www.lcsc.com/product-detail/C432359.html",
+     "LCSC C432359, Rubycon YXJ, 0,07 USD. Entra nel footprint da 6,3."),
+    ("J2 J3 J4 J5 J8 J9", "Morsetto a vite 2 vie, passo 5,0 mm", "KF301-5.0-2P", 6, 0.0938, "LCSC",
+     "https://www.lcsc.com/product-detail/C474881.html",
+     "LCSC C474881, 0,10 USD. JLCPCB li sposta fuori dai pad, quindi si saldano a mano."),
+    ("J6, J7", "Morsetto a vite 3 vie, passo 5,0 mm", "KF301-5.0-3P", 3, 0.1288, "LCSC",
+     "https://www.lcsc.com/product-detail/C474882.html",
+     "LCSC C474882, 0,14 USD. 1 per J6 più 2 affiancati al posto del 6 vie di J7, che non esiste a catalogo."),
     ("K1-K6", "Relè Finder serie 32, 1 NA 6 A, bobina 5 V", "32.21.7.005.4300", 6, 4.99, "Cariati",
      "https://www.cariatielettronica.eu/it/5v/7784-rele-322170054300-bobina-5v-dc-spst-6a-30vdc-250vac-4-pin-finder-finder-7427066581251.html",
-     "10 pezzi disponibili, ne servono 6. Non è nel catalogo LCSC, per questo si salda a mano."),
+     "10 pezzi disponibili, ne servono 6. Non è nel catalogo LCSC."),
     ("J1", "Connettore femmina 2x20, passo 2,54, corpo 8,5 mm", "2x20 femmina", 1, 14.99, "Amazon",
      "https://www.amazon.it/dp/B0G1RWFBCJ",
      "Confezione da 5 pezzi, se ne usa 1. Deve avere il corpo da 8,5 mm."),
-    ("J7", "Morsetto a vite 3 vie, passo 5,0 mm (due pezzi affiancati)", "KF301-5.0-3P", 2, 0.14, "LCSC",
-     "https://www.lcsc.com/product-detail/C474882.html",
-     "Il 6 vie 5,0 mm non esiste a catalogo: due blocchi da 3 occupano gli stessi 6 pad. Da 13,39 EUR "
-     "esiste anche un lotto KF301 su Amazon, se preferisci evitare la spedizione LCSC."),
 ]
 
 # minuteria per montare scheda e case: prezzi non verificati
