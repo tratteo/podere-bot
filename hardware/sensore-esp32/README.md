@@ -35,7 +35,7 @@ python hardware\scripts\check-stl.py esp32-sensor-tray.stl esp32-sensor-lid.stl
 
 - Il modulo si fissa con **quattro distanziali M2,5 × 10 femmina-femmina** in nylon, uno per foro,
   appoggiati in quattro sedi esagonali da 0,5 mm nel fondo (la sede esagonale impedisce al
-  distanziale di girare mentre avviti), e **quattro viti M2,5 × 6** dall'alto con rondella.
+  distanziale di girare mentre avviti), e **quattro viti M2,5 × 8** (o × 6) dall'alto con rondella.
   La scheda sta 11,5 mm sopra la base esterna, cioè 9,5 sopra il fondo interno, quindi i pin
   maschi interi (8,5 mm) non toccano.
 - La scheda **entra dall'alto, a coperchio aperto**: le quattro colonne alte ai lati servono solo alle
@@ -86,7 +86,7 @@ segnala come parete sottile.
 3. Infilare i quattro distanziali nelle sedi esagonali del fondo.
 4. Appoggiare la scheda sui distanziali dall'alto, a coperchio aperto: scende fra le quattro colonne
    con 0,6 mm di gioco per lato, e la USB-C deve guardare la tacca, aperta verso l'alto.
-5. Quattro viti M2,5 × 6 con rondella dall'alto nei distanziali, senza stringere: il nylon spanato
+5. Quattro viti M2,5 × 8 con rondella dall'alto nei distanziali, senza stringere: il nylon spanato
    non tiene più.
 6. Chiudere con le quattro viti M2,5 × 8 nelle colonne del corpo.
 
@@ -106,11 +106,11 @@ Due file, un pezzo per file, unità millimetri:
 | `esp32-sensor-tray.stl` | corpo, si stampa sul fondo | 12,2 cm³ |
 | `esp32-sensor-lid.stl` | coperchio, si stampa sulla faccia esterna | 6,6 cm³ |
 
-- **Il case sta dentro casa, quindi va bene la resina**, meglio una tenace (8001 o 9600) che una
-  standard: le viti autofilettanti sono il punto in cui la resina fragile si crepa. Il **PA12
-  (MJF)** resta la scelta più robusta se il prezzo non pesa; all'aperto serve comunque, perché la
-  resina al sole ingiallisce e con il freddo diventa fragile.
-- Pareti da 2 mm, dettaglio più sottile 1,2 mm. Con MJF non serve nessun supporto; in resina JLC
+- Materiale scelto: nylon **SLS 3201PA-F**, il più economico dei preventivi; le viti in acciaio del
+  coperchio filettano bene nel PA12. Dentro casa va bene anche una resina tenace (8001 o 9600), ma le
+  viti nelle colonne sono il punto in cui la resina fragile si crepa. All'aperto la resina no: al
+  sole ingiallisce e con il freddo diventa fragile.
+- Pareti da 2 mm, dettaglio più sottile 1,2 mm. Con SLS e MJF non serve nessun supporto; in resina JLC
   aggiunge i supporti alle sporgenze (tacca USB e collare) e li toglie. Il coperchio non ha incassi
   per le teste delle viti: un incasso da 5 mm lasciava 0,6 mm fra incasso e bordo, che il controllo
   di JLC3DP segnala come parete sottile.
@@ -126,7 +126,7 @@ Due file, un pezzo per file, unità millimetri:
 | 1 | Sonda DS18B20 su cavo da 60 cm, tre fili | foro Ø5 lato sonda, fascetta sulle colonnine |
 | 1 | Resistenza 4,7 kΩ | pull-up dei dati verso 3,3 V, dentro il case |
 | 4 | Distanziale M2,5 × 10 femmina-femmina, nylon (kit) | sotto la scheda, nelle sedi del fondo |
-| 4 | Vite M2,5 × 6 + rondella (kit) | dall'alto, scheda nei distanziali |
+| 4 | Vite M2,5 × 8 + rondella (kit) | dall'alto, scheda nei distanziali |
 | 4 | Vite M2,5 × 8 in acciaio | coperchio nelle colonne del corpo |
 | 2 | Tasselli e viti da 4 mm | alette di fissaggio |
 | 1 | Alimentatore USB-C 5 V | fuori dal case, spina nella tacca |
