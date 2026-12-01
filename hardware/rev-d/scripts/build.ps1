@@ -135,8 +135,9 @@ if ($Gerbers) {
     $gerberDir = Join-Path $fabDir 'gerber'
     if (Test-Path $gerberDir) { Remove-Item -Recurse -Force $gerberDir }
     New-Item -ItemType Directory -Force -Path $gerberDir | Out-Null
+    # F.Paste e B.Paste servono a JLCPCB per lo stencil del montaggio SMD (R1-R8 stanno sul lato B)
     Invoke-KicadCli @('pcb', 'export', 'gerbers', '--subtract-soldermask',
-        '--layers', 'F.Cu,B.Cu,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts',
+        '--layers', 'F.Cu,B.Cu,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,F.Paste,B.Paste,Edge.Cuts',
         '--output', $gerberDir, $board)
     Invoke-KicadCli @('pcb', 'export', 'drill', '--excellon-separate-th',
         '--generate-map', '--map-format', 'gerberx2',
