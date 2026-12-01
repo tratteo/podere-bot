@@ -25,10 +25,10 @@
   parete sinistra, davanti all'unico lato del volume fra Pi e scheda libero da prese e spine: l'aria
   fresca entra qui, passa sopra il processore ed esce dalle feritoie di dietro e del coperchio. La
   micro-SD si cambia aprendo il case.
-- **Foro di J10 più alto.** Il connettore Dupont su J10 arriva a z 36,7; con il foro centrato a
-  z 25,2 il cavetto doveva fare un giro a U in 3,5 mm. Ora il foro va da z 29 a 37 (sopra restano
-  3 mm di parete): il cavetto esce in alto dal Dupont, piega di 90 gradi e in 17 mm scende di circa
-  3 mm fino al foro.
+- **Foro di J10 più alto e sotto il labbro.** Il connettore Dupont su J10 arriva a z 36,7; con il
+  foro centrato a z 25,2 il cavetto doveva fare un giro a U in 3,5 mm. Ora il foro va da z 27,5 a
+  35,5: il cavetto esce in alto dal Dupont, piega di 90 gradi e in 17 mm scende di circa 5 mm fino al
+  foro, e la flangia del passacavo (Ø11-13) resta sotto il labbro del coperchio (z 38,2).
 - **Pilastrino sotto la sporgenza sinistra.** La scheda sporge di 18,5 mm a sinistra dei distanziali,
   con J7 sul bordo, e stringendo le viti dei morsetti si flette. Il pilastrino Ø5 va dal fondo al
   piano inferiore della scheda (z 18,6) in scheda x 8,5, y 28. Il punto chiesto, x 9, y 23, non era
@@ -37,8 +37,8 @@
   metà fra i due distanziali di sinistra (y 3,5 e 52,5).
 - **Angoli interni raggiati.** Con il vano a spigolo vivo e l'esterno raggiato di 3 mm la parete agli
   angoli scendeva a 1,59 mm; con un raggio interno di 1 mm, concentrico, torna a 2,0. Il labbro del
-  coperchio ha gli angoli esterni raggiati di 0,7 mm, altrimenti agli angoli il gioco scenderebbe da
-  0,3 a 0,01 mm; per il resto il labbro è invariato.
+  coperchio ha gli angoli esterni raggiati di 0,6 mm, concentrico con il vano, così il gioco resta
+  0,4 mm anche agli angoli; per il resto il labbro è invariato.
 - **Appoggi del Pi Ø6** invece di Ø7, la piazzola libera attorno ai fori del Pi; foro vite Ø2,8.
 - **Segno di verso sul coperchio.** `FRONTE` fra due frecce verso il lato dei morsetti J2-J5, inciso
   0,6 mm sulla faccia esterna: in rilievo non si potrebbe stampare, perché quella faccia sta sul
@@ -68,7 +68,7 @@ quegli ingombri valgono le scatole di `part="assembly"`.
 | Voce | Valore |
 |---|---|
 | Ingombro esterno | 121,0 × 70,2 × 40,0 mm (con le alette di fissaggio 144,4 × 70,2), misurato sull'STL |
-| Altezza montata | 42,6 mm (coperchio a z 40,2 + piastra 2,4), più le teste delle viti del coperchio; quelle dal fondo stanno nelle sedi da Ø5,5 × 2 mm |
+| Altezza montata | 42,6 mm (coperchio a z 40,2 + piastra 2,4), più le teste delle viti del coperchio; quelle dal fondo stanno nelle sedi da Ø5,5 × 2,3 mm |
 | Vano interno | 117,0 × 66,2 mm, angoli raggiati di 1 mm, parete 2 mm anche agli angoli (1,997 misurato sull'STL), fondo 3 mm; coperchio 121,0 × 70,2 × 4,39 (piastra 2,4 + labbro) |
 | Piano della scheda | z 18,6 mm dal fondo (3 di fondo + 3 di appoggi Ø6 + 1,6 di Pi + 11 di distanziali) |
 | Pilastrino | Ø5 da z 3 a 18,6, sotto la scheda in x 8,5, y 28 (case x 24,5, y 38) |
@@ -85,19 +85,21 @@ quegli ingombri valgono le scatole di `part="assembly"`.
 | Destro (x = 121) | USB 2×2 (32 × 17), Ethernet (16 × 15) | a livello del Pi |
 | Destro | feritoia 41,5 × 6,5 mm da z 26,1 a 32,6 | da lì escono i cavi di J6, J8 e J9, che passano sopra le prese USB (alte 16 mm); fra il taglio delle USB (fino a z 24,1) e la feritoia resta una costola di 2 mm |
 | Sinistro (x = 0) | 4 feritoie 3 × 10 mm, da z 6 a 16 | ingresso dell'aria sotto la sporgenza della scheda (case y 26,75..49,25), al posto dello sportello della micro-SD |
-| Sinistro | due fori Ø 8 con passacavo | cavo di J7 (y 43,1, z 22,2..30,2) e cavetto Dupont di J10 (y 18,6, z 29..37) |
+| Sinistro | due fori Ø 8 con passacavo | cavo di J7 (y 43,1, z 22,2..30,2) e cavetto Dupont di J10 (y 18,6, z 27,5..35,5) |
 | Dietro (y = 70,2) | 8 feritoie 3 × 10 mm, da z 21,2 a 31,2 | sopra il piano della scheda, case x 43..91,5 (scheda x 27..75,5) |
 | Coperchio | 7 feritoie 2,4 × 41,8 mm | sopra i sei relè |
 | Coperchio | `FRONTE` e due frecce incisi 0,6 mm | sulla faccia esterna, verso il lato dei morsetti J2-J5 |
 
 ## Stampa
 
-Dove va: il case sta **all'interno** (locale tecnico o casa), non al sole. Per questo basta l'ABS;
-l'ASA serve solo se un giorno finisce all'aperto. La resina no: a 121 × 70 mm con pareti da 2 mm e
+Dove va: il case sta **all'interno** (locale tecnico o casa), non al sole. Il materiale scelto è il
+**PA12 (MJF)**: non richiede supporti, non si imbarca e le viti tengono. In FDM l'alternativa è
+l'ABS (o l'ASA se un giorno finisce all'aperto); la resina no: a 121 × 70 mm con pareti da 2 mm e
 viti autofilettanti è troppo fragile.
 
-PETG. Il corpo si stampa sul fondo, il coperchio sulla faccia esterna con il labbro in alto. Servono
-supporti solo dentro tre aperture, dove il tetto è un ponte lungo:
+Il corpo si stampa sul fondo, il coperchio sulla faccia esterna con il labbro in alto. Con MJF non
+serve nessun supporto. Se lo stampi in FDM, servono supporti solo dentro tre aperture, dove il tetto
+è un ponte lungo:
 
 - la finestra dei morsetti J2-J5, 52 mm, tetto a z 31,2;
 - la feritoia destra sopra le prese USB, 41,5 mm, tetto a z 32,6;
@@ -116,7 +118,7 @@ Le feritoie da 3 mm, i fori tondi e il pilastrino non ne hanno bisogno.
 | Modello di controllo | relè a x 24,5 e 47,6, F1 alto 4 mm e fuori posto | colonna destra dei relè a x 46,6, J6/J8/J9 a x 67,6..76,5, F1 sui suoi piedini e alto 14 mm |
 | Dietro | 8 feritoie 3 × 8 fra Pi e scheda | 8 feritoie 3 × 10 sopra la scheda, da z 21,2 |
 | Sinistro, in basso | sportello micro-SD | 4 feritoie d'ingresso 3 × 10 e un pilastrino Ø5 sotto la scheda |
-| Foro di J10 | centro z 25,2 | centro z 33 |
+| Foro di J10 | centro z 25,2 | centro z 31,5 |
 | Appoggi del Pi e angoli | appoggi Ø7, vano a spigolo vivo (parete 1,59 agli angoli) | appoggi Ø6, raggio interno 1 mm (parete 2,0) |
 | Coperchio | senza verso | `FRONTE` inciso verso i morsetti J2-J5 |
 
@@ -129,7 +131,8 @@ vanno provati:
   8 mm dentro la parete;
 - il passaggio dei fili dei morsetti J2-J5 attraverso la finestra del fronte;
 - il cavo di J7 e il cavetto di J10 nei due fori da 8 mm del lato sinistro: il cavetto di J10 deve
-  piegare nei 3,5 mm fra il Dupont e il coperchio e passare sotto il labbro (z 38,2);
+  piegare nei 3,5 mm fra il Dupont e il coperchio e la flangia del passacavo deve restare sotto il
+  labbro (z 38,2);
 - i cavi di J6, J8 e J9 nella feritoia destra, sopra le prese USB;
 - la tenuta del coperchio con i distanziali da 20 mm, e il labbro con gli angoli raggiati;
 - il pilastrino sotto la scheda: deve toccarla senza incurvarla (le tolleranze di Pi e distanziali

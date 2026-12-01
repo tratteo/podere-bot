@@ -45,6 +45,23 @@ poggia su quattro appoggi da 3 mm sopra un fondo da 3 mm.
 - Stampe senza supporti: il corpo sul fondo, il coperchio sulla faccia esterna con il labbro in alto.
 - Etichetta incisa o adesiva con `PODEREBOT`, la revisione e la mappa dei morsetti.
 
+## Case del nodo sonda ESP32 (stampato)
+
+Contenitore del nodo che legge la DS18B20 e manda la temperatura al bot via Wi-Fi: modulo ESP32 da
+52 × 28 mm con fori, alimentato dalla USB-C.
+
+| Elemento | Misura |
+|----------|--------|
+| Esterno | 60 × 40 × 21,9 mm (con alette 61,5 × 50) |
+| Cavità | 56 × 36 × 17,1 mm |
+| Modulo | su 4 distanziali M2,5 × 10 a z = 11,5 mm, 9,5 mm sotto per i pin maschi |
+| Aperture | USB-C 11 × 4,5 sul lato +x; cavo sonda Ø5 con collare sul lato -x |
+| Chiusura | quattro viti M2,5 × 8 autofilettanti, niente incastri |
+
+Il modulo si avvita ai distanziali con quattro M2,5 × 6 dall'alto; il passo dei fori (`hole_dx`,
+`hole_dy`) è una quota del modello e va misurato sulla scheda. Dettagli, montaggio e note per JLC3DP
+in `hardware/sensore-esp32/README.md`.
+
 ## Scatola a muro per le luci e la caldaia (commerciale)
 
 Non si stampa: il 230 V, i 260 V in continua del termostato e i 13 W da smaltire chiedono un

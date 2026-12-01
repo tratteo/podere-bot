@@ -48,7 +48,7 @@ standoff_high = 20;   // M-F fra scheda e coperchio: J10 con il Dupont infilato 
 screw_clear = 2.8;    // passaggio M2,5
 lid_hole = 3.0;       // foro vite nel coperchio: 3,0 invece di 2,8, cosi' la mesh resta chiusa
 head_d = 5.5;         // sede della testa delle viti dal fondo
-head_h = 2.0;
+head_h = 2.3;         // testa DIN 7985 M2,5 alta 2,0: 0,3 di margine, cosi' non sporge dal fondo
 
 // --- case
 wall = 2.0;
@@ -71,7 +71,7 @@ play_right = 3.0;     // Pi: bordo destro (prese USB) -> parete
 lid_t = 2.4;
 lip_h = 2.0;
 lip_w = 1.6;
-fit = 0.3;            // gioco del labbro del coperchio
+fit = 0.4;            // gioco del labbro: la tolleranza MJF e' circa +/-0,3, con FDM 0,3 basta
 mark_t = 0.6;         // profondita' del segno di verso inciso sulla faccia esterna del coperchio
 cable_d = 8.0;        // fori per i cavi, con passacavo in gomma o colla a caldo
 
@@ -161,9 +161,9 @@ module left_cuts() {
     // J7 occupa y 7,1..38,7 sulla scheda: il cavo entra a meta'
     translate([-1, by(22.9), z_hat_top + 6]) rotate([0, 90, 0]) cylinder(d = cable_d, h = wall + 2);
     // J10 (puntalini +5V SIG GND) sta a y 43..51,8 e con il Dupont arriva a z 36,7: il foro va da
-    // z 29 a 37, cosi' il cavetto esce in alto dal Dupont, piega di 90 gradi e in 17 mm scende di
-    // circa 3 mm fino al foro, senza giro a U; sopra restano 3 mm di parete
-    translate([-1, by(47.4), wall_top - 3 - cable_d / 2]) rotate([0, 90, 0]) cylinder(d = cable_d, h = wall + 2);
+    // z 27,5 a 35,5, cosi' la flangia del passacavo (Ø11-13) resta sotto il labbro del coperchio
+    // (z 38,2) e il cavetto scende di 5 mm in 17 mm, senza giro a U; sopra restano 4,5 mm di parete
+    translate([-1, by(47.4), wall_top - 4.5 - cable_d / 2]) rotate([0, 90, 0]) cylinder(d = cable_d, h = wall + 2);
 }
 
 // lato di dietro (y = 0 della scheda): feritoie sopra il piano della scheda, da z 21,2 a 31,2.
@@ -198,8 +198,8 @@ module lid() {
             rounded_box(ext_x, ext_y, lid_t, r_out);
             translate([0, 0, lid_t - 0.01])
                 difference() {
-                    // angoli esterni del labbro raggiati come il vano (r_in - fit): a spigolo vivo il
-                    // gioco agli angoli scenderebbe da 0,3 a 0,01 mm
+                    // angoli esterni del labbro raggiati come il vano (r_in - fit): a spigolo vivo
+                    // il gioco agli angoli scenderebbe da 0,4 a 0,15 mm
                     translate([wall + fit, wall + fit, 0]) rounded_box(cav_x - 2 * fit, cav_y - 2 * fit, lip_h, r_in - fit);
                     translate([wall + fit + lip_w, wall + fit + lip_w, -1])
                         cube([cav_x - 2 * fit - 2 * lip_w, cav_y - 2 * fit - 2 * lip_w, lip_h + 2]);
