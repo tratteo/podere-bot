@@ -40,7 +40,9 @@ internal sealed class HeatingMonitorDaemon(
     private bool outOfBandNotified;
     private bool antifreezeNotified;
     private readonly HashSet<string> staleSensors = [];
-    private readonly HashSet<string> failedSensors = [];
+    // Failed sensor id -> location: the error report may be replaced by a reading with another id,
+    // and the recovery is still announced with the right name.
+    private readonly Dictionary<string, string> failedSensors = new(StringComparer.OrdinalIgnoreCase);
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
@@ -205,7 +207,7 @@ internal sealed class HeatingMonitorDaemon(
                 if (!freshIds.Contains(reading.Id))
                     staleSensors.Add(reading.Id);
             foreach (var reading in failed)
-                failedSensors.Add(reading.Id);
+                failedSensors[reading.Id] = reading.Location;
             return;
         }
 
@@ -217,7 +219,7 @@ internal sealed class HeatingMonitorDaemon(
                 if (!freshIds.Contains(reading.Id))
                     staleSensors.Add(reading.Id);
             foreach (var reading in failed)
-                failedSensors.Add(reading.Id);
+                failedSensors[reading.Id] = reading.Location;
             return;
         }
 
@@ -248,7 +250,7 @@ internal sealed class HeatingMonitorDaemon(
 
         foreach (var reading in failed)
         {
-            if (!failedSensors.Add(reading.Id))
+            if (!failedSensors.TryAdd(reading.Id, reading.Location))
                 continue;
 
             await bot.NotifyTopicAsync(
@@ -257,15 +259,12 @@ internal sealed class HeatingMonitorDaemon(
             );
         }
 
-        foreach (var id in failedSensors.Where(id => !failedIds.Contains(id)).ToList())
+        foreach (var (id, location) in failedSensors.Where(f => !failedIds.Contains(f.Key)).ToList())
         {
             failedSensors.Remove(id);
-            var reading = all.FirstOrDefault(r => string.Equals(r.Id, id, StringComparison.OrdinalIgnoreCase));
-            if (reading == null)
-                continue;
             await bot.NotifyTopicAsync(
                 NotificationTopic.Technical,
-                $"✅ Il sensore <b>{Encode(reading.Location)}</b> è tornato operativo."
+                $"✅ Il sensore <b>{Encode(location)}</b> è tornato operativo."
             );
         }
     }

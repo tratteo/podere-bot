@@ -144,6 +144,7 @@ internal class Api : IEndpoint
             new TemperatureReading()
             {
                 Id = body.SensorId ?? "",
+                BoardId = string.IsNullOrWhiteSpace(body.BoardId) ? null : body.BoardId.Trim(),
                 Temperature = body.Temperature ?? TemperatureReading.ErrorCelsius,
                 Timestamp = body.Timestamp is > 0
                     ? DateTime.UnixEpoch.AddSeconds(body.Timestamp.Value)

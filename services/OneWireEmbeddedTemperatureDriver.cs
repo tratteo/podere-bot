@@ -30,7 +30,7 @@ internal class OneWireEmbeddedTemperatureDriver(ILogger<OneWireEmbeddedTemperatu
 
     public void PostTemperatureReading(TemperatureReading reading)
     {
-        readings[reading.Id] = reading;
+        ExternalReadings.Store(readings, reading);
     }
 
     public async Task<float?> GetLocalTemperature(CancellationToken? token = null) => (await ProbeLocalTemperature(token)).Temperature;

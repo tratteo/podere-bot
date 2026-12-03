@@ -8,7 +8,7 @@ internal class MockTemperatureDriver(Database db) : ITemperatureDriver
 
     public void PostTemperatureReading(TemperatureReading reading)
     {
-        readings[reading.Id] = reading;
+        ExternalReadings.Store(readings, reading);
     }
 
     public async Task<float?> GetLocalTemperature(CancellationToken? token = null)

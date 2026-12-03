@@ -8,6 +8,9 @@ internal record TemperatureReading
     public required DateTime Timestamp { get; init; }
 
     public required string Id { get; init; }
+
+    /// <summary>Board that sent the reading, when it says so; groups the reports of one board.</summary>
+    public string? BoardId { get; init; }
     public required string Location { get; init; }
     public bool Informational { get; init; }
 
@@ -42,6 +45,32 @@ internal sealed record LocalTemperatureProbe
     public bool? CrcValid { get; init; }
     public string? KernelHint { get; init; }
     public string? Error { get; init; }
+}
+
+internal static class ExternalReadings
+{
+    /// <summary>
+    /// Stores a report, keyed by sensor id. A board that cannot find its probe reports under its own
+    /// MAC, a different id from its readings: when either report is an error, the new report of a
+    /// board replaces the others, so a recovered probe clears the error instead of leaving it behind.
+    /// </summary>
+    public static void Store(Dictionary<string, TemperatureReading> readings, TemperatureReading reading)
+    {
+        if (!string.IsNullOrWhiteSpace(reading.BoardId))
+        {
+            var superseded = readings
+                .Values.Where(r =>
+                    r.Id != reading.Id
+                    && string.Equals(r.BoardId, reading.BoardId, StringComparison.OrdinalIgnoreCase)
+                    && (r.HasError || reading.HasError)
+                )
+                .Select(r => r.Id)
+                .ToList();
+            foreach (var id in superseded)
+                readings.Remove(id);
+        }
+        readings[reading.Id] = reading;
+    }
 }
 
 internal interface ITemperatureDriver
