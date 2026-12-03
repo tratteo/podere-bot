@@ -29,6 +29,10 @@ public class DatabaseSchema
     [JsonPropertyName("GateAccessUsers")]
     public List<long> GateAccessUsers { get; set; } = [];
 
+    /// <summary>Last firmware build reported by each sensor board, keyed by board id, so an update is announced once.</summary>
+    [JsonPropertyName("SensorFirmware")]
+    public Dictionary<string, SensorFirmwareState> SensorFirmware { get; set; } = [];
+
     public DatabaseSchema Clone() =>
         new()
         {
@@ -39,7 +43,21 @@ public class DatabaseSchema
             BoilerActive = BoilerActive,
             ManualHeatingActive = ManualHeatingActive,
             GateAccessUsers = [.. GateAccessUsers],
+            SensorFirmware = new Dictionary<string, SensorFirmwareState>(SensorFirmware),
         };
+}
+
+/// <summary>Firmware a sensor board last reported, and the build it rolled back from, if any.</summary>
+public sealed record SensorFirmwareState
+{
+    [JsonPropertyName("Build")]
+    public int Build { get; init; }
+
+    [JsonPropertyName("Location")]
+    public string Location { get; init; } = "";
+
+    [JsonPropertyName("RejectedBuild")]
+    public int? RejectedBuild { get; init; }
 }
 
 internal class Database

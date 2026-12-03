@@ -15,6 +15,9 @@ internal record TemperatureReading
     public string? Status { get; init; }
     public string? Error { get; init; }
 
+    /// <summary>Firmware build of the board that sent the reading; null for the local probe and old firmware.</summary>
+    public int? Firmware { get; init; }
+
     public bool HasError => !string.IsNullOrWhiteSpace(Status);
 }
 

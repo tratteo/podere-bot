@@ -32,6 +32,27 @@ internal record PostTemperatureBody
     /// <summary>Short error code when the sensor cannot produce a value, e.g. sensor_missing.</summary>
     public string? Status { get; init; }
     public string? Error { get; init; }
+
+    /// <summary>Firmware build running on the board. Absent on firmware that predates OTA.</summary>
+    public int? Firmware { get; init; }
+
+    /// <summary>Build the board rolled back from after a failed update, so it is not offered again.</summary>
+    public int? OtaRejected { get; init; }
+}
+
+internal record PostTemperatureResponse
+{
+    /// <summary>Null unless a newer firmware is published for this board.</summary>
+    public OtaOffer? Ota { get; init; }
+}
+
+internal record FirmwareManifestDto
+{
+    public int Build { get; init; }
+    public string? Commit { get; init; }
+    public long Size { get; init; }
+    public string Sha256 { get; init; } = "";
+    public DateTime? PublishedAtUtc { get; init; }
 }
 
 internal record TemperatureDto
@@ -43,6 +64,7 @@ internal record TemperatureDto
     public bool Informational { get; init; }
     public string? Status { get; init; }
     public string? Error { get; init; }
+    public int? Firmware { get; init; }
 }
 
 internal record GetTemperaturesResponse
@@ -95,10 +117,12 @@ internal record GetHealthResponse
 
 internal class Api : IEndpoint
 {
-    public static async Task<Results<Ok, BadRequest>> PostTemperature(
+    public static async Task<Results<Ok<PostTemperatureResponse>, BadRequest>> PostTemperature(
         PostTemperatureBody body,
         ILogger<Program> logger,
-        ITemperatureDriver temperatureDriver
+        ITemperatureDriver temperatureDriver,
+        FirmwareStore firmware,
+        SensorFirmwareTracker firmwareTracker
     )
     {
         var status = string.IsNullOrWhiteSpace(body.Status) ? null : body.Status.Trim();
@@ -120,11 +144,51 @@ internal class Api : IEndpoint
                 Informational = body.Informational || status != null,
                 Status = status,
                 Error = status == null ? null : string.IsNullOrWhiteSpace(body.Error) ? status : body.Error.Trim(),
+                Firmware = body.Firmware,
             }
         );
 
+        var boardId = string.IsNullOrWhiteSpace(body.BoardId) ? body.SensorId! : body.BoardId;
+        firmwareTracker.Observe(boardId, body.Location!, body.Firmware, body.OtaRejected);
+
+        var offer = firmware.OfferFor(body.Firmware, body.OtaRejected);
+        if (offer != null)
+            logger.LogInformation(
+                "offering firmware build {b} to {board} (running {r})",
+                offer.Build,
+                boardId,
+                body.Firmware
+            );
+
         await Task.CompletedTask;
-        return TypedResults.Ok();
+        return TypedResults.Ok(new PostTemperatureResponse { Ota = offer });
+    }
+
+    public static IResult GetFirmware(FirmwareStore firmware)
+    {
+        var release = firmware.Current();
+        if (release == null)
+            return TypedResults.NotFound();
+
+        return TypedResults.Ok(
+            new FirmwareManifestDto
+            {
+                Build = release.Build,
+                Commit = release.Commit,
+                Size = release.Size,
+                Sha256 = release.Sha256,
+                PublishedAtUtc = release.PublishedAtUtc,
+            }
+        );
+    }
+
+    public static IResult GetFirmwareBinary(FirmwareStore firmware)
+    {
+        var release = firmware.Current();
+        if (release == null)
+            return TypedResults.NotFound();
+
+        return TypedResults.PhysicalFile(release.BinaryPath, "application/octet-stream", FirmwareStore.BinaryName);
     }
 
     public static async Task<Results<Ok<GetStatusResponse>, BadRequest>> GetStatus(ILogger<Program> logger)
@@ -179,6 +243,7 @@ internal class Api : IEndpoint
                         Informational = r.Informational,
                         Status = r.Status,
                         Error = r.Error,
+                        Firmware = r.Firmware,
                     })
                     .ToList(),
             }
@@ -261,5 +326,15 @@ internal class Api : IEndpoint
         group.MapGet("/heating", GetHeating).WithName("heating").WithDescription("Heating state and program");
 
         group.MapGet("/gates", GetGates).WithName("gates").WithDescription("Gate access window and rate limit");
+
+        group
+            .MapGet("/firmware/esp32", GetFirmware)
+            .WithName("firmware")
+            .WithDescription("Manifest of the sensor firmware published for OTA updates");
+
+        group
+            .MapGet("/firmware/esp32/firmware.bin", GetFirmwareBinary)
+            .WithName("firmware-binary")
+            .WithDescription("Sensor firmware binary, verified against its manifest");
     }
 }

@@ -58,6 +58,8 @@ builder.Services.AddSingleton<ModelPricing>();
 builder.Services.AddSingleton<UsageTracker>();
 builder.Services.AddSingleton<GateAccessService>();
 builder.Services.AddSingleton<HealthService>();
+builder.Services.AddSingleton<FirmwareStore>();
+builder.Services.AddSingleton<SensorFirmwareTracker>();
 
 builder.Services.AddSingleton<PanelStore>();
 builder.Services.AddSingleton<NotificationLog>();

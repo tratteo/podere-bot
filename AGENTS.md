@@ -53,7 +53,9 @@ All endpoints are restricted to local network (192.168.x.x, 127.0.0.1). Binds to
 | GET | `/api/temperatures` | Local probe, external readings and the operational average |
 | GET | `/api/heating` | Operative temperature, boiler state, program intervals, antifreeze threshold |
 | GET | `/api/gates` | Access window, users who had access, rate limit settings |
-| POST | `/api/temperature` | Accept external sensor readings, or an error report with `temperature: null`, `status` and `error` (missing `timestamp` falls back to the server UTC clock) |
+| POST | `/api/temperature` | Accept external sensor readings, or an error report with `temperature: null`, `status` and `error` (missing `timestamp` falls back to the server UTC clock). Answers `{ "ota": … }` with an update offer when a newer sensor firmware is published |
+| GET | `/api/firmware/esp32` | Manifest of the published sensor firmware (build, commit, size, sha256), 404 when none is valid |
+| GET | `/api/firmware/esp32/firmware.bin` | The sensor firmware binary, served only while it matches its manifest |
 
 API endpoints auto-register via `IEndpoint` reflection (same pattern as commands). `install.sh` generates `API_TOKEN` into `.env` when missing, so on a real deployment every `/api/*` and `/mcp` request must send it in the `X-Api-Token` header (compared in constant time); the watchdog reads the same value. Clearing the value disables the requirement and leaves the local-network restriction as the only guard.
 
@@ -86,6 +88,12 @@ Heating program format: `hh:mm-hh:mm@temp/hh:mm-hh:mm@temp` (24h). `HeatingProgr
 Antifreeze (`Heating:Antifreeze`) runs before the program: below `ThresholdCelsius` (default 5 °C) the boiler is forced on regardless of the program, of its suspension and of a manual switch-off, and it releases only above the threshold plus 0.5 °C of hysteresis. Antifreeze notifications are rate-limited by `Heating:Antifreeze:NotifyCooldownMinutes` (default 15), and boiler on/off notifications are suppressed when the change is antifreeze-driven. The monitor treats its first observation of boiler, temperature, local sensor and external sensors as a baseline, so the boot state is not re-announced.
 
 `HeatingMonitorDaemon` only observes and notifies, never actuates: boiler state changes, a boiler running longer than `Heating:BoilerAlert:MaxContinuousHours`, the operative temperature leaving `Heating:TemperatureBand`, and stale external sensors all produce topic notifications with one message per episode. The stale and recovery window is `Heating:SensorAlertMinutes` (10 minutes), independent from the 60-second freshness (`TempSensorsToleranceSeconds`) used by the operational average. External sensors can also post an error report (`temperature: null`, `status`, `error`); it is informational, excluded from the average, shown as an error in the panel sensors and announced once per episode.
+
+## Sensor firmware (OTA)
+
+The ESP32 sensor nodes (`esp32_thermal_sensor`, sibling project) update themselves from the Pi. Their `scripts/publish.ps1` builds the firmware and copies `firmware.bin` and `firmware.json` (build, commit, size, sha256) into `firmware/esp32/` in the content root, gitignored and kept across `install.sh`. The build number is the git commit count of the firmware repository. `FirmwareStore` offers a release only while the binary on disk matches the size and SHA-256 of the manifest, so a half-copied file is never handed out.
+
+Every reading carries `firmware` (the running build) and, after a failed update, `otaRejected`. `POST /api/temperature` answers with an `ota` offer (build, size, sha256, download path) when the published build is newer than the running one and is not the rejected one; a board that sends no `firmware` predates OTA and is never offered anything. The node installs into its inactive app slot and must get a reading accepted in the first boot of the new build, otherwise the bootloader rolls back. `SensorFirmwareTracker` keeps the last build of each board (keyed by `boardId`) in `db.json` under `SensorFirmware`: a higher build announces the completed update on the `technical` topic with the sensor location and the new build, a new `otaRejected` announces the rollback, and the first report of a board is only a baseline. Notifications are sent in the background so the sensor gets its response at once.
 
 ## Notifications
 

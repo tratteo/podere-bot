@@ -20,6 +20,8 @@ update.sh
 panel.sh
 panel-pair.sh
 update-state.json
+# Sensor firmware published for OTA by the ESP32 project's publish script
+firmware/
 .install-state
 .update.lock
 build.next/

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "references": {
+    "esp32-thermal-sensor": {
+      "path": "~/Documents/Progetti/dev/iot/esp32_thermal_sensor",
+      "description": "Nodo sonda ESP32 (PlatformIO, esp32dev) per PodereBot: legge una DS18B20 e manda una lettura a POST /api/temperature, poi va in deep sleep. Use for the external sensor node, its payload format and its local config (lib/config_local.h: WIFI_SERVER_URL with the server IP, since the ESP32 cannot resolve mDNS, and WIFI_API_TOKEN)."
+    }
+  },
+  "permissions": [
+    {
+      "resource": "*/Documents/Progetti/dev/iot/esp32_thermal_sensor/**",
+      "effect": "allow",
+      "action": "*"
+    }
+  ]
+}
