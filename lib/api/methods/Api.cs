@@ -32,15 +32,26 @@ internal record PostTemperatureBody
     /// <summary>Short error code when the sensor cannot produce a value, e.g. sensor_missing.</summary>
     public string? Status { get; init; }
     public string? Error { get; init; }
+}
 
-    /// <summary>Firmware build running on the board. Absent on firmware that predates OTA.</summary>
+/// <summary>A sensor board asking whether a newer firmware is published. Independent from the readings.</summary>
+internal record FirmwareCheckBody
+{
+    [Required]
+    public string? BoardId { get; init; }
+
+    /// <summary>Name used in the notifications; the board id when missing.</summary>
+    public string? Location { get; init; }
+
+    /// <summary>Firmware build running on the board.</summary>
+    [Required]
     public int? Firmware { get; init; }
 
     /// <summary>Build the board rolled back from after a failed update, so it is not offered again.</summary>
     public int? OtaRejected { get; init; }
 }
 
-internal record PostTemperatureResponse
+internal record FirmwareCheckResponse
 {
     /// <summary>Null unless a newer firmware is published for this board.</summary>
     public OtaOffer? Ota { get; init; }
@@ -64,7 +75,6 @@ internal record TemperatureDto
     public bool Informational { get; init; }
     public string? Status { get; init; }
     public string? Error { get; init; }
-    public int? Firmware { get; init; }
 }
 
 internal record GetTemperaturesResponse
@@ -117,12 +127,10 @@ internal record GetHealthResponse
 
 internal class Api : IEndpoint
 {
-    public static async Task<Results<Ok<PostTemperatureResponse>, BadRequest>> PostTemperature(
+    public static async Task<Results<Ok, BadRequest>> PostTemperature(
         PostTemperatureBody body,
         ILogger<Program> logger,
-        ITemperatureDriver temperatureDriver,
-        FirmwareStore firmware,
-        SensorFirmwareTracker firmwareTracker
+        ITemperatureDriver temperatureDriver
     )
     {
         var status = string.IsNullOrWhiteSpace(body.Status) ? null : body.Status.Trim();
@@ -144,12 +152,23 @@ internal class Api : IEndpoint
                 Informational = body.Informational || status != null,
                 Status = status,
                 Error = status == null ? null : string.IsNullOrWhiteSpace(body.Error) ? status : body.Error.Trim(),
-                Firmware = body.Firmware,
             }
         );
 
-        var boardId = string.IsNullOrWhiteSpace(body.BoardId) ? body.SensorId! : body.BoardId;
-        firmwareTracker.Observe(boardId, body.Location!, body.Firmware, body.OtaRejected);
+        await Task.CompletedTask;
+        return TypedResults.Ok();
+    }
+
+    public static Ok<FirmwareCheckResponse> CheckFirmware(
+        FirmwareCheckBody body,
+        ILogger<Program> logger,
+        FirmwareStore firmware,
+        SensorFirmwareTracker firmwareTracker
+    )
+    {
+        var boardId = body.BoardId!.Trim();
+        var location = string.IsNullOrWhiteSpace(body.Location) ? boardId : body.Location.Trim();
+        firmwareTracker.Observe(boardId, location, body.Firmware, body.OtaRejected);
 
         var offer = firmware.OfferFor(body.Firmware, body.OtaRejected);
         if (offer != null)
@@ -160,8 +179,7 @@ internal class Api : IEndpoint
                 body.Firmware
             );
 
-        await Task.CompletedTask;
-        return TypedResults.Ok(new PostTemperatureResponse { Ota = offer });
+        return TypedResults.Ok(new FirmwareCheckResponse { Ota = offer });
     }
 
     public static IResult GetFirmware(FirmwareStore firmware)
@@ -243,7 +261,6 @@ internal class Api : IEndpoint
                         Informational = r.Informational,
                         Status = r.Status,
                         Error = r.Error,
-                        Firmware = r.Firmware,
                     })
                     .ToList(),
             }
@@ -326,6 +343,12 @@ internal class Api : IEndpoint
         group.MapGet("/heating", GetHeating).WithName("heating").WithDescription("Heating state and program");
 
         group.MapGet("/gates", GetGates).WithName("gates").WithDescription("Gate access window and rate limit");
+
+        group
+            .MapPost("/firmware/esp32/check", CheckFirmware)
+            .WithName("firmware-check")
+            .WithDescription("A sensor board reports its build and gets an update offer when a newer one is published")
+            .Validate<FirmwareCheckBody>();
 
         group
             .MapGet("/firmware/esp32", GetFirmware)

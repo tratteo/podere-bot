@@ -200,7 +200,7 @@ The panel keeps working when Telegram is down: `/api/health` reports the core (d
 
 ### API
 
-`GET /api/status`, `/api/temperatures`, `/api/heating`, `/api/gates`, `/api/health`, `/api/firmware/esp32` (sensor firmware manifest and binary, for OTA); `POST /api/temperature`, which answers with an update offer when a newer sensor firmware is published. `/api/health` answers 200 while the core (the writable database) is healthy and reports Telegram separately as `telegramOk`; it is what the systemd watchdog checks, so a Telegram outage never restarts the bot.
+`GET /api/status`, `/api/temperatures`, `/api/heating`, `/api/gates`, `/api/health`, `/api/firmware/esp32` (sensor firmware manifest and binary, for OTA); `POST /api/temperature`, `/api/firmware/esp32/check` (a sensor board reports its build and gets an update offer when a newer firmware is published). `/api/health` answers 200 while the core (the writable database) is healthy and reports Telegram separately as `telegramOk`; it is what the systemd watchdog checks, so a Telegram outage never restarts the bot.
 
 `install.sh` generates `API_TOKEN` in `.env` when it is missing, and the app then requires the `X-Api-Token` header on every `/api/*` and `/mcp` request. Clear the value in `.env` only if you deliberately want the local-network restriction to be the only guard.
 
