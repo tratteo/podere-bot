@@ -40,9 +40,13 @@
   coperchio ha gli angoli esterni raggiati di 0,6 mm, concentrico con il vano, così il gioco resta
   0,4 mm anche agli angoli; per il resto il labbro è invariato.
 - **Appoggi del Pi Ø6** invece di Ø7, la piazzola libera attorno ai fori del Pi; foro vite Ø2,8.
-- **Segno di verso sul coperchio.** `FRONTE` fra due frecce verso il lato dei morsetti J2-J5, inciso
-  0,6 mm sulla faccia esterna: in rilievo non si potrebbe stampare, perché quella faccia sta sul
-  piatto.
+- **Segno di verso sul coperchio.** Tre frecce verso il lato dei morsetti J2-J5, incise 0,6 mm sulla
+  faccia esterna: in rilievo non si potrebbe stampare, perché quella faccia sta sul piatto. La
+  scritta `FRONTE` è stata tolta: fra le lettere restavano lamelle di nylon da 0,1-0,7 mm, che
+  JLC3DP segnala come pareti sotto 0,8 mm.
+- **Sede delle teste dal fondo 2,0 mm.** Con 2,3 il bordo della sede (Ø5,5) restava a 0,74 mm dal
+  pavimento fuori dall'appoggio Ø6, sotto la soglia di 0,8 di JLC3DP; con 2,0 sono 1,03 mm, e la
+  testa a croce ISO 7045 M2,5 del kit (Ø5,0 × 1,75) resta comunque dentro.
 
 Il montaggio:
 
@@ -82,7 +86,7 @@ quegli ingombri valgono le scatole di `part="assembly"`.
 | Voce | Valore |
 |---|---|
 | Ingombro esterno | 121,0 × 70,2 × 40,0 mm (con le alette di fissaggio 144,4 × 70,2), misurato sull'STL |
-| Altezza montata | 42,6 mm (coperchio a z 40,2 + piastra 2,4), più le teste delle viti del coperchio; quelle dal fondo stanno nelle sedi da Ø5,5 × 2,3 mm |
+| Altezza montata | 42,6 mm (coperchio a z 40,2 + piastra 2,4), più le teste delle viti del coperchio; quelle dal fondo stanno nelle sedi da Ø5,5 × 2,0 mm |
 | Vano interno | 117,0 × 66,2 mm, angoli raggiati di 1 mm, parete 2 mm anche agli angoli (1,997 misurato sull'STL), fondo 3 mm; coperchio 121,0 × 70,2 × 4,39 (piastra 2,4 + labbro) |
 | Piano della scheda | z 18,6 mm dal fondo (3 di fondo + 3 di appoggi Ø6 + 1,6 di Pi + 11 di distanziali) |
 | Pilastrino | Ø5 da z 3 a 18,6, sotto la scheda in x 8,5, y 28 (case x 24,5, y 38) |
@@ -102,7 +106,7 @@ quegli ingombri valgono le scatole di `part="assembly"`.
 | Sinistro | due fori Ø 8 con passacavo | cavo di J7 (y 43,1, z 22,2..30,2) e cavetto Dupont di J10 (y 18,6, z 27,5..35,5) |
 | Dietro (y = 70,2) | 8 feritoie 3 × 10 mm, da z 21,2 a 31,2 | sopra il piano della scheda, case x 43..91,5 (scheda x 27..75,5) |
 | Coperchio | 7 feritoie 2,4 × 41,8 mm | sopra i sei relè |
-| Coperchio | `FRONTE` e due frecce incisi 0,6 mm | sulla faccia esterna, verso il lato dei morsetti J2-J5 |
+| Coperchio | tre frecce incise 0,6 mm | sulla faccia esterna, verso il lato dei morsetti J2-J5 |
 
 ## Stampa
 
@@ -134,7 +138,7 @@ Le feritoie da 3 mm, i fori tondi e il pilastrino non ne hanno bisogno.
 | Sinistro, in basso | sportello micro-SD | 4 feritoie d'ingresso 3 × 10 e un pilastrino Ø5 sotto la scheda |
 | Foro di J10 | centro z 25,2 | centro z 31,5 |
 | Appoggi del Pi e angoli | appoggi Ø7, vano a spigolo vivo (parete 1,59 agli angoli) | appoggi Ø6, raggio interno 1 mm (parete 2,0) |
-| Coperchio | senza verso | `FRONTE` inciso verso i morsetti J2-J5 |
+| Coperchio | senza verso | tre frecce incise verso i morsetti J2-J5 |
 
 ## Da verificare
 

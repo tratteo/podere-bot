@@ -48,7 +48,9 @@ standoff_high = 20;   // M-F fra scheda e coperchio: J10 con il Dupont infilato 
 screw_clear = 2.8;    // passaggio M2,5
 lid_hole = 3.0;       // foro vite nel coperchio: 3,0 invece di 2,8, cosi' la mesh resta chiusa
 head_d = 5.5;         // sede della testa delle viti dal fondo
-head_h = 2.3;         // testa DIN 7985 M2,5 alta 2,0: 0,3 di margine, cosi' non sporge dal fondo
+head_h = 2.0;         // testa a croce ISO 7045 M2,5 del kit: Ø5,0 x 1,75. Con 2,3 il bordo della sede
+                      // (Ø5,5) restava a 0,74 mm dal pavimento fuori dall'appoggio Ø6 e JLC3DP lo
+                      // segnalava come parete sotto 0,8; con 2,0 sono 1,03 mm
 
 // --- case
 wall = 2.0;
@@ -210,17 +212,18 @@ module lid() {
         // feritoie sopra i sei rele': sulla scheda x 24,5..67,4 e y 10,2..46,4
         for (i = [0 : 6])
             translate([bx(26.5) + i * 6.4, ext_y - by(7.2), -1]) cube([2.4, by(7.2) - by(49), lid_t + 2]);
-        // segno di verso, inciso perche' la faccia esterna sta sul piatto: FRONTE fra due frecce che
+        // segno di verso, inciso perche' la faccia esterna sta sul piatto: tre frecce che
         // puntano al lato dei morsetti J2-J5. Disegnato in coordinate del case e specchiato in y,
         // cosi' si legge da fuori con il coperchio montato
         translate([0, ext_y, -1]) mirror([0, 1, 0]) linear_extrude(mark_t + 1) front_mark();
     }
 }
 
-// FRONTE e due frecce verso il fronte (y = 0 del case), fra i due fori di davanti del coperchio
+// tre frecce verso il fronte (y = 0 del case), fra i due fori di davanti del coperchio
 module front_mark() {
-    translate([ext_x / 2, 7]) text("FRONTE", size = 5, font = "Liberation Sans:style=Bold", halign = "center", valign = "center");
-    for (dx = [-20, 20]) translate([ext_x / 2 + dx, 0]) polygon([[-3, 9.5], [3, 9.5], [0, 4.5]]);
+    // solo frecce: la scritta FRONTE incisa lasciava fra le lettere lamelle di nylon da 0,1-0,7 mm,
+    // che JLC3DP segnala come pareti sotto 0,8
+    for (dx = [-16, 0, 16]) translate([ext_x / 2 + dx, 0]) polygon([[-4, 10.5], [4, 10.5], [0, 4]]);
 }
 
 // ---------------------------------------------------------------- controllo visivo
