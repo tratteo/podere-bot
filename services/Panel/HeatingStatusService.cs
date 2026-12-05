@@ -60,7 +60,15 @@ internal sealed class HeatingStatusService(HeatingDriver driver, Database db, IC
         if (program?.IsSuspended == true)
             alerts.Add(new HeatingAlert("program-suspended", "Programma sospeso", "Controllo manuale attivo", "heating"));
 
-        return new HeatingState(temperature, boiler, onFor, data.ManualHeatingActive, program, alerts);
+        return new HeatingState(
+            temperature,
+            boiler,
+            onFor,
+            data.IsManuallyOn(DateTime.UtcNow),
+            data.ManualHeatingUntilUtc,
+            program,
+            alerts
+        );
     }
 }
 
@@ -69,6 +77,7 @@ internal sealed record HeatingState(
     bool BoilerActive,
     TimeSpan? BoilerOnFor,
     bool Manual,
+    DateTime? ManualUntil,
     HeatingProgram? Program,
     IReadOnlyList<HeatingAlert> Alerts
 );

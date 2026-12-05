@@ -56,4 +56,28 @@ public sealed class DatabaseSchemaTests
         Assert.Single(again.HeatingProgram!.Intervals);
         Assert.Equal(30600, again.HeatingProgram.Intervals[0].ToTimestamp);
     }
+
+    [Fact]
+    public void TimedHeatingDeadlineSurvivesARoundTrip()
+    {
+        var until = new DateTime(2026, 12, 5, 18, 30, 0, DateTimeKind.Utc);
+        var schema = new DatabaseSchema { ManualHeatingUntilUtc = until };
+
+        var json = JsonSerializer.Serialize(schema);
+        var again = JsonSerializer.Deserialize<DatabaseSchema>(json)!;
+
+        Assert.Equal(until, again.ManualHeatingUntilUtc);
+        Assert.False(again.ManualHeatingActive);
+        Assert.True(again.IsManuallyOn(until.AddMinutes(-1)));
+        Assert.False(again.IsManuallyOn(until));
+    }
+
+    [Fact]
+    public void ALegacyFileHasNoTimedHeating()
+    {
+        var schema = JsonSerializer.Deserialize<DatabaseSchema>(legacyJson)!;
+
+        Assert.Null(schema.ManualHeatingUntilUtc);
+        Assert.False(schema.IsManuallyOn(DateTime.UtcNow));
+    }
 }

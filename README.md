@@ -156,6 +156,8 @@ Hardware defaults to embedded GPIO. Set `SerialPort` only if the pins are driven
 
 Antifreeze wins over the program, over its suspension and over a manual switch-off. Notifications go to the subscribers of the `technical`, `heating` and `gates` topics; subscriptions are explicit for every user, admins included.
 
+`Accendi` and `Spegni` are manual and without a deadline. The `1 h`–`4 h` buttons in `/heating` and in the panel (tool `heating_on_for`) turn the boiler on for a fixed time and let it switch itself off: the deadline is stored in `db.json` as `ManualHeatingUntilUtc`, so a deploy, a restart or a power cut keep both the intent and the time left, and the daemon switches the boiler back on if the deadline is still in the future. The program keeps the same precedence it has over a manual switch: a timed request inside an active interval is refused, and an interval starting during the timer cancels it for good. While the timer runs, `Accendi` is refused: `Spegni` clears the deadline. Starting, ending and being cancelled by the program each produce a message on the `heating` topic.
+
 ### Gate access
 
 ```json

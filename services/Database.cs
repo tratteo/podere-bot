@@ -23,8 +23,17 @@ public class DatabaseSchema
     [JsonIgnore]
     public bool BoilerActive { get; set; }
 
+    /// <summary>Manual control without a deadline, kept in memory only.</summary>
     [JsonIgnore]
     public bool ManualHeatingActive { get; set; }
+
+    /// <summary>When the timed manual switch ends, so a restart keeps both the intent and the deadline.</summary>
+    [JsonPropertyName("ManualHeatingUntilUtc")]
+    public DateTime? ManualHeatingUntilUtc { get; set; }
+
+    /// <summary>Manual control is on either without a deadline or until the timed switch ends.</summary>
+    public bool IsManuallyOn(DateTime utcNow) =>
+        ManualHeatingActive || (ManualHeatingUntilUtc is DateTime until && until > utcNow);
 
     [JsonPropertyName("GateAccessUsers")]
     public List<long> GateAccessUsers { get; set; } = [];
@@ -42,6 +51,7 @@ public class DatabaseSchema
             BoilerSinceUtc = BoilerSinceUtc,
             BoilerActive = BoilerActive,
             ManualHeatingActive = ManualHeatingActive,
+            ManualHeatingUntilUtc = ManualHeatingUntilUtc,
             GateAccessUsers = [.. GateAccessUsers],
             SensorFirmware = new Dictionary<string, SensorFirmwareState>(SensorFirmware),
         };

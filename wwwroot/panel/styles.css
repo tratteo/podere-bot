@@ -1493,6 +1493,25 @@ button {
   color: var(--muted);
 }
 
+.durrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.durrow .k {
+  font-size: 15px;
+  color: var(--muted);
+  margin-right: 4px;
+}
+
+.durrow .btn {
+  height: 46px;
+  padding: 0 18px;
+  font-size: 15px;
+}
+
 .empty {
   display: flex;
   flex-direction: column;

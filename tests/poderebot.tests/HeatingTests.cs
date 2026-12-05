@@ -69,6 +69,41 @@ public sealed class HeatingTests
         Assert.Equal(expected, HeatingPolicies.IsOutOfBand(temperature, new TemperatureBandOptions(5.0, 30.0)));
     }
 
+    // ===== Timed manual switch =====
+
+    [Fact]
+    public void TimedHeatingIsActiveUntilItsDeadline()
+    {
+        var now = new DateTime(2026, 12, 5, 18, 0, 0, DateTimeKind.Utc);
+
+        Assert.True(HeatingPolicies.TimedHeatingActive(now.AddMinutes(30), now));
+        Assert.False(HeatingPolicies.TimedHeatingActive(now, now));
+        Assert.False(HeatingPolicies.TimedHeatingActive(null, now));
+    }
+
+    [Fact]
+    public void TimedHeatingExpiresAtItsDeadline()
+    {
+        var now = new DateTime(2026, 12, 5, 18, 0, 0, DateTimeKind.Utc);
+
+        Assert.True(HeatingPolicies.TimedHeatingExpired(now, now));
+        Assert.True(HeatingPolicies.TimedHeatingExpired(now.AddMinutes(-1), now));
+        Assert.False(HeatingPolicies.TimedHeatingExpired(now.AddMinutes(1), now));
+        Assert.False(HeatingPolicies.TimedHeatingExpired(null, now));
+    }
+
+    [Fact]
+    public void TheProgramOwnsTheBoilerOnlyInsideAnActiveUnsuspendedInterval()
+    {
+        Assert.False(HeatingPolicies.ProgramOwnsBoiler(null));
+
+        HeatingProgram.TryBuild([Interval(0, 0, 24, 0, 19f)], out var program);
+        Assert.True(HeatingPolicies.ProgramOwnsBoiler(program));
+
+        program!.IsSuspended = true;
+        Assert.False(HeatingPolicies.ProgramOwnsBoiler(program));
+    }
+
     // ===== Boiler stuck =====
 
     [Fact]

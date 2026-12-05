@@ -84,6 +84,7 @@ internal sealed class PanelSnapshotService(
                 heating.BoilerActive,
                 heating.BoilerOnFor?.TotalMinutes,
                 heating.Manual,
+                heating.ManualUntil,
                 new PanelProgramDto(
                     heating.Program?.IsSuspended ?? false,
                     heating.Program != null,

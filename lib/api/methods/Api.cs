@@ -99,6 +99,9 @@ internal record GetHeatingResponse
     public double? Temperature { get; init; }
     public bool BoilerActive { get; init; }
     public bool ManualHeatingActive { get; init; }
+
+    /// <summary>When the timed manual switch ends; null when manual control has no deadline.</summary>
+    public DateTime? ManualHeatingUntilUtc { get; init; }
     public bool ProgramSuspended { get; init; }
     public bool HasProgram { get; init; }
     public IReadOnlyList<HeatingIntervalDto> Intervals { get; init; } = [];
@@ -283,7 +286,8 @@ internal class Api : IEndpoint
             {
                 Temperature = await heatingDriver.GetOperationalTemperature(),
                 BoilerActive = heatingDriver.IsBoilerActive(),
-                ManualHeatingActive = data.ManualHeatingActive,
+                ManualHeatingActive = data.IsManuallyOn(DateTime.UtcNow),
+                ManualHeatingUntilUtc = data.ManualHeatingUntilUtc,
                 ProgramSuspended = program?.IsSuspended ?? false,
                 HasProgram = program != null,
                 Intervals =

@@ -21,6 +21,7 @@ internal class HeatingCommand(
 ) : Command(logger, configuration, users)
 {
     private readonly System.Timers.Timer refreshTimer = new(TimeSpan.FromSeconds(10));
+    private static readonly int[] TimedDurationsHours = [1, 2, 3, 4];
 
     protected override Task OnDetach()
     {
@@ -28,19 +29,25 @@ internal class HeatingCommand(
         return Task.CompletedTask;
     }
 
+    private bool TimedHeatingActive() => HeatingPolicies.TimedHeatingActive(db.Data.ManualHeatingUntilUtc, DateTime.UtcNow);
+
     private InlineKeyboardMarkup GetInlineKeyboardMarkup()
     {
         var kbd = new InlineKeyboardMarkup();
-        var interval = db.Data.HeatingProgram?.GetCurrentInterval();
-        if (interval == null || db.Data.HeatingProgram?.IsSuspended == true)
+        if (!HeatingPolicies.ProgramOwnsBoiler(db.Data.HeatingProgram))
         {
             if (heatingDriver.IsBoilerActive())
             {
                 kbd.AddButton("❄️ Spegni", EncodeCallbackQueryData("off"));
             }
-            else
+            else if (!TimedHeatingActive())
             {
                 kbd.AddButton("🔥 Accendi", EncodeCallbackQueryData("on"));
+            }
+            kbd.AddNewRow();
+            foreach (var hours in TimedDurationsHours)
+            {
+                kbd.AddButton($"⏱ {hours}h", EncodeCallbackQueryData($"for:{hours * 60}"));
             }
             kbd.AddNewRow();
         }
@@ -67,7 +74,14 @@ internal class HeatingCommand(
         var interval = db.Data.HeatingProgram?.GetCurrentInterval();
         if (interval == null)
         {
-            if (boilerActive && db.Data.ManualHeatingActive)
+            var untilUtc = db.Data.ManualHeatingUntilUtc;
+            if (boilerActive && HeatingPolicies.TimedHeatingActive(untilUtc, DateTime.UtcNow))
+            {
+                html.AppendLine(
+                    $"<b>🔥 Riscaldamento acceso a tempo fino alle {untilUtc!.Value.ToLocalTime():HH:mm}</b> (restano {FormatRemaining(untilUtc.Value - DateTime.UtcNow)})"
+                );
+            }
+            else if (boilerActive && db.Data.ManualHeatingActive)
             {
                 html.AppendLine($"<b>🥵 Riscaldamento acceso manualmente</b>");
             }
@@ -100,6 +114,11 @@ internal class HeatingCommand(
         html.Append(new string('_', 30));
         return html;
     }
+
+    private static string FormatRemaining(TimeSpan left) =>
+        left.TotalHours >= 1
+            ? $"{(int)left.TotalHours}h {left.Minutes:D2}m"
+            : $"{Math.Max(1, (int)Math.Ceiling(left.TotalMinutes))} min";
 
     protected override async Task ExecuteInternal()
     {
@@ -173,8 +192,7 @@ internal class HeatingCommand(
     }
 
     /// <summary>Inside an active, unsuspended interval the program owns the boiler.</summary>
-    private bool ProgramOwnsBoiler() =>
-        db.Data.HeatingProgram is { IsSuspended: false } program && program.GetCurrentInterval() != null;
+    private bool ProgramOwnsBoiler() => HeatingPolicies.ProgramOwnsBoiler(db.Data.HeatingProgram);
 
     protected override async Task OnCallback(Update update, string callbackData)
     {
@@ -210,6 +228,34 @@ internal class HeatingCommand(
                 disableNotification: true
             );
         }
+        else if (callbackData.StartsWith("for:", StringComparison.Ordinal))
+        {
+            if (ProgramOwnsBoiler())
+            {
+                await Arguments.Client.AnswerCallbackQuery(
+                    update.CallbackQuery!.Id,
+                    "Programma in corso: la caldaia è gestita dal programma."
+                );
+                return;
+            }
+            if (!int.TryParse(callbackData["for:".Length..], out var minutes) || minutes is < 1 or > 240)
+            {
+                await Arguments.Client.AnswerCallbackQuery(update.CallbackQuery!.Id, "Durata non valida.");
+                return;
+            }
+            var untilUtc = DateTime.UtcNow.AddMinutes(minutes);
+            db.Edit(d =>
+            {
+                d.ManualHeatingUntilUtc = untilUtc;
+                d.ManualHeatingActive = true;
+            });
+            heatingDriver.SwitchHeating(true);
+            _ = notifier.NotifyTimedStartAsync(minutes, untilUtc);
+            await Arguments.Client.AnswerCallbackQuery(
+                update.CallbackQuery!.Id,
+                $"Acceso per {minutes / 60} h, fino alle {untilUtc.ToLocalTime():HH:mm}"
+            );
+        }
         else if (callbackData == "off")
         {
             if (ProgramOwnsBoiler())
@@ -221,7 +267,11 @@ internal class HeatingCommand(
                 return;
             }
             heatingDriver.SwitchHeating(false);
-            db.Edit(d => d.ManualHeatingActive = false);
+            db.Edit(d =>
+            {
+                d.ManualHeatingActive = false;
+                d.ManualHeatingUntilUtc = null;
+            });
             _ = notifier.NotifyAsync(false);
             await Arguments.Client.SendMessage(
                 Arguments.Message.Chat.Id,
@@ -239,6 +289,14 @@ internal class HeatingCommand(
                 await Arguments.Client.AnswerCallbackQuery(
                     update.CallbackQuery!.Id,
                     "Programma in corso: la caldaia è gestita dal programma."
+                );
+                return;
+            }
+            if (TimedHeatingActive())
+            {
+                await Arguments.Client.AnswerCallbackQuery(
+                    update.CallbackQuery!.Id,
+                    "Accensione a tempo in corso: premi Spegni per interromperla."
                 );
                 return;
             }
@@ -261,7 +319,8 @@ internal class HeatingCommand(
             db.Edit(d => d.HeatingProgram!.IsSuspended = !d.HeatingProgram.IsSuspended);
             if (db.Data.HeatingProgram.IsSuspended)
             {
-                heatingDriver.SwitchHeating(false);
+                if (!TimedHeatingActive())
+                    heatingDriver.SwitchHeating(false);
                 await Arguments.Client.SendMessage(
                     Arguments.Message.Chat.Id,
                     $"""

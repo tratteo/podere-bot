@@ -186,10 +186,15 @@ internal sealed class AiToolRegistry
                     sb.AppendLine($"Caldaia: {(heatingDriver.IsBoilerActive() ? "accesa" : "spenta")}");
                     sb.AppendLine();
                     var program = db.Data.HeatingProgram;
+                    var untilUtc = db.Data.ManualHeatingUntilUtc;
+                    if (HeatingPolicies.TimedHeatingActive(untilUtc, DateTime.UtcNow))
+                        sb.AppendLine(
+                            $"Accensione a tempo attiva fino alle {untilUtc!.Value.ToLocalTime():HH:mm} (restano {(untilUtc.Value - DateTime.UtcNow).TotalMinutes:0} minuti)."
+                        );
                     if (program == null)
                     {
                         sb.AppendLine("Nessun programma impostato.");
-                        sb.AppendLine(db.Data.ManualHeatingActive ? "Riscaldamento acceso manualmente." : "Riscaldamento spento.");
+                        sb.AppendLine(db.Data.IsManuallyOn(DateTime.UtcNow) ? "Riscaldamento acceso manualmente." : "Riscaldamento spento.");
                     }
                     else
                     {
@@ -259,6 +264,8 @@ internal sealed class AiToolRegistry
                 {
                     if (!AdminAuthorization.TryAuthorize(users))
                         return "Non autorizzato: servono permessi admin.";
+                    if (HeatingPolicies.TimedHeatingActive(db.Data.ManualHeatingUntilUtc, DateTime.UtcNow))
+                        return $"Accensione a tempo in corso fino alle {db.Data.ManualHeatingUntilUtc!.Value.ToLocalTime():HH:mm}. Spegni prima di accendere senza scadenza.";
                     heatingDriver.SwitchHeating(true);
                     db.Edit(d => d.ManualHeatingActive = true);
                     return "Riscaldamento acceso.";
@@ -269,12 +276,39 @@ internal sealed class AiToolRegistry
 
         functions.Add(
             AIFunctionFactory.Create(
+                (int minutes) =>
+                {
+                    if (!AdminAuthorization.TryAuthorize(users))
+                        return "Non autorizzato: servono permessi admin.";
+                    if (HeatingPolicies.ProgramOwnsBoiler(db.Data.HeatingProgram))
+                        return "Programma in corso: la caldaia è gestita dal programma.";
+                    if (minutes is < 30 or > 240)
+                        return "La durata deve stare tra 30 e 240 minuti.";
+                    var untilUtc = DateTime.UtcNow.AddMinutes(minutes);
+                    heatingDriver.SwitchHeating(true);
+                    db.Edit(d =>
+                    {
+                        d.ManualHeatingUntilUtc = untilUtc;
+                        d.ManualHeatingActive = true;
+                    });
+                    return $"Riscaldamento acceso per {minutes} minuti, fino alle {untilUtc.ToLocalTime():HH:mm}. Si spegnerà da solo; una fascia del programma lo annulla.";
+                },
+                new AIFunctionFactoryOptions { Name = "heating_on_for", Description = "Accende il riscaldamento per un periodo di tempo, poi si spegne da solo (richiede permessi admin). Durata in minuti, 30-240" }
+            )
+        );
+
+        functions.Add(
+            AIFunctionFactory.Create(
                 () =>
                 {
                     if (!AdminAuthorization.TryAuthorize(users))
                         return "Non autorizzato: servono permessi admin.";
                     heatingDriver.SwitchHeating(false);
-                    db.Edit(d => d.ManualHeatingActive = false);
+                    db.Edit(d =>
+                    {
+                        d.ManualHeatingActive = false;
+                        d.ManualHeatingUntilUtc = null;
+                    });
                     return "Riscaldamento spento.";
                 },
                 new AIFunctionFactoryOptions { Name = "heating_off", Description = "Spegne manualmente il riscaldamento (richiede permessi admin)" }
@@ -289,7 +323,12 @@ internal sealed class AiToolRegistry
                         return "Non autorizzato: servono permessi admin.";
                     if (!confirm)
                         return "Operazione distruttiva: chiedi conferma esplicita all'utente e richiama lo strumento con confirm=true.";
-                    db.Edit(d => d.HeatingProgram = null);
+                    db.Edit(d =>
+                    {
+                        d.HeatingProgram = null;
+                        d.ManualHeatingActive = false;
+                        d.ManualHeatingUntilUtc = null;
+                    });
                     heatingDriver.SwitchHeating(false);
                     return "Programma di riscaldamento rimosso.";
                 },
@@ -309,7 +348,8 @@ internal sealed class AiToolRegistry
                     db.Edit(d => d.HeatingProgram!.IsSuspended = !d.HeatingProgram.IsSuspended);
                     if (!wasSuspended)
                     {
-                        heatingDriver.SwitchHeating(false);
+                        if (!HeatingPolicies.TimedHeatingActive(db.Data.ManualHeatingUntilUtc, DateTime.UtcNow))
+                            heatingDriver.SwitchHeating(false);
                         return "Programma sospeso. Il riscaldamento può essere controllato manualmente.";
                     }
                     else

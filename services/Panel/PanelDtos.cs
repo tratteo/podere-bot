@@ -21,6 +21,7 @@ internal sealed record PanelHeatingDto(
     bool BoilerActive,
     double? BoilerOnMinutes,
     bool Manual,
+    DateTime? ManualUntil,
     PanelProgramDto Program,
     bool AntifreezeEnabled,
     double AntifreezeThreshold,

@@ -18,17 +18,51 @@ internal sealed class HeatingControlService(HeatingDriver driver, Database db, I
 {
     private const double MinTemperature = 5;
     private const double MaxTemperature = 30;
+    public const int MinTimedMinutes = 30;
+    public const int MaxTimedMinutes = 240;
 
     public void SetBoiler(bool on)
     {
         // The program owns the boiler while an interval runs: manual control would be undone
         // within one poll and the panel would lie about the state.
-        if (db.Data.HeatingProgram is { IsSuspended: false } program && program.GetCurrentInterval() != null)
+        if (on && HeatingPolicies.ProgramOwnsBoiler(db.Data.HeatingProgram))
             throw new PanelValidationException("Programma in corso: la caldaia è gestita dal programma.");
 
+        // An indefinite switch-off is how a timed switch is interrupted, so the reverse is refused:
+        // it would silently drop the deadline the user asked for.
+        if (on && HeatingPolicies.TimedHeatingActive(db.Data.ManualHeatingUntilUtc, DateTime.UtcNow))
+            throw new PanelValidationException(
+                $"Accensione a tempo fino alle {FormatLocal(db.Data.ManualHeatingUntilUtc)}: spegni per restare accesa senza scadenza."
+            );
+
         driver.SwitchHeating(on);
-        db.Edit(d => d.ManualHeatingActive = on);
+        db.Edit(d =>
+        {
+            d.ManualHeatingActive = on;
+            if (!on)
+                d.ManualHeatingUntilUtc = null;
+        });
         logger.LogInformation("boiler switched {s} from the panel", on ? "on" : "off");
+    }
+
+    /// <summary>Turns the boiler on for a fixed time, exactly like a manual switch with an automatic off.</summary>
+    public DateTime SetBoilerFor(int minutes)
+    {
+        if (minutes is < MinTimedMinutes or > MaxTimedMinutes)
+            throw new PanelValidationException($"La durata deve stare tra {MinTimedMinutes} e {MaxTimedMinutes} minuti.");
+
+        if (HeatingPolicies.ProgramOwnsBoiler(db.Data.HeatingProgram))
+            throw new PanelValidationException("Programma in corso: la caldaia è gestita dal programma.");
+
+        var untilUtc = DateTime.UtcNow.AddMinutes(minutes);
+        driver.SwitchHeating(true);
+        db.Edit(d =>
+        {
+            d.ManualHeatingUntilUtc = untilUtc;
+            d.ManualHeatingActive = true;
+        });
+        logger.LogInformation("timed boiler switch set from the panel for {m} minutes", minutes);
+        return untilUtc;
     }
 
     public void SetSuspended(bool suspended)
@@ -37,7 +71,8 @@ internal sealed class HeatingControlService(HeatingDriver driver, Database db, I
             throw new PanelValidationException("Nessun programma impostato.");
 
         db.Edit(d => d.HeatingProgram!.IsSuspended = suspended);
-        if (suspended)
+        // Suspending the program must not undo a timed switch the user asked for.
+        if (suspended && !HeatingPolicies.TimedHeatingActive(db.Data.ManualHeatingUntilUtc, DateTime.UtcNow))
             driver.SwitchHeating(false);
     }
 
@@ -91,10 +126,13 @@ internal sealed class HeatingControlService(HeatingDriver driver, Database db, I
         {
             d.HeatingProgram = null;
             d.ManualHeatingActive = false;
+            d.ManualHeatingUntilUtc = null;
         });
 
         if (running)
             driver.SwitchHeating(false);
         logger.LogInformation("heating program removed from the panel");
     }
+
+    private static string FormatLocal(DateTime? utc) => utc is DateTime value ? value.ToLocalTime().ToString("HH:mm") : "--:--";
 }

@@ -5,7 +5,8 @@ internal class HeatingProgramDaemon(
     ILogger<HeatingProgramDaemon> logger,
     IConfiguration configuration,
     Database db,
-    HeatingDriver heatingDriver
+    HeatingDriver heatingDriver,
+    BoilerNotifier notifier
 ) : BackgroundService
 {
     private readonly TimeSpan daemonPollInterval = TimeSpan.FromSeconds(configuration.GetValue<int?>("Heating:PollIntervalSeconds") ?? 10);
@@ -14,6 +15,9 @@ internal class HeatingProgramDaemon(
     private TimeSpan actionDelay = TimeSpan.Zero;
     private HeatingInterval? lastInterval;
     private bool antifreezeActive;
+    // A restart (deploy or power cut) can leave the boiler off while the timed switch is still
+    // running: the deadline is the intent, so it is re-asserted once per process.
+    private bool timedSwitchReasserted;
 
     public void ToggleHeating(bool enabled)
     {
@@ -30,7 +34,7 @@ internal class HeatingProgramDaemon(
             {
                 var temperature = await heatingDriver.GetOperationalTemperature(stoppingToken);
 
-                // Antifreeze takes precedence over the schedule and over its suspension.
+                // Antifreeze takes precedence over the schedule, over its suspension and over any manual switch.
                 if (temperature is float measured)
                 {
                     if (!antifreezeActive && HeatingPolicies.AntifreezeShouldEngage(measured, antifreeze))
@@ -43,7 +47,11 @@ internal class HeatingProgramDaemon(
                     {
                         antifreezeActive = false;
                         logger.LogInformation("antifreeze released at {t} C", measured);
-                        if (db.Data.HeatingProgram == null || db.Data.HeatingProgram.IsSuspended)
+                        // A timed manual switch keeps the boiler on: releasing the antifreeze must not undo it.
+                        if (
+                            !HeatingPolicies.TimedHeatingActive(db.Data.ManualHeatingUntilUtc, DateTime.UtcNow)
+                            && (db.Data.HeatingProgram == null || db.Data.HeatingProgram.IsSuspended)
+                        )
                             ToggleHeating(false);
                     }
                 }
@@ -51,8 +59,59 @@ internal class HeatingProgramDaemon(
                 if (antifreezeActive)
                     continue;
 
+                var data = db.Data;
+                var nowUtc = DateTime.UtcNow;
+                var timedActive = HeatingPolicies.TimedHeatingActive(data.ManualHeatingUntilUtc, nowUtc);
+                if (!timedActive)
+                    timedSwitchReasserted = false;
+
+                // The timed manual switch has no setpoint: it keeps the boiler on until its deadline.
+                if (HeatingPolicies.TimedHeatingExpired(data.ManualHeatingUntilUtc, nowUtc))
+                {
+                    logger.LogInformation("timed manual heating expired");
+                    db.Edit(d =>
+                    {
+                        d.ManualHeatingUntilUtc = null;
+                        d.ManualHeatingActive = false;
+                    });
+                    if (heatingDriver.IsBoilerActive())
+                        ToggleHeating(false);
+                    _ = notifier.NotifyTimedEndAsync();
+                    lastInterval = null;
+                    continue;
+                }
+
+                if (timedActive)
+                {
+                    // The program wins: an interval starting during the timer cancels it for good.
+                    if (HeatingPolicies.ProgramOwnsBoiler(data.HeatingProgram))
+                    {
+                        logger.LogInformation("timed manual heating cancelled by the program");
+                        db.Edit(d => d.ManualHeatingUntilUtc = null);
+                        _ = notifier.NotifyTimedCancelledAsync();
+                    }
+                    else
+                    {
+                        if (!timedSwitchReasserted)
+                        {
+                            timedSwitchReasserted = true;
+                            if (!heatingDriver.IsBoilerActive())
+                            {
+                                ToggleHeating(true);
+                                _ = notifier.NotifyAsync(
+                                    true,
+                                    $"· accensione a tempo in corso fino alle <b>{data.ManualHeatingUntilUtc!.Value.ToLocalTime():HH:mm}</b>."
+                                );
+                            }
+                        }
+                        // Nothing else owns the boiler while the timer runs.
+                        lastInterval = null;
+                        continue;
+                    }
+                }
+
                 // If there is no program, quit
-                if (db.Data.HeatingProgram == null || db.Data.HeatingProgram.IsSuspended)
+                if (data.HeatingProgram == null || data.HeatingProgram.IsSuspended)
                     continue;
 
                 // If temperature is not available, quit
@@ -62,12 +121,16 @@ internal class HeatingProgramDaemon(
                     continue;
                 }
 
-                var currentInterval = db.Data.HeatingProgram.GetCurrentInterval();
+                var currentInterval = data.HeatingProgram.GetCurrentInterval();
                 //* Entered a new interval
                 if (currentInterval != null && lastInterval == null)
                 {
                     logger.LogTrace("entered a new interval {i}", currentInterval.ToCodeString());
-                    db.Edit(d => d.ManualHeatingActive = false);
+                    db.Edit(d =>
+                    {
+                        d.ManualHeatingActive = false;
+                        d.ManualHeatingUntilUtc = null;
+                    });
                     if (temperature < currentInterval.Temperature - 0.5)
                     {
                         ToggleHeating(true);

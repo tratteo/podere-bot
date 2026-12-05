@@ -45,6 +45,11 @@ internal record PanelSuspendedBody
     public bool Suspended { get; init; }
 }
 
+internal record PanelBoilerForBody
+{
+    public int Minutes { get; init; }
+}
+
 internal record PanelUserBody
 {
     public long Id { get; init; }
@@ -96,6 +101,14 @@ internal class PanelApi : IEndpoint
             _ = notifier.NotifyAsync(false);
             return Task.CompletedTask;
         }, "Caldaia spenta"));
+        group.MapPost("/heating/on-for", (PanelBoilerForBody body, HttpContext c, HeatingControlService s, PanelSnapshotService snap, BoilerNotifier notifier) =>
+            Write(c, snap, () =>
+            {
+                var untilUtc = s.SetBoilerFor(body.Minutes);
+                _ = notifier.NotifyTimedStartAsync(body.Minutes, untilUtc);
+                return Task.CompletedTask;
+            }, body.Minutes % 60 == 0 ? $"Caldaia accesa per {body.Minutes / 60} h" : $"Caldaia accesa per {body.Minutes} min")
+        );
         group.MapPut("/heating/program", (PanelProgramBody body, HttpContext c, HeatingControlService s, PanelSnapshotService snap) =>
             Write(c, snap, () =>
             {

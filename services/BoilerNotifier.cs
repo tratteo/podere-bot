@@ -14,7 +14,7 @@ internal sealed class BoilerNotifier(BotHostedService bot)
     private bool? lastState;
     private DateTime lastUtc = DateTime.MinValue;
 
-    public async Task NotifyAsync(bool on)
+    public async Task NotifyAsync(bool on, string? detail = null)
     {
         lock (gate)
         {
@@ -22,11 +22,27 @@ internal sealed class BoilerNotifier(BotHostedService bot)
             lastUtc = DateTime.UtcNow;
         }
 
-        await bot.NotifyTopicAsync(
-            NotificationTopic.Heating,
-            on ? "🔥 <b>Caldaia accesa</b>." : "❄️ <b>Caldaia spenta</b>."
-        );
+        var message = on ? "🔥 <b>Caldaia accesa</b>" : "❄️ <b>Caldaia spenta</b>";
+        message += string.IsNullOrWhiteSpace(detail) ? "." : $" {detail}";
+
+        await bot.NotifyTopicAsync(NotificationTopic.Heating, message);
     }
+
+    /// <summary>Announces a timed manual switch with its duration and deadline.</summary>
+    public Task NotifyTimedStartAsync(int minutes, DateTime untilUtc) =>
+        NotifyAsync(true, $"per <b>{Duration(minutes)}</b>, fino alle <b>{untilUtc.ToLocalTime():HH:mm}</b>.");
+
+    public Task NotifyTimedEndAsync() => NotifyAsync(false, "· fine dell'accensione a tempo.");
+
+    /// <summary>
+    /// The timed switch lost to the program. This is not a boiler state change, so it must not
+    /// touch the dedup state the monitor reads.
+    /// </summary>
+    public Task NotifyTimedCancelledAsync() =>
+        bot.NotifyTopicAsync(
+            NotificationTopic.Heating,
+            "🕓 <b>Accensione a tempo annullata</b>: è iniziata una fascia del programma, che gestisce la caldaia."
+        );
 
     /// <summary>True when the same state was announced just now, so the monitor can stay quiet.</summary>
     public bool WasJustNotified(bool on)
@@ -34,4 +50,7 @@ internal sealed class BoilerNotifier(BotHostedService bot)
         lock (gate)
             return lastState == on && DateTime.UtcNow - lastUtc <= DedupWindow;
     }
+
+    private static string Duration(int minutes) =>
+        minutes % 60 == 0 ? $"{minutes / 60} {(minutes == 60 ? "ora" : "ore")}" : $"{minutes} minuti";
 }

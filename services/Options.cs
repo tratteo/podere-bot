@@ -1,3 +1,5 @@
+using PodereBot.Lib.Common;
+
 namespace PodereBot.Services;
 
 /// <summary>Antifreeze protection: keeps the boiler on regardless of the schedule.</summary>
@@ -166,4 +168,16 @@ internal static class HeatingPolicies
 
     public static bool BoilerRunningTooLong(TimeSpan onDuration, BoilerAlertOptions options) =>
         onDuration.TotalHours >= options.MaxContinuousHours;
+
+    /// <summary>The timed manual switch is running until its deadline.</summary>
+    public static bool TimedHeatingActive(DateTime? untilUtc, DateTime utcNow) =>
+        untilUtc is DateTime until && until > utcNow;
+
+    /// <summary>The timed manual switch was set and its deadline has passed.</summary>
+    public static bool TimedHeatingExpired(DateTime? untilUtc, DateTime utcNow) =>
+        untilUtc is DateTime until && until <= utcNow;
+
+    /// <summary>Inside an active, unsuspended interval the program owns the boiler.</summary>
+    public static bool ProgramOwnsBoiler(HeatingProgram? program) =>
+        program is { IsSuspended: false } && program.GetCurrentInterval() != null;
 }

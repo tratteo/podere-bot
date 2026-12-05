@@ -8,6 +8,7 @@ const GATE_OPEN_MS = 3000;
 const GATE_DONE_MS = 2200;
 const LIGHTS_MS = 5000;
 const HOURS = [1, 2, 4, 8, 12, 24];
+const HEATING_DURATIONS = [1, 2, 3, 4];
 
 const VIEWS = {
   home: 'Casa',
@@ -463,6 +464,14 @@ function boilerOn() {
   return state.boilerPending ?? !!h?.boilerActive;
 }
 
+/** The deadline of a running timed manual switch, or null when there is none. */
+function timedUntil() {
+  const h = heating();
+  if (!h || !h.manualUntil) return null;
+  const d = toDate(h.manualUntil);
+  return d && d.getTime() > nowMs() ? d : null;
+}
+
 function sensorState(sensor) {
   if (sensor.status) return 'error';
   if (sensor.informational) return 'info';
@@ -816,7 +825,16 @@ function boilerLine() {
   const h = heating();
   const on = boilerOn();
   const since = duration(h.boilerOnMinutes);
-  const text = antifreezeActive() ? 'Antigelo attivo, caldaia accesa' : on ? (since ? `Caldaia accesa da ${since}` : 'Caldaia accesa') : 'Caldaia spenta';
+  const until = timedUntil();
+  const text = antifreezeActive()
+    ? 'Antigelo attivo, caldaia accesa'
+    : on
+      ? until
+        ? `Caldaia accesa fino alle ${fmtTime(until)}`
+        : since
+          ? `Caldaia accesa da ${since}`
+          : 'Caldaia accesa'
+      : 'Caldaia spenta';
   return `<div class="boil ${on ? 'on' : ''}">${icon('flame', 'fl')}<span>${text}</span></div>`;
 }
 
@@ -878,9 +896,11 @@ function programSub() {
 function heatingModeLine() {
   const h = heating();
   const interval = currentInterval();
+  const until = timedUntil();
   let text;
   if (antifreezeActive()) text = `Antigelo attivo sotto ${fmt(h.antifreezeThreshold)}°`;
   else if (h.program.suspended) text = 'Programma sospeso, controllo manuale';
+  else if (until) text = `Accensione a tempo fino alle ${fmtTime(until)}`;
   else if (h.manual) text = 'Controllo manuale';
   else if (interval) text = `Programma attivo fino alle ${minutesToTime(interval.to)}`;
   else if (h.program.intervals.length) text = 'Programma in attesa della prossima fascia';
@@ -1079,6 +1099,9 @@ function renderHeating() {
   const af = antifreezeActive();
   const interval = currentInterval();
   const locked = !!interval && !h.program.suspended;
+  const until = timedUntil();
+  const timed = !!until;
+  const remaining = timed ? duration((until.getTime() - nowMs()) / MIN) : null;
   const afText = !h.antifreezeEnabled
     ? 'Antigelo disattivato'
     : af
@@ -1092,10 +1115,13 @@ function renderHeating() {
         <div class="head"><span class="title">Caldaia</span></div>
         ${boilerLine()}
         <div class="seg full strong xl" role="group" aria-label="Caldaia"><span class="seg-pill" aria-hidden="true"></span>
-          <button class="${on ? 'on' : ''}" data-action="boiler" data-on="1" aria-pressed="${on}" ${locked ? 'disabled' : ''}>Accesa</button>
+          <button class="${on ? 'on' : ''}" data-action="boiler" data-on="1" aria-pressed="${on}" ${locked || timed ? 'disabled' : ''}>Accesa</button>
           <button class="${on ? '' : 'on'}" data-action="boiler" data-on="0" aria-pressed="${!on}" ${locked ? 'disabled' : ''}>Spenta</button>
         </div>
-        ${locked ? `<div class="cap">Programma in corso (${minutesToTime(interval.from)}–${minutesToTime(interval.to)}) · caldaia gestita automaticamente</div>` : ''}
+        ${locked ? `<div class="cap">Programma in corso (${minutesToTime(interval.from)}–${minutesToTime(interval.to)}) · caldaia gestita automaticamente</div>` : timed ? `<div class="cap">Accesa a tempo fino alle ${fmtTime(until)} · restano ${remaining}</div>` : ''}
+        <div class="durrow"><span class="k">Accendi per</span>${HEATING_DURATIONS.map(
+          (hours) => `<button class="btn s g" data-action="boiler-for" data-minutes="${hours * 60}" ${locked ? 'disabled' : ''}>${hours} h</button>`
+        ).join('')}</div>
         <button class="btn g" data-action="toggle-suspend" ${h.program.hasProgram ? '' : 'disabled'}>${icon(h.program.suspended ? 'play' : 'pause')}${h.program.suspended ? 'Riprendi programma' : 'Sospendi programma'}</button>
         <div class="af ${af ? 'on' : ''}">${icon('snow')}<span>${afText}</span></div>
       </section>
@@ -1875,9 +1901,11 @@ function renderIdle() {
   const open = !!(g && g.open);
   const gatesText = open && g.expiresAt ? `Aperti fino alle ${fmtTime(new Date(g.expiresAt))}` : open ? 'Aperti' : 'Bloccati';
   const heatText = interval ? 'Riscaldamento in corso' : hours ? `${hours} h di riscaldamento` : 'Nessun programma';
+  const until = timedUntil();
+  const boilerText = !on ? 'Caldaia spenta' : until ? `Caldaia accesa fino alle ${fmtTime(until)}` : 'Caldaia accesa';
   const chips = `<div class="idle-chips">
       <span class="ichip ${open ? 'g' : ''}">${icon(open ? 'unlock' : 'lock')}${gatesText}</span>
-      <span class="ichip ${on ? 'a' : ''}">${icon('flame')}${on ? 'Caldaia accesa' : 'Caldaia spenta'}</span>
+      <span class="ichip ${on ? 'a' : ''}">${icon('flame')}${boilerText}</span>
       <span class="ichip">${icon('clock')}${heatText}</span>
     </div>`;
   const sensorRow = sensors.length
@@ -2075,6 +2103,10 @@ async function setBoiler(on) {
     toast('Programma in corso: la caldaia è gestita dal programma', 'error');
     return;
   }
+  if (on && timedUntil()) {
+    toast('Accensione a tempo in corso: premi Spenta per interromperla', 'error');
+    return;
+  }
   await optimistic({
     pending: on ? 'Accendo la caldaia…' : 'Spengo la caldaia…',
     apply: () => {
@@ -2082,6 +2114,31 @@ async function setBoiler(on) {
     },
     request: () => write(on ? '/heating/on' : '/heating/off', { method: 'POST' }),
     success: on ? 'Caldaia accesa' : 'Caldaia spenta',
+  });
+  state.boilerPending = null;
+  render();
+}
+
+async function setBoilerFor(minutes) {
+  const h = heating();
+  if (!h) return;
+  const interval = currentInterval();
+  if (interval && !h.program.suspended) {
+    toast('Programma in corso: la caldaia è gestita dal programma', 'error');
+    return;
+  }
+  const hours = minutes / 60;
+  const until = new Date(nowMs() + minutes * MIN);
+  await optimistic({
+    pending: `Accendo per ${hours} h…`,
+    apply: (overview) => {
+      overview.heating.manual = true;
+      overview.heating.manualUntil = until.toISOString();
+      overview.heating.boilerActive = true;
+      state.boilerPending = true;
+    },
+    request: () => write('/heating/on-for', { method: 'POST', body: { minutes } }),
+    success: `Caldaia accesa per ${hours} h`,
   });
   state.boilerPending = null;
   render();
@@ -2728,6 +2785,7 @@ const ACTIONS = {
   'lock-gates': () => lockGates(),
   lights: () => triggerLights(),
   boiler: (b) => setBoiler(b.dataset.on === '1'),
+  'boiler-for': (b) => setBoilerFor(Number(b.dataset.minutes)),
   'toggle-suspend': () => toggleSuspend(),
   'edit-program': () => openProgramEditor(),
   'delete-program': () => confirmDeleteProgram(),
