@@ -203,10 +203,12 @@ internal class PanelApi : IEndpoint
             var rows = store.Hourly(start.ToUniversalTime(), end.ToUniversalTime().AddSeconds(1));
             var sensors = store.SensorHourly(start.ToUniversalTime(), end.ToUniversalTime().AddSeconds(1));
             var boiler = store.BoilerHourly(start.ToUniversalTime(), end.ToUniversalTime().AddSeconds(1));
+            var humidity = store.SensorHumidityHourly(start.ToUniversalTime(), end.ToUniversalTime().AddSeconds(1));
             var result = TemperatureHistory.Build(
                 rows,
                 sensors,
                 boiler,
+                humidity,
                 string.IsNullOrWhiteSpace(range) ? "today" : range!,
                 start,
                 end

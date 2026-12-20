@@ -25,6 +25,17 @@ db.executescript(
         PRIMARY KEY (hour_utc, sensor_id)
     );
     CREATE INDEX IF NOT EXISTS sensor_hourly_id ON sensor_hourly(sensor_id, hour_utc);
+    CREATE TABLE IF NOT EXISTS humidity_hourly (
+        hour_utc INTEGER NOT NULL,
+        sensor_id TEXT NOT NULL,
+        label TEXT NOT NULL,
+        avg REAL NOT NULL,
+        min REAL NOT NULL,
+        max REAL NOT NULL,
+        samples INTEGER NOT NULL,
+        PRIMARY KEY (hour_utc, sensor_id)
+    );
+    CREATE INDEX IF NOT EXISTS humidity_hourly_id ON humidity_hourly(sensor_id, hour_utc);
     CREATE TABLE IF NOT EXISTS boiler_hourly (
         hour_utc INTEGER PRIMARY KEY,
         seconds REAL NOT NULL
@@ -58,6 +69,12 @@ sensors = [
     ("28ff-b2", "Soggiorno", 17.9, 0.8, 1.2),
     ("28ff-c3", "Esterno", 8.5, 3.2, 2.0),
 ]
+# AM2301B boards report humidity too; their sensor id is the board MAC.
+humidity_sensors = [
+    ("A0:B1:C2:D3:E4:F5", "Cantina", 68.0, 6.0, 0.7),
+]
+for sid, label, *_ in humidity_sensors:
+    sensors.append((sid, label, 12.4, 0.6, 0.9))
 
 i = 0
 while hour <= now:
@@ -76,6 +93,15 @@ while hour <= now:
             VALUES(?, ?, ?, ?, ?, ?, ?)
             """,
             (ts, sid, label, value, round(value - 0.4, 1), round(value + 0.4, 1), 12),
+        )
+    for sid, label, base, amplitude, phase in humidity_sensors:
+        value = round(base + amplitude * math.sin((i / 24.0) * 2 * math.pi + phase), 1)
+        db.execute(
+            """
+            INSERT OR REPLACE INTO humidity_hourly(hour_utc, sensor_id, label, avg, min, max, samples)
+            VALUES(?, ?, ?, ?, ?, ?, ?)
+            """,
+            (ts, sid, label, value, round(value - 1.5, 1), round(value + 1.5, 1), 12),
         )
     hour += timedelta(hours=1)
     i += 1
@@ -103,4 +129,6 @@ for day in range(0, 8):
 
 db.commit()
 db.close()
-print(f"demo panel.db: {i} hourly points, {len(sensors)} sensors, {boiler_hours} boiler hours")
+print(
+    f"demo panel.db: {i} hourly points, {len(sensors)} sensors ({len(humidity_sensors)} with humidity), {boiler_hours} boiler hours"
+)

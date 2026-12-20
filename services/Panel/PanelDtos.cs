@@ -45,6 +45,8 @@ internal sealed record PanelSensorDto(
     string Id,
     string Location,
     double Temperature,
+    double? Humidity,
+    string? Sensor,
     DateTime Timestamp,
     bool Informational,
     bool Fresh,
@@ -57,6 +59,8 @@ internal sealed record PanelTemperaturesDto(
     double? Local,
     string LocalStatus,
     double? Operational,
+    // Indoor relative humidity from the fresh house sensors that measure it; display only.
+    double? Humidity,
     DateTime UpdatedAt,
     IReadOnlyList<PanelSensorDto> Sensors,
     IReadOnlyList<double> Trend

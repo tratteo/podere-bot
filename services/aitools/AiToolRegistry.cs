@@ -57,10 +57,21 @@ internal sealed class AiToolRegistry
                     var local = await temperatureDriver.GetLocalTemperature();
                     sb.AppendLine($"Host: {(local.HasValue ? $"{local:F2}°C" : "N/A")}");
                     foreach (var r in temperatureDriver.GetExternalTemperatureReadings())
-                        sb.AppendLine($"{r.Location}: {r.Temperature:F2}°C ({r.Timestamp:HH:mm})");
+                    {
+                        if (r.HasError)
+                            sb.AppendLine($"{r.Location}: errore {r.Error ?? r.Status} ({r.Timestamp:HH:mm})");
+                        else
+                            sb.AppendLine(
+                                $"{r.Location}: {r.Temperature:F2}°C{(r.Humidity is float h ? $", umidità {h:F0}%" : "")} ({r.Timestamp:HH:mm})"
+                            );
+                    }
                     return sb.ToString();
                 },
-                new AIFunctionFactoryOptions { Name = "get_temperatures", Description = "Legge le temperature di tutti i sensori disponibili" }
+                new AIFunctionFactoryOptions
+                {
+                    Name = "get_temperatures",
+                    Description = "Legge le temperature di tutti i sensori disponibili e l'umidità relativa dove il sensore la misura",
+                }
             )
         );
 

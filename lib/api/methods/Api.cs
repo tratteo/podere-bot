@@ -16,6 +16,12 @@ internal record PostTemperatureBody
     /// <summary>Null is allowed only together with a status, for a sensor error report.</summary>
     public float? Temperature { get; init; }
 
+    /// <summary>Relative humidity in percent, only from a sensor that measures it. Outside 0-100 it is dropped.</summary>
+    public float? Humidity { get; init; }
+
+    /// <summary>Sensor model, such as ds18b20 or am2301b. Optional: older firmware does not send it.</summary>
+    public string? Sensor { get; init; }
+
     /// <summary>Unix seconds. Optional: a sensor without NTP falls back to the server clock.</summary>
     public long? Timestamp { get; init; }
 
@@ -71,6 +77,8 @@ internal record TemperatureDto
     public required string Id { get; init; }
     public required string Location { get; init; }
     public double? Temperature { get; init; }
+    public double? Humidity { get; init; }
+    public string? Sensor { get; init; }
     public required DateTime Timestamp { get; init; }
     public bool Informational { get; init; }
     public string? Status { get; init; }
@@ -82,6 +90,9 @@ internal record GetTemperaturesResponse
     public double? Local { get; init; }
     public string LocalStatus { get; init; } = "";
     public double? Operational { get; init; }
+
+    /// <summary>Average relative humidity of the house sensors that measure it; display only.</summary>
+    public double? Humidity { get; init; }
     public IReadOnlyList<TemperatureDto> External { get; init; } = [];
 }
 
@@ -143,11 +154,23 @@ internal class Api : IEndpoint
             return TypedResults.BadRequest();
         }
 
+        var humidity = status == null ? body.Humidity : null;
+        if (humidity is float h && (!float.IsFinite(h) || h < 0 || h > 100))
+        {
+            logger.LogWarning("humidity {h} out of range from {s}, ignored", body.Humidity, body.SensorId);
+            humidity = null;
+        }
+        var sensor = string.IsNullOrWhiteSpace(body.Sensor) ? null : body.Sensor.Trim().ToLowerInvariant();
+        if (sensor is { Length: > 32 })
+            sensor = sensor[..32];
+
         temperatureDriver.PostTemperatureReading(
             new TemperatureReading()
             {
                 Id = body.SensorId ?? "",
                 BoardId = string.IsNullOrWhiteSpace(body.BoardId) ? null : body.BoardId.Trim(),
+                Sensor = sensor,
+                Humidity = humidity,
                 Temperature = body.Temperature ?? TemperatureReading.ErrorCelsius,
                 Timestamp = body.Timestamp is > 0
                     ? DateTime.UnixEpoch.AddSeconds(body.Timestamp.Value)
@@ -255,12 +278,15 @@ internal class Api : IEndpoint
                 Local = probe.Temperature,
                 LocalStatus = probe.Status.ToString(),
                 Operational = operational.Count > 0 ? operational.Average() : null,
+                Humidity = ExternalReadings.IndoorHumidity(readings),
                 External = readings
                     .Select(r => new TemperatureDto
                     {
                         Id = r.Id,
                         Location = r.Location,
                         Temperature = r.HasError ? null : r.Temperature,
+                        Humidity = r.HasError ? null : r.Humidity,
+                        Sensor = r.Sensor,
                         Timestamp = r.Timestamp,
                         Informational = r.Informational,
                         Status = r.Status,

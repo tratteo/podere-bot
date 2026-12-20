@@ -43,6 +43,27 @@ public sealed class ExternalReadingsTests
         Assert.Equal(3, readings.Count);
     }
 
+    [Fact]
+    public void IndoorHumidityAveragesOnlyTheHouseSensorsThatMeasureIt()
+    {
+        TemperatureReading[] readings =
+        [
+            Reading("am-a", 20f) with { Humidity = 50f },
+            Reading("am-b", 21f) with { Humidity = 61f },
+            Reading("ds", 19f),
+            Reading("outside", 5f) with { Humidity = 90f, Informational = true },
+            Missing() with { Humidity = 10f },
+        ];
+
+        Assert.Equal(55.5, ExternalReadings.IndoorHumidity(readings));
+    }
+
+    [Fact]
+    public void IndoorHumidityIsNullWithoutHumiditySensors()
+    {
+        Assert.Null(ExternalReadings.IndoorHumidity([Reading("ds", 19f)]));
+    }
+
     private static TemperatureReading Reading(string id, float temperature) =>
         new()
         {

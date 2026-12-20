@@ -105,6 +105,10 @@ const state = {
   history: null,
   historyRange: 'today',
   chartSeries: ['avg'],
+  // 'temp' or 'humidity'; humidity is offered only when a sensor measures it.
+  chartMetric: 'temp',
+  // Humidity series shown; null means all of them.
+  humiditySeries: null,
   seriesMenuOpen: false,
   customFrom: '',
   customTo: '',
@@ -851,6 +855,22 @@ function miniTarget() {
   return `<div class="mini"><span class="sico">${icon('target')}</span><div><div class="k">Obiettivo</div><div class="mini-value"><b class="mono">${value}</b></div></div></div>`;
 }
 
+function indoorHumidity() {
+  const value = temperatures()?.humidity;
+  return value === null || value === undefined ? null : value;
+}
+
+function fmtHumidity(n) {
+  return n === null || n === undefined || Number.isNaN(Number(n)) ? '—' : String(Math.round(Number(n)));
+}
+
+/** Indoor humidity from the house sensors that measure it; nothing when none does. */
+function miniHumidity() {
+  const value = indoorHumidity();
+  if (value === null) return '';
+  return `<div class="mini"><span class="sico b">${icon('drop')}</span><div><div class="k">Umidità</div><div class="mini-value"><b class="mono">${fmtHumidity(value)}%</b></div></div></div>`;
+}
+
 function miniOutdoor() {
   const w = weather();
   if (!w) {
@@ -986,7 +1006,7 @@ function hero(kind) {
     <div class="k rise" style="--i:0">Temperatura in casa${sources ? `<span class="badge srcbadge">${plural(sources, 'sorgente', 'sorgenti')}</span>` : ''}</div>
     ${temperatureNumber()}
     <div class="hero-line rise" style="--i:1">${kind === 'home' ? boilerLine() : heatingModeLine()}</div>
-    <div class="minis rise" style="--i:2">${miniTarget()}${miniOutdoor()}</div>
+    <div class="minis rise" style="--i:2">${miniTarget()}${miniHumidity()}${miniOutdoor()}</div>
     ${kind === 'home' ? `<div class="hero-foot rise" style="--i:3"><div class="sub">${programSummary()}</div>${timeline(h.program.intervals, { slim: true })}</div>` : ''}
   </section>`;
 }
@@ -1134,7 +1154,7 @@ function renderHeating() {
       ${timeline(h.program.intervals, { labels: true, fine: true })}
     </section>
     <section class="card chart-card ${state.chartFull ? 'full' : ''} rise" style="--i:4">
-      <div class="head" style="flex-wrap:wrap"><span class="title">Andamento</span><div class="chart-tools">${seg('chart-range', RANGES, state.historyRange, 'sm')}${seriesPicker()}<button class="btn s g square" data-action="chart-full" aria-label="${state.chartFull ? 'Chiudi lo schermo intero' : 'Grafico a schermo intero'}" title="${state.chartFull ? 'Chiudi' : 'Schermo intero'}">${icon(state.chartFull ? 'x' : 'screen')}</button></div></div>
+      <div class="head" style="flex-wrap:wrap"><span class="title">Andamento</span><div class="chart-tools">${metricSwitch()}${seg('chart-range', RANGES, state.historyRange, 'sm')}${seriesPicker()}<button class="btn s g square" data-action="chart-full" aria-label="${state.chartFull ? 'Chiudi lo schermo intero' : 'Grafico a schermo intero'}" title="${state.chartFull ? 'Chiudi' : 'Schermo intero'}">${icon(state.chartFull ? 'x' : 'screen')}</button></div></div>
       <div id="chart-body" class="chart-body${state.historyLoading ? ' is-loading' : ''}">${temperatureChart()}</div>
     </section>
     ${boilerChart()}
@@ -1361,7 +1381,7 @@ function renderSystem() {
               const value =
                 st === 'error'
                   ? `<span class="mono">${esc(s.error || s.status)}</span>`
-                  : `<span class="mono">${fmt(s.temperature)}°</span> · ${relative(s.timestamp)}`;
+                  : `<span class="mono">${fmt(s.temperature)}°</span>${s.humidity !== null && s.humidity !== undefined ? ` · <span class="mono">${fmtHumidity(s.humidity)}%</span>` : ''} · ${relative(s.timestamp)}`;
               return healthRow('wifi', st === 'error' ? 'r' : st === 'ok' ? 'b' : st === 'stale' ? 'a' : '', esc(s.location), value);
             })
             .join('')}
@@ -1405,13 +1425,45 @@ const VIEW_RENDERERS = {
 
 /* ---------- chart ---------- */
 
+function humidityHistory() {
+  return state.history?.humidity || [];
+}
+
+/** The metric actually drawn: humidity falls back to temperature when no sensor measures it. */
+function chartMetric() {
+  return state.chartMetric === 'humidity' && humidityHistory().length ? 'humidity' : 'temp';
+}
+
+/** Sensor series of the metric drawn; the average exists only for the temperature. */
+function metricSeries() {
+  return chartMetric() === 'humidity' ? humidityHistory() : state.history?.series || [];
+}
+
+function metricSwitch() {
+  if (!humidityHistory().length) return '';
+  return seg('chart-metric', [['temp', 'Temperatura', 'heat'], ['humidity', 'Umidità', 'drop']], chartMetric(), 'sm');
+}
+
+function changeMetric(metric) {
+  if (metric === state.chartMetric) return;
+  state.chartMetric = metric === 'humidity' ? 'humidity' : 'temp';
+  closeSeriesMenu();
+  render();
+}
+
 function availableSeries() {
-  return [{ id: 'avg', label: 'Media' }, ...(state.history?.series || []).map((s) => ({ id: s.id, label: s.label }))];
+  const sensors = metricSeries().map((s) => ({ id: s.id, label: s.label }));
+  return chartMetric() === 'humidity' ? sensors : [{ id: 'avg', label: 'Media' }, ...sensors];
+}
+
+function selectedSeriesIds() {
+  if (chartMetric() === 'humidity') return state.humiditySeries ?? humidityHistory().map((s) => s.id);
+  return state.chartSeries;
 }
 
 function activeSeriesIds() {
   const available = new Set(availableSeries().map((s) => s.id));
-  return state.chartSeries.filter((id) => available.has(id));
+  return selectedSeriesIds().filter((id) => available.has(id));
 }
 
 function seriesLabel(id) {
@@ -1429,14 +1481,14 @@ function seriesButtonLabel() {
 /** The average stays solid; each sensor gets a different dash pattern, since the UI is monochrome. */
 function seriesDash(id) {
   if (id === 'avg') return '';
-  const index = (state.history?.series || []).findIndex((s) => s.id === id);
+  const index = metricSeries().findIndex((s) => s.id === id);
   const dashes = ['7 5', '2 4', '10 4 2 4', '14 5', '4 3 1 3'];
   return dashes[Math.max(0, index) % dashes.length];
 }
 
 function seriesColor(id) {
   if (id === 'avg') return 'var(--series-avg)';
-  const index = (state.history?.series || []).findIndex((s) => s.id === id);
+  const index = metricSeries().findIndex((s) => s.id === id);
   return `var(--series-${(Math.max(0, index) % 6) + 1})`;
 }
 
@@ -1479,9 +1531,14 @@ function closeSeriesMenu() {
 }
 
 function toggleSeries(id) {
-  const index = state.chartSeries.indexOf(id);
-  if (index >= 0) state.chartSeries.splice(index, 1);
-  else state.chartSeries.push(id);
+  let list = state.chartSeries;
+  if (chartMetric() === 'humidity') {
+    if (!state.humiditySeries) state.humiditySeries = humidityHistory().map((s) => s.id);
+    list = state.humiditySeries;
+  }
+  const index = list.indexOf(id);
+  if (index >= 0) list.splice(index, 1);
+  else list.push(id);
   updateSeriesUI();
 }
 
@@ -1640,7 +1697,7 @@ function showChartHoverAt(plot, clientX) {
         if (!best || Math.abs(point.ms - nearest.ms) < Math.abs(best.ms - nearest.ms)) best = point;
       }
       if (!best) return '';
-      return `<div class="tip-row"><i style="background:${series.color}"></i><span>${esc(series.label)}</span><b>${fmt(best.value)}°</b></div>`;
+      return `<div class="tip-row"><i style="background:${series.color}"></i><span>${esc(series.label)}</span><b>${chartHover.fmtValue(best.value)}${chartHover.unit}</b></div>`;
     })
     .join('');
 
@@ -1675,9 +1732,13 @@ function temperatureChart() {
   const t1 = axis.t1;
   const span = t1 - t0 || 1;
   // The server sends only the buckets that hold samples; the axis comes from the range itself.
-  const avgPoints = (data.points || []).map((p) => ({ at: new Date(p.at), avg: p.avg, min: p.min, max: p.max }));
-  const drawAvg = state.chartSeries.includes('avg') && avgPoints.length > 0;
-  const series = (data.series || []).filter((s) => state.chartSeries.includes(s.id));
+  const humidity = chartMetric() === 'humidity';
+  const unit = humidity ? '%' : '°';
+  const fmtValue = humidity ? fmtHumidity : fmt;
+  const selected = selectedSeriesIds();
+  const avgPoints = humidity ? [] : (data.points || []).map((p) => ({ at: new Date(p.at), avg: p.avg, min: p.min, max: p.max }));
+  const drawAvg = selected.includes('avg') && avgPoints.length > 0;
+  const series = metricSeries().filter((s) => selected.includes(s.id));
   if (!drawAvg && !series.length) return `<div class="chart-empty">${icon('activity')}<span>Seleziona almeno una serie dal menu.</span></div>`;
 
   const stamps = [];
@@ -1692,11 +1753,23 @@ function temperatureChart() {
 
   const min = Math.min(...values);
   const max = Math.max(...values);
-  let yMin = Math.floor((min - 0.5) * 2) / 2;
-  let yMax = Math.ceil((max + 0.5) * 2) / 2;
-  if (yMax - yMin < 2) {
-    yMin -= 1;
-    yMax += 1;
+  let yMin;
+  let yMax;
+  if (humidity) {
+    // Whole percent steps, at least a 10 point span, never outside 0-100.
+    yMin = Math.max(0, Math.floor((min - 2) / 5) * 5);
+    yMax = Math.min(100, Math.ceil((max + 2) / 5) * 5);
+    if (yMax - yMin < 10) {
+      yMin = Math.max(0, yMin - 5);
+      yMax = Math.min(100, yMin + 10);
+    }
+  } else {
+    yMin = Math.floor((min - 0.5) * 2) / 2;
+    yMax = Math.ceil((max + 0.5) * 2) / 2;
+    if (yMax - yMin < 2) {
+      yMin -= 1;
+      yMax += 1;
+    }
   }
 
   const W = 640;
@@ -1780,7 +1853,9 @@ function temperatureChart() {
 
   const grid = [1, 2, 3].map((i) => `<line x1="0" y1="${(H / 4) * i}" x2="${W}" y2="${(H / 4) * i}" stroke="currentColor" stroke-opacity=".07" vector-effect="non-scaling-stroke"/>`).join('');
 
-  const yLabels = [0, 1, 2, 3, 4].map((i) => `<span>${(yMax - ((yMax - yMin) / 4) * i).toFixed(1)}°</span>`).join('');
+  const yLabels = [0, 1, 2, 3, 4]
+    .map((i) => `<span>${(yMax - ((yMax - yMin) / 4) * i).toFixed(humidity ? 0 : 1)}${unit}</span>`)
+    .join('');
   const tickCount = data.bucket === 'day' || axis.multiDay ? 4 : 5;
   const xLabels = [];
   for (let i = 0; i < tickCount; i += 1) {
@@ -1793,11 +1868,20 @@ function temperatureChart() {
   const avgMin = drawAvg ? Math.min(...avgPoints.map((p) => p.min)) : null;
   const avgMax = drawAvg ? Math.max(...avgPoints.map((p) => p.max)) : null;
   const w = weather();
-  const outdoor = state.historyRange === 'today' && w && w.min !== null && w.min !== undefined ? `<span>Esterno <b>${fmt(w.min)}–${fmt(w.max)}°</b></span>` : '';
-  const key = `chart|${data.range}|${state.chartSeries.join(',')}`;
+  const outdoor = humidity
+    ? w && w.humidity !== null && w.humidity !== undefined
+      ? `<span>Esterno ora <b>${w.humidity}%</b></span>`
+      : ''
+    : state.historyRange === 'today' && w && w.min !== null && w.min !== undefined
+      ? `<span>Esterno <b>${fmt(w.min)}–${fmt(w.max)}°</b></span>`
+      : '';
+  const key = `chart|${chartMetric()}|${data.range}|${selected.join(',')}`;
+  const valueMean = values.reduce((sum, v) => sum + v, 0) / values.length;
   const stats = drawAvg
     ? `<span>Min <b>${fmt(avgMin)}°</b></span><span>Max <b>${fmt(avgMax)}°</b></span><span>Media <b>${fmt(avg)}°</b></span><span>${avgPoints.length} ${data.bucket === 'day' ? 'giorni' : 'ore'}</span>`
-    : `<span>${series.length} serie</span>`;
+    : humidity
+      ? `<span>Min <b>${fmtHumidity(min)}%</b></span><span>Max <b>${fmtHumidity(max)}%</b></span><span>Media <b>${fmtHumidity(valueMean)}%</b></span><span>${series.length} serie</span>`
+      : `<span>${series.length} serie</span>`;
 
   const hoverSeries = [];
   if (drawAvg)
@@ -1819,7 +1903,7 @@ function temperatureChart() {
     });
   }
   const hoverRef = hoverSeries[0]?.points || [];
-  chartHover = hoverRef.length ? { t0, span, bucket: data.bucket, axis, ref: hoverRef, series: hoverSeries } : null;
+  chartHover = hoverRef.length ? { t0, span, bucket: data.bucket, axis, ref: hoverRef, series: hoverSeries, unit, fmtValue } : null;
 
   return `<div data-key="${esc(key)}">
     <div class="chart" style="--chart-h:${H}px">
@@ -1880,9 +1964,9 @@ function tickLive() {
 function idleSensors() {
   const t = temperatures();
   const list = [];
-  if (t && t.localStatus === 'Ok' && t.local !== null) list.push(['Locale', t.local]);
+  if (t && t.localStatus === 'Ok' && t.local !== null) list.push(['Locale', t.local, null]);
   for (const s of t?.sensors || []) {
-    if (s.fresh && !s.informational && !s.status) list.push([s.location, s.temperature]);
+    if (s.fresh && !s.informational && !s.status) list.push([s.location, s.temperature, s.humidity ?? null]);
   }
   return list;
 }
@@ -1910,10 +1994,14 @@ function renderIdle() {
     </div>`;
   const sensorRow = sensors.length
     ? `<div class="idle-sensors"><b>${plural(sensors.length, 'sensore', 'sensori')}</b>${sensors
-        .map(([name, value]) => `<span><i>${esc(name)}</i><b class="mono">${fmt(value)}°</b></span>`)
+        .map(
+          ([name, value, humidity]) =>
+            `<span><i>${esc(name)}</i><b class="mono">${fmt(value)}°${humidity !== null ? ` · ${fmtHumidity(humidity)}%` : ''}</b></span>`
+        )
         .join('')}</div>`
     : '';
-  const html = `<div class="mini"><span class="sico ${on ? 'a' : ''}">${icon('flame')}</span><div><div class="k">In casa</div><div class="mono big"><span data-temp>${fmt(state.shownTemp ?? h.temperature)}</span>°</div></div></div>
+  const humidity = indoorHumidity();
+  const html = `<div class="mini"><span class="sico ${on ? 'a' : ''}">${icon('flame')}</span><div><div class="k">In casa${humidity !== null ? ` · ${fmtHumidity(humidity)}% umidità` : ''}</div><div class="mono big"><span data-temp>${fmt(state.shownTemp ?? h.temperature)}</span>°</div></div></div>
     <div class="mini"><span class="sico b">${icon(info.icon)}</span><div><div class="k">Fuori${w ? ' · ' + info.label.toLowerCase() : ''}</div><div class="mono big">${w ? fmt(w.temperature) + '°' : '—'}</div></div></div>
     ${chips}
     ${sensorRow}`;
@@ -2793,6 +2881,7 @@ const ACTIONS = {
   'remove-interval': (b) => b.closest('.editor-row')?.remove(),
   'save-program': () => saveProgram(),
   'chart-range': (b) => changeRange(b.dataset.value),
+  'chart-metric': (b) => changeMetric(b.dataset.value),
   'series-menu': () => toggleSeriesMenu(),
   'series-item': (b) => toggleSeries(b.dataset.series),
   'apply-range': () => applyRange(),

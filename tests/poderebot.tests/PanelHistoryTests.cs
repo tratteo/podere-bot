@@ -195,5 +195,32 @@ public sealed class PanelHistoryTests
         Assert.Equal(new DateTime(2026, 3, 4, 0, 0, 0), point.At);
     }
 
+    [Fact]
+    public void HumidityComesAsItsOwnSeriesAndStaysOutOfTheTemperatures()
+    {
+        var at = new DateTime(2026, 3, 4, 10, 0, 0, DateTimeKind.Utc);
+        var sensors = new[] { new SensorBucket("am", "Cantina", ToUnix(at), 12, 12, 12, 12) };
+        var humidity = new[] { new SensorBucket("am", "Cantina", ToUnix(at), 64.26, 60, 70, 12) };
+        var from = new DateTime(2026, 3, 4, 0, 0, 0);
+        var to = from.AddDays(1);
+
+        var result = TemperatureHistory.Build([], sensors, [], humidity, "today", from, to, Utc);
+
+        Assert.Equal(12, Assert.Single(Assert.Single(result.Series).Points).Value, 3);
+        var series = Assert.Single(result.Humidity);
+        Assert.Equal("Cantina", series.Label);
+        Assert.Equal(64.3, Assert.Single(series.Points).Value, 3);
+    }
+
+    [Fact]
+    public void HumidityIsEmptyWhenNoSensorMeasuresIt()
+    {
+        var from = new DateTime(2026, 3, 4, 0, 0, 0);
+
+        var result = TemperatureHistory.Build([], [], "today", from, from.AddDays(1), Utc);
+
+        Assert.Empty(result.Humidity);
+    }
+
     private static long ToUnix(DateTime utc) => new DateTimeOffset(DateTime.SpecifyKind(utc, DateTimeKind.Utc)).ToUnixTimeSeconds();
 }

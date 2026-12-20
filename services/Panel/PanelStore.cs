@@ -105,6 +105,17 @@ internal sealed class PanelStore
                         PRIMARY KEY (hour_utc, sensor_id)
                     );
                     CREATE INDEX IF NOT EXISTS sensor_hourly_id ON sensor_hourly(sensor_id, hour_utc);
+                    CREATE TABLE IF NOT EXISTS humidity_hourly (
+                        hour_utc INTEGER NOT NULL,
+                        sensor_id TEXT NOT NULL,
+                        label TEXT NOT NULL,
+                        avg REAL NOT NULL,
+                        min REAL NOT NULL,
+                        max REAL NOT NULL,
+                        samples INTEGER NOT NULL,
+                        PRIMARY KEY (hour_utc, sensor_id)
+                    );
+                    CREATE INDEX IF NOT EXISTS humidity_hourly_id ON humidity_hourly(sensor_id, hour_utc);
                     CREATE TABLE IF NOT EXISTS boiler_hourly (
                         hour_utc INTEGER PRIMARY KEY,
                         seconds REAL NOT NULL
@@ -178,7 +189,34 @@ internal sealed class PanelStore
     }
 
     /// <summary>Folds one sample per sensor into the bucket of the UTC hour it belongs to.</summary>
-    public void RecordSensorTemperatures(DateTime timestampUtc, IReadOnlyList<SensorSample> samples)
+    public void RecordSensorTemperatures(DateTime timestampUtc, IReadOnlyList<SensorSample> samples) =>
+        RecordSensorSamples(SensorTable.Temperature, timestampUtc, samples);
+
+    /// <summary>Same as <see cref="RecordSensorTemperatures"/>, for relative humidity in percent.</summary>
+    public void RecordSensorHumidity(DateTime timestampUtc, IReadOnlyList<SensorSample> samples) =>
+        RecordSensorSamples(SensorTable.Humidity, timestampUtc, samples);
+
+    public IReadOnlyList<SensorBucket> SensorHourly(DateTime fromUtc, DateTime toUtc) =>
+        ReadSensorBuckets(SensorTable.Temperature, fromUtc, toUtc);
+
+    public IReadOnlyList<SensorBucket> SensorHumidityHourly(DateTime fromUtc, DateTime toUtc) =>
+        ReadSensorBuckets(SensorTable.Humidity, fromUtc, toUtc);
+
+    private enum SensorTable
+    {
+        Temperature,
+        Humidity,
+    }
+
+    /// <summary>Table names come from this fixed map only, never from input.</summary>
+    private static string TableName(SensorTable table) =>
+        table switch
+        {
+            SensorTable.Humidity => "humidity_hourly",
+            _ => "sensor_hourly",
+        };
+
+    private void RecordSensorSamples(SensorTable table, DateTime timestampUtc, IReadOnlyList<SensorSample> samples)
     {
         if (!Available || samples.Count == 0)
             return;
@@ -194,8 +232,8 @@ internal sealed class PanelStore
                 using var transaction = connection.BeginTransaction();
                 using var command = connection.CreateCommand();
                 command.Transaction = transaction;
-                command.CommandText = """
-                    INSERT INTO sensor_hourly(hour_utc, sensor_id, label, avg, min, max, samples)
+                command.CommandText = $"""
+                    INSERT INTO {TableName(table)}(hour_utc, sensor_id, label, avg, min, max, samples)
                     VALUES($h, $id, $label, $t, $t, $t, 1)
                     ON CONFLICT(hour_utc, sensor_id) DO UPDATE SET
                         label = excluded.label,
@@ -354,7 +392,7 @@ internal sealed class PanelStore
         return result;
     }
 
-    public IReadOnlyList<SensorBucket> SensorHourly(DateTime fromUtc, DateTime toUtc)
+    private IReadOnlyList<SensorBucket> ReadSensorBuckets(SensorTable table, DateTime fromUtc, DateTime toUtc)
     {
         var result = new List<SensorBucket>();
         if (!Available)
@@ -366,9 +404,9 @@ internal sealed class PanelStore
             {
                 using var connection = Open();
                 using var command = connection.CreateCommand();
-                command.CommandText = """
+                command.CommandText = $"""
                     SELECT sensor_id, label, hour_utc, avg, min, max, samples
-                    FROM sensor_hourly
+                    FROM {TableName(table)}
                     WHERE hour_utc >= $from AND hour_utc < $to
                     ORDER BY sensor_id, hour_utc;
                     """;
@@ -479,6 +517,7 @@ internal sealed class PanelStore
                     history.CommandText = """
                     DELETE FROM temperature_hourly WHERE hour_utc < $cutoff;
                     DELETE FROM sensor_hourly WHERE hour_utc < $cutoff;
+                    DELETE FROM humidity_hourly WHERE hour_utc < $cutoff;
                     DELETE FROM boiler_hourly WHERE hour_utc < $cutoff;
                     """;
                     history.Parameters.AddWithValue(

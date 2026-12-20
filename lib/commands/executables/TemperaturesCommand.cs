@@ -84,7 +84,9 @@ internal class TemperaturesCommand(
                     $"⚠️ <b>{Escape(reading.Location)}</b> · <i>{Escape(reading.Error ?? reading.Status ?? "errore")}</i> <i>({age})</i>"
                 );
             else
-                sb.AppendLine($"📡 <b>{Escape(reading.Location)}</b> · {FormatTemperature(reading.Temperature)} <i>({age})</i>");
+                sb.AppendLine(
+                    $"📡 <b>{Escape(reading.Location)}</b> · {FormatTemperature(reading.Temperature)}{FormatHumidity(reading.Humidity)} <i>({age})</i>"
+                );
         }
 
         var outdoor = await weather.GetAsync(TimeSpan.FromSeconds(3));
@@ -168,6 +170,9 @@ internal class TemperaturesCommand(
 
     private static string FormatTemperature(float? temperature) =>
         temperature.HasValue ? $"{temperature.Value.ToString("0.0", Culture)} °C" : "n/d";
+
+    private static string FormatHumidity(float? humidity) =>
+        humidity is float value ? $" · {value.ToString("0", Culture)}% UR" : "";
 
     private static string FormatAge(TimeSpan age)
     {

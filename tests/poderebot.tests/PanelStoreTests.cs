@@ -128,6 +128,25 @@ public sealed class PanelStoreTests : IDisposable
     }
 
     [Fact]
+    public void HumiditySamplesFoldApartFromTemperatures()
+    {
+        var at = new DateTime(2026, 3, 4, 10, 5, 0, DateTimeKind.Utc);
+        store.RecordSensorTemperatures(at, [new SensorSample("am", "Cantina", 12)]);
+        store.RecordSensorHumidity(at, [new SensorSample("am", "Cantina", 60)]);
+        store.RecordSensorHumidity(at.AddMinutes(5), [new SensorSample("am", "Cantina", 70)]);
+
+        var from = new DateTime(2026, 3, 4, 10, 0, 0, DateTimeKind.Utc);
+        var humidity = Assert.Single(store.SensorHumidityHourly(from, from.AddHours(1)));
+        var temperature = Assert.Single(store.SensorHourly(from, from.AddHours(1)));
+
+        Assert.Equal(65, humidity.Avg, 3);
+        Assert.Equal(60, humidity.Min, 3);
+        Assert.Equal(70, humidity.Max, 3);
+        Assert.Equal(2, humidity.Samples);
+        Assert.Equal(12, temperature.Avg, 3);
+    }
+
+    [Fact]
     public void EventsAreListedNewestFirstAndFilteredByTopic()
     {
         store.AddEvent("technical", "Sensore fermo", null, new DateTime(2026, 3, 4, 9, 0, 0, DateTimeKind.Utc));
@@ -149,6 +168,8 @@ public sealed class PanelStoreTests : IDisposable
         store.RecordTemperature(DateTime.UtcNow, 21);
         store.RecordSensorTemperatures(DateTime.UtcNow.AddDays(-500), [new SensorSample("local", "Locale", 20)]);
         store.RecordSensorTemperatures(DateTime.UtcNow, [new SensorSample("local", "Locale", 21)]);
+        store.RecordSensorHumidity(DateTime.UtcNow.AddDays(-500), [new SensorSample("am", "Cantina", 60)]);
+        store.RecordSensorHumidity(DateTime.UtcNow, [new SensorSample("am", "Cantina", 62)]);
         for (var i = 0; i < 5; i++)
             store.AddEvent("technical", $"Evento {i}", null, DateTime.UtcNow.AddMinutes(-i));
 
@@ -158,6 +179,7 @@ public sealed class PanelStoreTests : IDisposable
         Assert.Single(buckets);
         var sensors = store.SensorHourly(DateTime.UtcNow.AddDays(-600), DateTime.UtcNow.AddDays(1));
         Assert.Single(sensors);
+        Assert.Single(store.SensorHumidityHourly(DateTime.UtcNow.AddDays(-600), DateTime.UtcNow.AddDays(1)));
         Assert.Equal(2, store.Events(10).Count);
     }
 }

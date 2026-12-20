@@ -16,7 +16,9 @@ internal sealed record HistoryResult(
     DateTime To,
     IReadOnlyList<HistoryPoint> Points,
     IReadOnlyList<HistorySeries> Series,
-    IReadOnlyList<HistoryBoilerPoint> Boiler
+    IReadOnlyList<HistoryBoilerPoint> Boiler,
+    // Relative humidity per sensor, in percent; empty when no sensor measures it.
+    IReadOnlyList<HistorySeries> Humidity
 );
 
 /// <summary>
@@ -101,6 +103,17 @@ internal static class TemperatureHistory
         DateTime fromLocal,
         DateTime toLocal,
         TimeZoneInfo? zone = null
+    ) => Build(rows, sensors, boiler, [], range, fromLocal, toLocal, zone);
+
+    public static HistoryResult Build(
+        IEnumerable<TemperatureBucket> rows,
+        IEnumerable<SensorBucket> sensors,
+        IEnumerable<BoilerBucket> boiler,
+        IEnumerable<SensorBucket> humidity,
+        string range,
+        DateTime fromLocal,
+        DateTime toLocal,
+        TimeZoneInfo? zone = null
     )
     {
         zone ??= TimeZoneInfo.Local;
@@ -114,7 +127,8 @@ internal static class TemperatureHistory
             toLocal,
             BuildPoints([.. rows], buckets, hourly, zone),
             BuildSeries([.. sensors], buckets, hourly, zone),
-            BuildBoiler([.. boiler], buckets, hourly, zone)
+            BuildBoiler([.. boiler], buckets, hourly, zone),
+            BuildSeries([.. humidity], buckets, hourly, zone)
         );
     }
 

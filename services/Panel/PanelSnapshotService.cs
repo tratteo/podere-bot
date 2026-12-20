@@ -54,6 +54,8 @@ internal sealed class PanelSnapshotService(
                 r.Id,
                 r.Location,
                 r.Temperature,
+                r.HasError ? null : r.Humidity,
+                r.Sensor,
                 r.Timestamp,
                 r.Informational,
                 fresh.Contains(r.Id),
@@ -113,6 +115,7 @@ internal sealed class PanelSnapshotService(
                 probe.Temperature,
                 probe.Status.ToString(),
                 operational.Count > 0 ? Math.Round(operational.Average(), 1) : null,
+                ExternalReadings.IndoorHumidity(external.Where(r => fresh.Contains(r.Id))),
                 DateTime.Now,
                 sensors,
                 Trend()

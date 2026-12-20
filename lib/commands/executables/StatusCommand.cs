@@ -106,7 +106,7 @@ internal class StatusCommand(
                     Escape(reading.Location),
                     reading.HasError
                         ? $"errore · {Escape(reading.Error ?? reading.Status ?? "sconosciuto")}"
-                        : $"{reading.Temperature.ToString("0.0", Culture)} °C · {FormatAge(age)}"
+                        : $"{reading.Temperature.ToString("0.0", Culture)} °C{FormatHumidity(reading.Humidity)} · {FormatAge(age)}"
                 )
             );
         }
@@ -122,6 +122,9 @@ internal class StatusCommand(
     ];
 
     private static string Escape(string value) => value.Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;");
+
+    private static string FormatHumidity(float? humidity) =>
+        humidity is float value ? $" · {value.ToString("0", Culture)}% UR" : "";
 
     private static string FormatAge(TimeSpan age)
     {

@@ -37,6 +37,7 @@ internal sealed class TemperatureHistoryRecorder(
                     store.RecordTemperature(now, temperature.Value);
 
                 var samples = new List<SensorSample>();
+                var humidity = new List<SensorSample>();
                 var probe = await temperatureReader.ProbeLocalTemperature(stoppingToken);
                 if (probe.Status == LocalTemperatureStatus.Ok && probe.Temperature is float local)
                     samples.Add(new SensorSample("local", "Locale", local));
@@ -45,8 +46,11 @@ internal sealed class TemperatureHistoryRecorder(
                     if (reading.HasError || now - reading.Timestamp.ToUniversalTime() > sensorTolerance)
                         continue;
                     samples.Add(new SensorSample(reading.Id, reading.Location, reading.Temperature));
+                    if (reading.Humidity is float relative)
+                        humidity.Add(new SensorSample(reading.Id, reading.Location, relative));
                 }
                 store.RecordSensorTemperatures(now, samples);
+                store.RecordSensorHumidity(now, humidity);
             }
             catch (Exception ex)
             {
