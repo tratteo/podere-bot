@@ -17,7 +17,8 @@ internal class HeatingCommand(
     HeatingDriver heatingDriver,
     Database db,
     UserDirectory users,
-    BoilerNotifier notifier
+    BoilerNotifier notifier,
+    PendingInputRegistry pendingInputs
 ) : Command(logger, configuration, users)
 {
     private readonly System.Timers.Timer refreshTimer = new(TimeSpan.FromSeconds(10));
@@ -26,6 +27,7 @@ internal class HeatingCommand(
     protected override Task OnDetach()
     {
         refreshTimer.Stop();
+        pendingInputs.Unregister(Arguments.Message.Chat.Id);
         return Task.CompletedTask;
     }
 
@@ -123,6 +125,7 @@ internal class HeatingCommand(
     protected override async Task ExecuteInternal()
     {
         AttachEvents();
+        pendingInputs.Register(Arguments.Message.Chat.Id);
         await Arguments.Client.SendChatAction(Arguments.Message.Chat.Id, ChatAction.Typing);
 
         var boilerActive = heatingDriver.IsBoilerActive();
