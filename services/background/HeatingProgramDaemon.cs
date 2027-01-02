@@ -11,6 +11,9 @@ internal class HeatingProgramDaemon(
 {
     private readonly TimeSpan daemonPollInterval = TimeSpan.FromSeconds(configuration.GetValue<int?>("Heating:PollIntervalSeconds") ?? 10);
     private readonly TimeSpan thresholdTolerance = TimeSpan.FromSeconds(configuration.GetValue<int?>("Heating:ToleranceSeconds") ?? 600);
+    private readonly TimeSpan endSafetyWindow = TimeSpan.FromMinutes(
+        Math.Max(0, configuration.GetValue<int?>("Heating:EndSafetyMinutes") ?? HeatingPolicies.DefaultEndSafetyMinutes)
+    );
     private readonly AntifreezeOptions antifreeze = OptionsReader.ReadAntifreeze(configuration);
     private TimeSpan actionDelay = TimeSpan.Zero;
     private HeatingInterval? lastInterval;
@@ -122,6 +125,9 @@ internal class HeatingProgramDaemon(
                 }
 
                 var currentInterval = data.HeatingProgram.GetCurrentInterval();
+                var nowLocal = DateTime.Now;
+                var insideEndSafetyWindow =
+                    currentInterval != null && HeatingPolicies.InsideEndSafetyWindow(currentInterval, nowLocal, endSafetyWindow);
                 //* Entered a new interval
                 if (currentInterval != null && lastInterval == null)
                 {
@@ -131,9 +137,13 @@ internal class HeatingProgramDaemon(
                         d.ManualHeatingActive = false;
                         d.ManualHeatingUntilUtc = null;
                     });
-                    if (temperature < currentInterval.Temperature - 0.5)
+                    if (temperature < currentInterval.Temperature - 0.5 && !insideEndSafetyWindow)
                     {
                         ToggleHeating(true);
+                    }
+                    else if (insideEndSafetyWindow)
+                    {
+                        logger.LogTrace("skipping start of interval {i}: less than {m} minutes left", currentInterval.ToCodeString(), endSafetyWindow.TotalMinutes);
                     }
                 }
                 //* Exited from the current interval
@@ -159,7 +169,11 @@ internal class HeatingProgramDaemon(
                     }
                     else
                     {
-                        if (temperature < currentInterval!.Temperature && actionDelay >= thresholdTolerance)
+                        if (
+                            temperature < currentInterval!.Temperature
+                            && actionDelay >= thresholdTolerance
+                            && !insideEndSafetyWindow
+                        )
                         {
                             ToggleHeating(true);
                         }

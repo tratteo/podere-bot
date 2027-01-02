@@ -157,6 +157,16 @@ internal static class HeatingPolicies
     /// <summary>Dead band used to avoid toggling around a threshold.</summary>
     public const double HysteresisCelsius = 0.5;
 
+    /// <summary>Default minutes before an interval ends in which the program will not turn the boiler on.</summary>
+    public const int DefaultEndSafetyMinutes = 30;
+
+    /// <summary>
+    /// True when the interval ends inside the safety window: starting the boiler now would only heat
+    /// for a few minutes before the schedule turns it off.
+    /// </summary>
+    public static bool InsideEndSafetyWindow(HeatingInterval interval, DateTime localNow, TimeSpan safetyWindow) =>
+        interval.ToTimestamp - localNow.TimeOfDay.TotalSeconds < safetyWindow.TotalSeconds;
+
     public static bool AntifreezeShouldEngage(double temperature, AntifreezeOptions options) =>
         options.Enabled && temperature < options.ThresholdCelsius;
 

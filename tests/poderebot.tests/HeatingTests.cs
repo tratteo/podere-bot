@@ -104,6 +104,26 @@ public sealed class HeatingTests
         Assert.False(HeatingPolicies.ProgramOwnsBoiler(program));
     }
 
+    // ===== End safety window =====
+
+    [Theory]
+    [InlineData(20, 0, 0, false)]
+    [InlineData(20, 29, 0, false)]
+    [InlineData(20, 30, 0, false)]
+    [InlineData(20, 30, 1, true)]
+    [InlineData(20, 45, 0, true)]
+    [InlineData(20, 59, 59, true)]
+    public void EndSafetyWindowSkipsTheLastHalfHourOfAnInterval(int hour, int minute, int second, bool expected)
+    {
+        var interval = Interval(20, 0, 21, 0, 19f);
+        var now = new DateTime(2026, 1, 2, hour, minute, second);
+
+        Assert.Equal(
+            expected,
+            HeatingPolicies.InsideEndSafetyWindow(interval, now, TimeSpan.FromMinutes(HeatingPolicies.DefaultEndSafetyMinutes))
+        );
+    }
+
     // ===== Boiler stuck =====
 
     [Fact]
